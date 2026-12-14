@@ -5,43 +5,501 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>متجر الملابس</title>
   <meta property="og:title" content="متجر الملابس - تسوّق الآن">
-<meta property="og:description" content="تصفح أحدث الملابس، اختر مقاسك، وأصدر فاتورتك فوراً.">
-<meta property="og:image" content="ضع_هنا_رابط_صورة_أو_شعار_المتجر">
-<meta property="og:type" content="website">
+  <meta property="og:description" content="تصفح أحدث الملابس، اختر مقاسك، وأصدر فاتورتك فوراً.">
+  <meta property="og:image" content="ضع_هنا_رابط_صورة_أو_شعار_المتجر">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Tahoma, sans-serif; margin: 0; background: #f4f6f9; color: #222; display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: #111; color: #fff; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .store-logo { height: 46px; max-width: 110px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; display: none; }
-    .brand-box h2 { margin: 0; font-size: 1.3em; }
-    .brand-box small { color: #ccc; font-size: 0.8em; }
-    .cart-btn { background: #e63946; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 25px; max-width: 1200px; width: 100%; margin: 0 auto; box-sizing: border-box; flex: 1; }
-    .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 250px; object-fit: cover; }
-    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .price { color: #e63946; font-weight: bold; font-size: 1.1em; margin: 8px 0; }
-    select, input, textarea { width: 100%; padding: 8px; margin-top: 6px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-    .btn { background: #111; color: #fff; border: none; padding: 10px; width: 100%; border-radius: 5px; margin-top: 10px; cursor: pointer; font-weight: bold; }
-    .btn:hover { opacity: 0.9; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 200; }
-    .modal-content { background: #fff; padding: 22px; border-radius: 10px; width: 92%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9em; }
-    th, td { border-bottom: 1px solid #ddd; padding: 8px 5px; text-align: right; }
-    th { background: #f8f9fa; }
-    .qty-btn { background: #ddd; border: none; padding: 2px 8px; cursor: pointer; border-radius: 3px; font-weight: bold; }
-    .invoice-box { border: 2px dashed #333; padding: 15px; background: #fffdf9; border-radius: 8px; }
-    .inv-logo { max-height: 55px; max-width: 120px; object-fit: contain; display: none; margin: 0 auto 8px auto; }
-    footer { background: #1d3557; color: #fff; padding: 25px; margin-top: 30px; }
-    .footer-inner { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
-    .contact-links a { display: inline-block; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.9em; margin-left: 8px; margin-top: 6px; font-weight: bold; }
-    .wa-link { background: #25d366; color: #111 !important; }
-    .tel-link { background: #2a9d8f; }
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --ink: #161822;
+      --muted: #646b7e;
+      --primary: #111827;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --success: #059669;
+      --wa: #22c55e;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', Tahoma, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .store-logo {
+      height: 48px;
+      max-width: 115px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      display: none;
+    }
+
+    .brand-box h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-box small {
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, #f43f5e 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.38);
+    }
+
+    /* شريط الفلاتر والبحث */
+    .toolbar {
+      max-width: 1240px;
+      width: 100%;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+    }
+
+    .search-box {
+      min-width: 230px;
+      flex: 0 1 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    /* شبكة المنتجات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+      padding: 20px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .state-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(17, 24, 39, 0.11);
+    }
+
+    .img-wrap {
+      position: relative;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.04);
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prod-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .stock-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f3f4f6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      margin-top: 5px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #111827 0%, #273549 100%);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.added-pulse {
+      background: var(--success) !important;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 14px;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eceff4;
+      padding: 9px 6px;
+      text-align: right;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .qty-btn {
+      background: #e5e7eb;
+      color: var(--ink);
+      border: none;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .qty-btn:hover {
+      background: #d1d5db;
+    }
+
+    .invoice-box {
+      border: 2px dashed #cbd5e1;
+      padding: 18px;
+      background: #fcfdff;
+      border-radius: 12px;
+    }
+
+    .inv-logo {
+      max-height: 58px;
+      max-width: 125px;
+      object-fit: contain;
+      display: none;
+      margin: 0 auto 8px auto;
+    }
+
+    .form-feedback {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    /* إشعار عائم غير إلزامي (Toast) */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+      border-right: 4px solid var(--success);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* التذييل */
+    footer {
+      background: linear-gradient(135deg, #0f172a 0%, #1d3557 100%);
+      color: #fff;
+      padding: 26px 24px;
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      margin-left: 8px;
+      margin-top: 6px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+
+    .contact-links a:hover {
+      transform: translateY(-1px);
+    }
+
+    .wa-link {
+      background: var(--wa);
+      color: #052e16 !important;
+    }
+
+    .tel-link {
+      background: #0d9488;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #invoice-print-area, #invoice-print-area * { visibility: visible; }
       #invoice-print-area { position: absolute; left: 0; top: 0; width: 100%; border: none; }
-      .no-print { display: none !important; }
+      .no-print, .toast-container { display: none !important; }
     }
   </style>
 </head>
@@ -58,14 +516,25 @@
   <button class="cart-btn" onclick="toggleModal('cart-modal')">🛒 السلة (<span id="cart-count">0</span>)</button>
 </header>
 
-<div id="products-container" class="grid">جاري تحميل المنتجات...</div>
+<div class="toolbar">
+  <div id="category-pills" class="category-pills">
+    <button class="pill-btn active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
+  </div>
+  <div class="search-box">
+    <input type="search" id="search-input" placeholder="ابحث عن منتج..." oninput="applyFilters()">
+  </div>
+</div>
+
+<div id="products-container" class="grid">
+  <div class="state-message">جاري تحميل المنتجات...</div>
+</div>
 
 <footer>
   <div class="footer-inner">
     <div>
       <h3 id="footer-store-name" style="margin:0 0 6px 0;">متجر الملابس</h3>
-      <p id="footer-address" style="margin:4px 0; font-size:0.9em;"></p>
-      <p id="footer-email" style="margin:4px 0; font-size:0.9em;"></p>
+      <p id="footer-address" style="margin:4px 0; font-size:0.9rem; color:#e2e8f0;"></p>
+      <p id="footer-email" style="margin:4px 0; font-size:0.9rem; color:#e2e8f0;"></p>
     </div>
     <div id="contact-actions" class="contact-links"></div>
   </div>
@@ -86,14 +555,15 @@
       </thead>
       <tbody id="cart-items"></tbody>
     </table>
-    <h4 style="text-align:left;">الإجمالي الكلي: <span id="cart-total">0</span> دج</h4>
-    <hr>
-    <h4>بيانات العميل والتوصيل</h4>
+    <h4 style="text-align:left; margin:10px 0;">الإجمالي الكلي: <span id="cart-total">0</span> دج</h4>
+    <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+    <h4 style="margin:0 0 8px 0;">بيانات العميل والتوصيل</h4>
     <input type="text" id="cust-name" placeholder="الاسم الكامل" required>
     <input type="tel" id="cust-phone" placeholder="رقم الهاتف" required>
     <textarea id="cust-address" placeholder="الولاية والبلدية والعنوان" rows="2" required></textarea>
-    <button class="btn" style="background:#2a9d8f;" id="submit-btn" onclick="submitOrder()">تأكيد وإصدار الفاتورة</button>
-    <button class="btn" style="background:#777;" onclick="toggleModal('cart-modal')">متابعة التسوق</button>
+    <div id="order-feedback" class="form-feedback"></div>
+    <button class="btn" style="background:linear-gradient(135deg, #059669 0%, #10b981 100%);" id="submit-btn" onclick="submitOrder()">تأكيد وإصدار الفاتورة</button>
+    <button class="btn" style="background:#6b7280;" onclick="toggleModal('cart-modal')">متابعة التسوق</button>
   </div>
 </div>
 
@@ -102,12 +572,12 @@
     <div id="invoice-print-area" class="invoice-box">
       <img id="inv-logo" class="inv-logo" alt="شعار المتجر">
       <h3 id="inv-store-title" style="text-align:center; margin-top:0;">فاتورة طلب شراء</h3>
-      <p id="inv-store-contact" style="text-align:center; font-size:0.85em; color:#555; margin-top:-8px;"></p>
-      <hr>
-      <p><strong>رقم الفاتورة:</strong> <span id="inv-id"></span></p>
-      <p><strong>التاريخ:</strong> <span id="inv-date"></span></p>
-      <p><strong>العميل:</strong> <span id="inv-name"></span> | <strong>الهاتف:</strong> <span id="inv-phone"></span></p>
-      <p><strong>العنوان:</strong> <span id="inv-address"></span></p>
+      <p id="inv-store-contact" style="text-align:center; font-size:0.84rem; color:var(--muted); margin-top:-6px;"></p>
+      <hr style="border:none; border-top:1px solid #e2e8f0;">
+      <p style="margin:6px 0;"><strong>رقم الفاتورة:</strong> <span id="inv-id"></span></p>
+      <p style="margin:6px 0;"><strong>التاريخ:</strong> <span id="inv-date"></span></p>
+      <p style="margin:6px 0;"><strong>العميل:</strong> <span id="inv-name"></span> | <strong>الهاتف:</strong> <span id="inv-phone"></span></p>
+      <p style="margin:6px 0;"><strong>العنوان:</strong> <span id="inv-address"></span></p>
       <table>
         <thead>
           <tr>
@@ -120,32 +590,54 @@
         </thead>
         <tbody id="inv-items"></tbody>
       </table>
-      <h3 style="text-align:left;">المبلغ الإجمالي: <span id="inv-total"></span> دج</h3>
+      <h3 style="text-align:left; margin-bottom:0;">المبلغ الإجمالي: <span id="inv-total"></span> دج</h3>
     </div>
     <button class="btn no-print" style="background:#1d3557;" onclick="window.print()">🖨️ طباعة / حفظ الفاتورة PDF</button>
-	<button id="btn-wa-store" class="btn no-print" style="background:#25d366; color:#111; display:none;" onclick="sendWhatsApp('store')">💬 إرسال الفاتورة لواتساب المتجر</button>
-<button id="btn-wa-customer" class="btn no-print" style="background:#128c7e; color:#fff; display:none;" onclick="sendWhatsApp('customer')">📲 إرسال الفاتورة لواتساب العميل</button>
-    <button class="btn no-print" style="background:#777;" onclick="toggleModal('invoice-modal')">إغلاق</button>
+    <button id="btn-wa-store" class="btn no-print" style="background:var(--wa); color:#052e16; display:none;" onclick="sendStoreWhatsAppConfirmation()">💬 تأكيد الطلب عبر واتساب المتجر</button>
+    <button class="btn no-print" style="background:#6b7280;" onclick="toggleModal('invoice-modal')">إغلاق</button>
   </div>
 </div>
+
+<div id="toast-container" class="toast-container"></div>
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbxsH8gv8fLqV8KboZAi2JOQceAPWx8D7_hmYn9FBMOFrmp6z3MmBCaijPCo0QZFSBUI/exec";
   let cart = JSON.parse(localStorage.getItem("store_cart")) || [];
   let storeSettings = {};
+  let allProducts = [];
+  let activeCategory = "الكل";
   let lastInvoiceData = null;
+
+  function showToast(message) {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.add("show");
+    });
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 240);
+    }, 2200);
+  }
 
   async function loadStoreData() {
     try {
       const res = await fetch(API_URL);
       const data = await res.json();
-      const products = Array.isArray(data) ? data : (data.products || []);
+      allProducts = Array.isArray(data) ? data : (data.products || []);
       storeSettings = data.settings || {};
 
       renderStoreInfo(storeSettings);
-      renderProducts(products);
+      buildCategoryPills(allProducts);
+      renderProducts(allProducts);
     } catch (err) {
-      document.getElementById("products-container").innerText = "خطأ في تحميل بيانات المتجر.";
+      document.getElementById("products-container").innerHTML =
+        '<div class="state-message">تعذر تحميل بيانات المتجر حالياً.</div>';
     }
   }
 
@@ -187,23 +679,63 @@
     }
   }
 
+  function buildCategoryPills(products) {
+    const pillsWrap = document.getElementById("category-pills");
+    const cats = ["الكل", ...new Set(products.map(p => String(p.category || "").trim()).filter(Boolean))];
+    pillsWrap.innerHTML = cats.map(cat =>
+      `<button class="pill-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+    ).join("");
+  }
+
+  function selectCategory(cat) {
+    activeCategory = cat;
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.cat === cat);
+    });
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+    const filtered = allProducts.filter(p => {
+      const matchCat = activeCategory === "الكل" || String(p.category || "").trim() === activeCategory;
+      const matchSearch = !q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+    renderProducts(filtered);
+  }
+
   function renderProducts(products) {
     const container = document.getElementById("products-container");
-    container.innerHTML = "";
+    if (!products.length) {
+      container.innerHTML = '<div class="state-message">لا توجد منتجات مطابقة للبحث أو التصنيف المحدد.</div>';
+      return;
+    }
 
+    container.innerHTML = "";
     products.forEach(p => {
-      const sizes = String(p.sizes).split(",").map(s => `<option value="${s.trim()}">${s.trim()}</option>`).join("");
+      const sizes = String(p.sizes || "M,L,XL").split(",").map(s => `<option value="${s.trim()}">${s.trim()}</option>`).join("");
+      const stockText = p.stock !== "" && p.stock !== undefined ? `<span class="stock-tag">متوفر: ${p.stock}</span>` : "";
+      const catBadge = p.category ? `<span class="cat-badge">${p.category}</span>` : "";
+      const safeName = String(p.name || "").replace(/'/g, "\\'");
+
       container.innerHTML += `
         <div class="card">
-          <img src="${p.image}" alt="${p.name}">
+          <div class="img-wrap">
+            ${catBadge}
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </div>
           <div class="card-body">
             <div>
-              <h4>${p.name}</h4>
-              <div class="price">${p.price} دج</div>
-              <label>المقاس:</label>
+              <h4 class="prod-title">${p.name}</h4>
+              <div class="price-row">
+                <span class="price">${p.price} دج</span>
+                ${stockText}
+              </div>
+              <label class="field-label">المقاس:</label>
               <select id="size-${p.id}">${sizes}</select>
             </div>
-            <button class="btn" onclick="addToCart('${p.id}', '${p.name}', ${p.price})">أضف إلى السلة</button>
+            <button class="btn" id="add-btn-${p.id}" onclick="addToCart('${p.id}', '${safeName}', ${p.price})">أضف إلى السلة</button>
           </div>
         </div>`;
     });
@@ -218,7 +750,19 @@
       cart.push({ id, name, price: Number(price), size, qty: 1 });
     }
     saveCart();
-    alert(`تمت إضافة "${name}" (${size}) إلى السلة`);
+
+    const btn = document.getElementById(`add-btn-${id}`);
+    if (btn) {
+      const originalText = btn.textContent;
+      btn.textContent = "✓ تمت الإضافة";
+      btn.classList.add("added-pulse");
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove("added-pulse");
+      }, 900);
+    }
+
+    showToast(`أُضيف "${name}" (${size}) إلى السلة`);
   }
 
   function changeQty(index, delta) {
@@ -236,15 +780,19 @@
 
   function toggleModal(id) {
     const modal = document.getElementById(id);
-    modal.style.display = modal.style.display === "flex" ? "none" : "flex";
-    if (id === "cart-modal" && modal.style.display === "flex") renderCart();
+    const nextState = modal.style.display === "flex" ? "none" : "flex";
+    modal.style.display = nextState;
+    if (id === "cart-modal" && nextState === "flex") {
+      document.getElementById("order-feedback").textContent = "";
+      renderCart();
+    }
   }
 
   function renderCart() {
     const tbody = document.getElementById("cart-items");
     let total = 0;
-    tbody.innerHTML = cart.length === 0 ? "<tr><td colspan='5' style='text-align:center;'>السلة فارغة</td></tr>" : "";
-    
+    tbody.innerHTML = cart.length === 0 ? "<tr><td colspan='5' style='text-align:center; padding:18px;'>السلة فارغة</td></tr>" : "";
+
     cart.forEach((item, idx) => {
       const subtotal = item.price * item.qty;
       total += subtotal;
@@ -254,11 +802,11 @@
           <td>${item.size}</td>
           <td>
             <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            ${item.qty}
+            <span style="margin:0 6px; font-weight:700;">${item.qty}</span>
             <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
           </td>
           <td>${subtotal} دج</td>
-          <td><button class="qty-btn" style="background:#e63946;color:#fff;" onclick="changeQty(${idx}, -${item.qty})">×</button></td>
+          <td><button class="qty-btn" style="background:#fee2e2; color:#dc2626;" onclick="changeQty(${idx}, -${item.qty})">×</button></td>
         </tr>`;
     });
     document.getElementById("cart-total").innerText = total;
@@ -268,11 +816,14 @@
     const name = document.getElementById("cust-name").value.trim();
     const phone = document.getElementById("cust-phone").value.trim();
     const address = document.getElementById("cust-address").value.trim();
+    const feedback = document.getElementById("order-feedback");
 
     if (!name || !phone || !address || cart.length === 0) {
-      return alert("يرجى ملء جميع البيانات والتأكد من وجود منتجات في السلة.");
+      feedback.textContent = "يرجى ملء جميع البيانات والتأكد من وجود منتجات في السلة.";
+      return;
     }
 
+    feedback.textContent = "";
     const btn = document.getElementById("submit-btn");
     btn.disabled = true;
     btn.innerText = "جاري إصدار الفاتورة...";
@@ -291,14 +842,15 @@
       cart = [];
       saveCart();
       toggleModal("cart-modal");
+      showToast("تم إصدار الفاتورة وتسجيل الطلب بنجاح");
     } catch (e) {
-      alert("حدث خطأ أثناء إرسال الطلب، حاول مرة أخرى.");
+      feedback.textContent = "تعذر إرسال الطلب، يرجى التحقق من الاتصال والمحاولة مجدداً.";
     } finally {
       btn.disabled = false;
       btn.innerText = "تأكيد وإصدار الفاتورة";
     }
   }
-	
+
   function showInvoice(data) {
     document.getElementById("inv-id").innerText = data.invoiceId;
     document.getElementById("inv-date").innerText = new Date().toLocaleString("ar-DZ");
@@ -324,91 +876,55 @@
     });
 
     document.getElementById("inv-total").innerText = total;
+    lastInvoiceData = data;
+    updateStoreWhatsAppButton();
     toggleModal("invoice-modal");
-	
-	lastInvoiceData = data;
-	updateWhatsAppButtonsVisibility(data);
-  }
-  
-// استدعِ هذه السطر داخل دالة showInvoice(data) لحفظ آخر فاتورة:
-// lastInvoiceData = data;
-
-// تنظيف رقم الهاتف وإرجاع صيغة دولية صالحة أو سلسلة فارغة بصمت دون أخطاء
-function normalizeWhatsAppPhone(raw) {
-  if (!raw) return "";
-  let digits = String(raw).replace(/\D/g, "");
-  if (!digits) return "";
-
-  // إذا بدأ الرقم بصفر واحد (مثل أرقام الهواتف المحلية 05/06/07)، نحول الصفر البادئ إلى مفتاح الجزائر 213
-  if (digits.startsWith("0") && !digits.startsWith("00")) {
-    digits = "213" + digits.slice(1);
-  } else if (digits.startsWith("00")) {
-    digits = digits.slice(2);
   }
 
-  // التحقق من أن طول الرقم منطقي لرقم دولي (من 8 إلى 15 رقماً)
-  if (digits.length < 8 || digits.length > 15) return "";
-  return digits;
-}
+  function normalizeStoreWhatsAppPhone(raw) {
+    if (!raw) return "";
+    let digits = String(raw).replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("0") && !digits.startsWith("00")) {
+      digits = "213" + digits.slice(1);
+    } else if (digits.startsWith("00")) {
+      digits = digits.slice(2);
+    }
+    if (digits.length < 8 || digits.length > 15) return "";
+    return digits;
+  }
 
-function updateWhatsAppButtonsVisibility(orderData) {
-  const storeWa = normalizeWhatsAppPhone(storeSettings.whatsapp);
-  const custWa = normalizeWhatsAppPhone(orderData && orderData.phone);
+  function updateStoreWhatsAppButton() {
+    const storeWa = normalizeStoreWhatsAppPhone(storeSettings.whatsapp);
+    const btnStore = document.getElementById("btn-wa-store");
+    btnStore.style.display = storeWa ? "block" : "none";
+  }
 
-  const btnStore = document.getElementById("btn-wa-store");
-  const btnCustomer = document.getElementById("btn-wa-customer");
+  function sendStoreWhatsAppConfirmation() {
+    if (!lastInvoiceData) return;
+    const storeWa = normalizeStoreWhatsAppPhone(storeSettings.whatsapp);
+    if (!storeWa) return;
 
-  btnStore.style.display = storeWa ? "block" : "none";
-  btnCustomer.style.display = custWa ? "block" : "none";
-}
+    const lines = lastInvoiceData.items.map(i =>
+      `• ${i.name} | مقاس: ${i.size} | كمية: ${i.qty} | المجموع: ${i.price * i.qty} دج`
+    ).join("\n");
 
-function buildInvoiceMessage(data, target) {
-  const lines = data.items.map(i =>
-    `• ${i.name} | مقاس: ${i.size} | كمية: ${i.qty} | المجموع: ${i.price * i.qty} دج`
-  ).join("\n");
+    const total = lastInvoiceData.items.reduce((sum, i) => sum + (i.price * i.qty), 0);
+    const storeName = storeSettings.store_name || "متجر الملابس";
 
-  const total = data.items.reduce((sum, i) => sum + (i.price * i.qty), 0);
-  const storeName = storeSettings.store_name || "متجر الملابس";
-
-  if (target === "store") {
-    return (
-      `طلب جديد عبر *${storeName}*:\n` +
-      `🧾 رقم الفاتورة: *${data.invoiceId}*\n` +
-      `👤 العميل: ${data.name}\n` +
-      `📞 الهاتف: ${data.phone}\n` +
-      `📍 العنوان: ${data.address}\n` +
+    const text =
+      `تأكيد طلب جديد عبر *${storeName}*:\n` +
+      `🧾 رقم الفاتورة: *${lastInvoiceData.invoiceId}*\n` +
+      `👤 العميل: ${lastInvoiceData.name}\n` +
+      `📞 الهاتف: ${lastInvoiceData.phone}\n` +
+      `📍 العنوان: ${lastInvoiceData.address}\n` +
       `------------------\n` +
       `${lines}\n` +
       `------------------\n` +
-      `💰 *الإجمالي: ${total} دج*`
-    );
+      `💰 *الإجمالي: ${total} دج*`;
+
+    window.open(`https://wa.me/${storeWa}?text=${encodeURIComponent(text)}`, "_blank");
   }
-
-  return (
-    `مرحباً *${data.name}*، هذه نسخة من فاتورتك لدى *${storeName}*:\n` +
-    `🧾 رقم الفاتورة: *${data.invoiceId}*\n` +
-    `📍 العنوان: ${data.address}\n` +
-    `------------------\n` +
-    `${lines}\n` +
-    `------------------\n` +
-    `💰 *الإجمالي: ${total} دج*`
-  );
-}
-
-function sendWhatsApp(target) {
-  if (!lastInvoiceData) return;
-
-  const targetPhone = target === "store"
-    ? normalizeWhatsAppPhone(storeSettings.whatsapp)
-    : normalizeWhatsAppPhone(lastInvoiceData.phone);
-
-  // تجاوز بصمت إذا لم يتوفر رقم صالح دون إظهار أي رسالة خطأ
-  if (!targetPhone) return;
-
-  const text = buildInvoiceMessage(lastInvoiceData, target);
-  const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank");
-}
 
   saveCart();
   loadStoreData();
