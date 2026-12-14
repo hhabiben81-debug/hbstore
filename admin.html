@@ -16,7 +16,6 @@
       --navy: #1d3557;
       --navy-dark: #0f172a;
       --teal: #0d9488;
-      --amber: #f59e0b;
       --danger: #e11d48;
       --wa: #22c55e;
       --border: #e2e8f0;
@@ -31,7 +30,7 @@
       background: var(--bg);
       margin: 0;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .login-box {
@@ -48,7 +47,7 @@
     .login-box h2 { margin-top: 0; font-weight: 800; color: var(--navy); }
 
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 22px auto;
       padding: 0 18px 40px;
       display: none;
@@ -117,11 +116,11 @@
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
       color: var(--ink);
       margin-top: 5px;
@@ -150,38 +149,41 @@
     .btn:hover { opacity: 0.95; transform: translateY(-1px); }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       margin-top: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-decoration: none;
       border: none;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .btn-edit { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .btn-del { background: var(--danger); color: #fff; }
     .btn-wa { background: var(--wa); color: #052e16; }
     .btn-tel { background: #e0f2fe; color: #0369a1; }
+    .btn-details { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; }
+    .btn-details:hover { background: #e2e8f0; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; background: var(--surface); }
 
     th, td {
       border-bottom: 1px solid #edf2f7;
-      padding: 11px 10px;
+      padding: 10px 8px;
       text-align: right;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       vertical-align: middle;
     }
 
-    th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; white-space: nowrap; }
 
-    img.thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 9px; border: 1px solid var(--border); }
+    img.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 
     .logo-preview {
       max-height: 62px;
@@ -208,7 +210,7 @@
       gap: 10px;
     }
 
-    /* بطاقات الطلبات */
+    /* الطلبات: عرض سطر واحد لكل طلبية مع تفاصيل قابلة للطي */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .filter-pill {
@@ -224,58 +226,30 @@
 
     .filter-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .order-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #fcfdff;
-    }
+    .orders-table-wrap { width: 100%; overflow-x: auto; }
 
-    .order-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid #edf2f7;
-      padding-bottom: 10px;
-    }
+    .orders-table td { white-space: nowrap; }
 
-    .order-meta { font-size: 0.88rem; color: #334155; margin: 10px 0; line-height: 1.7; }
-
-    .order-items-list {
-      background: #fff;
-      border: 1px solid #edf2f7;
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin: 8px 0;
-      font-size: 0.86rem;
-    }
-
-    .order-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 12px;
-    }
+    .order-row:hover td { background: #f8fafc; }
 
     .status-select {
       width: auto;
-      min-width: 170px;
+      min-width: 138px;
       margin-top: 0;
-      padding: 6px 10px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
       font-weight: 700;
+      display: inline-block;
     }
 
     .badge-status {
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       background: #e2e8f0;
       color: #1e293b;
+      display: inline-block;
     }
 
     .st-review { background: #fef3c7; color: #92400e; }
@@ -284,6 +258,27 @@
     .st-pickup { background: #ffedd5; color: #9a3412; }
     .st-done { background: #dcfce7; color: #166534; }
     .st-cancel { background: #fee2e2; color: #991b1b; }
+
+    .details-row { display: none; background: #fcfdff; }
+    .details-row.open { display: table-row; }
+    .details-row td { white-space: normal; padding: 12px 16px; background: #f8fafc; }
+
+    .order-items-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    .order-item-line {
+      padding: 4px 0;
+      border-bottom: 1px dashed #eef2f6;
+    }
+
+    .order-item-line:last-child { border-bottom: none; }
+
+    .actions-cell { display: inline-flex; align-items: center; gap: 6px; }
 
     /* التصنيفات */
     .cat-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -362,11 +357,11 @@
       </div>
 
       <div id="orders-filter-bar" class="filter-bar"></div>
-      <div id="orders-list">جاري تحميل الطلبات...</div>
+      <div id="orders-list" class="orders-table-wrap">جاري تحميل الطلبات...</div>
     </div>
   </div>
 
-  <!-- 2. تبويب المنتجات (مع الألوان والتصنيفات) -->
+  <!-- 2. تبويب المنتجات -->
   <div id="tab-products" style="display:none;">
     <div class="card">
       <h4 id="form-title" class="section-title">إضافة منتج جديد</h4>
@@ -629,7 +624,7 @@
     });
   }
 
-  /* ================== معالجة الطلبات ومراسلة العملاء ================== */
+  /* ================== معالجة الطلبات ومراسلة العملاء (سطر واحد لكل طلبية) ================== */
   async function loadOrders() {
     const list = document.getElementById("orders-list");
     list.innerHTML = "جاري تحميل الطلبات...";
@@ -748,6 +743,16 @@
     }
   }
 
+  function toggleOrderDetails(invoiceId) {
+    const row = document.getElementById(`details-row-${invoiceId}`);
+    const btn = document.getElementById(`toggle-btn-${invoiceId}`);
+    if (!row || !btn) return;
+
+    const isOpen = row.classList.toggle("open");
+    const count = btn.dataset.count || 0;
+    btn.innerHTML = isOpen ? `🔼 إخفاء` : `📦 البنود (${count})`;
+  }
+
   function renderOrdersList() {
     const container = document.getElementById("orders-list");
     const filtered = activeOrderFilter === "الكل"
@@ -759,59 +764,78 @@
       return;
     }
 
-    container.innerHTML = filtered.map(o => {
+    const rowsHtml = filtered.map(o => {
       const options = ORDER_STATUSES.map(st =>
         `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
       ).join("");
 
-      const itemsHtml = (o.items && o.items.length)
-        ? o.items.map(i => {
+      const itemsArray = Array.isArray(o.items) ? o.items : [];
+      const itemsHtml = itemsArray.length
+        ? itemsArray.map(i => {
             const colorBadge = i.color ? ` | اللون: <strong>${i.color}</strong>` : "";
-            return `<div>• <strong>${i.product_name}</strong> — مقاس: ${i.size}${colorBadge} | الكمية: ${i.qty} | المجموع: ${i.subtotal} دج</div>`;
+            return `<div class="order-item-line">• <strong>${i.product_name}</strong> — مقاس: ${i.size}${colorBadge} | الكمية: ${i.qty} | سعر الوحدة: ${i.unit_price} دج | المجموع: <strong>${i.subtotal} دج</strong></div>`;
           }).join("")
         : "<div>لا توجد تفاصيل مسجلة</div>";
 
       const waPhone = normalizePhoneForWhatsApp(o.phone);
       const waBtnHtml = waPhone
-        ? `<button class="btn-sm btn-wa" onclick="messageCustomerWhatsApp('${o.invoice_id}')">💬 مراسلة العميل واتساب (${o.status})</button>`
+        ? `<button class="btn-sm btn-wa" title="مراسلة العميل عبر واتساب" onclick="messageCustomerWhatsApp('${o.invoice_id}')">💬 واتساب</button>`
         : "";
 
       const telBtnHtml = o.phone
-        ? `<a href="tel:${o.phone}" class="btn-sm btn-tel">📞 اتصال: ${o.phone}</a>`
+        ? `<a href="tel:${o.phone}" class="btn-sm btn-tel" title="اتصال بالعميل">📞 اتصال</a>`
         : "";
 
       return `
-        <div class="order-card">
-          <div class="order-top">
-            <div>
-              <strong>🧾 ${o.invoice_id}</strong>
-              <span style="color:var(--muted); font-size:0.84rem; margin-right:8px;">${o.date}</span>
+        <tr class="order-row">
+          <td><strong>${o.invoice_id}</strong></td>
+          <td>${o.customer_name}</td>
+          <td>${o.phone}</td>
+          <td>${o.address}</td>
+          <td><strong>${o.total_amount} دج</strong></td>
+          <td><span class="badge-status ${getStatusClass(o.status)}">${o.status}</span></td>
+          <td>
+            <div class="actions-cell">
+              <button
+                id="toggle-btn-${o.invoice_id}"
+                data-count="${o.items_count}"
+                class="btn-sm btn-details"
+                onclick="toggleOrderDetails('${o.invoice_id}')">
+                📦 البنود (${o.items_count})
+              </button>
+              <select class="status-select" onchange="changeOrderStatus('${o.invoice_id}', this.value)">
+                ${options}
+              </select>
+              ${waBtnHtml}
+              ${telBtnHtml}
             </div>
-            <span class="badge-status ${getStatusClass(o.status)}">${o.status}</span>
-          </div>
-
-          <div class="order-meta">
-            👤 <strong>العميل:</strong> ${o.customer_name}  | 
-            📞 <strong>الهاتف:</strong> ${o.phone}  | 
-            📍 <strong>العنوان:</strong> ${o.address}
-          </div>
-
-          <div class="order-items-list">${itemsHtml}</div>
-
-          <div style="font-weight:800; color:var(--navy); margin-top:6px;">
-            💰 الإجمالي: ${o.total_amount} دج (${o.items_count} قطعة)
-          </div>
-
-          <div class="order-actions">
-            <label style="margin:0;">تغيير المرحلة:</label>
-            <select class="status-select" onchange="changeOrderStatus('${o.invoice_id}', this.value)">
-              ${options}
-            </select>
-            ${waBtnHtml}
-            ${telBtnHtml}
-          </div>
-        </div>`;
+          </td>
+        </tr>
+        <tr id="details-row-${o.invoice_id}" class="details-row">
+          <td colspan="7">
+            <div class="order-items-box">
+              <div style="color:var(--muted); font-size:0.8rem; margin-bottom:6px;">🕒 تاريخ الطلب: ${o.date}</div>
+              ${itemsHtml}
+            </div>
+          </td>
+        </tr>`;
     }).join("");
+
+    container.innerHTML = `
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>الفاتورة</th>
+            <th>العميل</th>
+            <th>الهاتف</th>
+            <th>العنوان</th>
+            <th>الإجمالي</th>
+            <th>الحالة</th>
+            <th>المعالجة والمراسلة</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
   }
 
   /* ================== إدارة التصنيفات ================== */
@@ -900,7 +924,7 @@
     await syncCategoriesToSheet();
   }
 
-  /* ================== إدارة المنتجات (مع الألوان) والإعدادات ================== */
+  /* ================== إدارة المنتجات والإعدادات ================== */
   async function uploadFileToImgBB(file) {
     const formData = new FormData();
     formData.append("image", file);
