@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مسابقة الجرس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif; color: #f5f3ff;
+      background: radial-gradient(ellipse at 50% -20%, #2a1270 0%, #150838 45%, #07021a 100%);
+    }
+    .hidden { display: none !important; }
+
+    /* ───── صفحة الاختيار ───── */
+    .home { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 460px; text-align: center; padding: 28px 22px; border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .bell { font-size: 80px; filter: drop-shadow(0 0 30px rgba(251,191,36,.55)); animation: swing 2.4s ease-in-out infinite; transform-origin: top center; }
+    @keyframes swing { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    h1 { margin: 6px 0 4px; font-size: 30px; font-weight: 900;
+      background: linear-gradient(90deg, #fff, #fde68a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: #a5a0c8; font-weight: 600; margin: 0 0 22px; }
+    .choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; margin-bottom: 12px; border: 0; border-radius: 18px;
+      cursor: pointer; font-family: inherit; color: #fff; text-align: right; transition: transform .1s; }
+    .choice:active { transform: scale(.97); }
+    .choice .ic { font-size: 34px; }
+    .choice b { display: block; font-size: 19px; font-weight: 900; }
+    .choice span { font-size: 13px; opacity: .85; font-weight: 600; }
+    .c-player { background: linear-gradient(135deg, #dc2626, #7f1d1d); box-shadow: 0 10px 30px rgba(220,38,38,.35); }
+    .c-aud { background: linear-gradient(135deg, #7c3aed, #4c1d95); box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+    .code-box { margin-top: 6px; }
+    .code-in { width: 100%; padding: 15px; border-radius: 16px; border: 2px solid rgba(255,255,255,.15); background: rgba(0,0,0,.3); color: #fff;
+      font-family: inherit; font-size: 26px; font-weight: 900; text-align: center; letter-spacing: 6px; outline: none; }
+    .code-in:focus { border-color: #a78bfa; }
+    .go { width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 16px; cursor: pointer; font-family: inherit; font-size: 18px; font-weight: 900;
+      color: #1c1103; background: linear-gradient(135deg, #fde047, #f59e0b); }
+    .back-link { display: inline-block; margin-top: 12px; color: #a5a0c8; font-weight: 700; cursor: pointer; }
+    .err { color: #fca5a5; font-weight: 700; min-height: 22px; margin-top: 8px; }
+
+    /* ───── إطار اللعبة ───── */
+    .stage { position: fixed; inset: 0; background: #07021a; }
+    .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .bar { position: fixed; top: 8px; right: 8px; z-index: 10; display: flex; gap: 6px; opacity: .55; transition: opacity .2s; }
+    .bar:hover { opacity: 1; }
+    .bar button, .bar a { font-family: inherit; font-size: 12px; font-weight: 800; color: #fff; text-decoration: none; cursor: pointer;
+      background: rgba(20,10,50,.85); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 6px 10px; }
+    .loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; }
+    .spin { width: 54px; height: 54px; border-radius: 50%; border: 5px solid rgba(255,255,255,.15); border-top-color: #fbbf24; animation: rot 1s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .help { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9; padding: 12px 14px; text-align: center; font-size: 13px; font-weight: 700;
+      background: rgba(20,10,50,.95); border-top: 1px solid rgba(255,255,255,.15); }
+    .help a { color: #fde68a; }
+    .help .x { margin-right: 10px; cursor: pointer; color: #a5a0c8; }
+  </style>
+</head>
+<body>
+
+  <!-- اختيار الدور -->
+  <section class="home" id="home">
+    <div class="card">
+      <div class="bell">🔔</div>
+      <h1>مسابقة الجرس</h1>
+      <p class="sub">اختر طريقة الدخول</p>
+
+      <div id="choices">
+        <button class="choice c-player" onclick="showCode()">
+          <div class="ic">🙋</div><div><b>أنا متسابق</b><span>أدخل رقم تسجيلك وشارك في الإجابة</span></div>
+        </button>
+        <button class="choice c-aud" onclick="openAudience()">
+          <div class="ic">📺</div><div><b>شاشة الجمهور</b><span>تابع الأسئلة والنتائج مباشرة</span></div>
+        </button>
+      </div>
+
+      <div class="code-box hidden" id="codeBox">
+        <input class="code-in" id="codeIn" inputmode="numeric" placeholder="رقم التسجيل" autocomplete="off">
+        <button class="go" onclick="openPlayer()">🚀 دخول المسابقة</button>
+        <div class="err" id="err"></div>
+        <span class="back-link" onclick="backHome()">↩ رجوع</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- اللعبة داخل الصفحة -->
+  <section class="stage hidden" id="stage">
+    <div class="loading" id="loading"><div class="spin"></div><div>جارٍ تحميل المسابقة…</div></div>
+    <iframe id="frame" allow="autoplay; fullscreen; vibrate" allowfullscreen></iframe>
+    <div class="bar">
+      <button onclick="backHome()">↩ رجوع</button>
+      <button id="fsBtn" onclick="goFullscreen()">⛶ ملء الشاشة</button>
+    </div>
+    <div class="help hidden" id="help">
+      لم تظهر اللعبة؟ <a id="directLink" href="#" target="_blank" rel="noopener">افتحها مباشرة</a>
+      أو افتح هذه الصفحة في نافذة تصفح متخفٍّ.
+      <span class="x" onclick="this.parentNode.classList.add('hidden')">✕</span>
+    </div>
+  </section>
+
+  <script>
+    /* ═══════ ضع هنا رابط النشر (ينتهي بـ /exec) ═══════ */
+    const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxvIv3Pjss0L5N8sW-sOZoubekHnyMpqjnDyD0VXTJIz_Y-zRRH2ArPydgvQObZdqKs/exec';
+
+    const $ = id => document.getElementById(id);
+    const store = {
+      get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    let helpTimer = null;
+
+    function showCode() {
+      $('choices').classList.add('hidden');
+      $('codeBox').classList.remove('hidden');
+      $('codeIn').value = store.get('buzzer_launch_code');
+      setTimeout(() => $('codeIn').focus(), 50);
+    }
+    function backHome() {
+      $('frame').src = 'about:blank';
+      $('stage').classList.add('hidden');
+      $('home').classList.remove('hidden');
+      $('choices').classList.remove('hidden');
+      $('codeBox').classList.add('hidden');
+      $('err').textContent = '';
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+      history.replaceState(null, '', location.pathname);
+    }
+    function openPlayer(codeArg) {
+      const code = String(codeArg || $('codeIn').value || '').trim();
+      if (!/^[0-9A-Za-z\-]{1,20}$/.test(code)) { $('err').textContent = 'أدخل رقم تسجيل صحيح.'; return; }
+      store.set('buzzer_launch_code', code);
+      load(WEBAPP_URL + '?role=player&code=' + encodeURIComponent(code), 'player', code);
+    }
+    function openAudience() {
+      load(WEBAPP_URL + '?role=audience', 'audience');
+    }
+    function load(url, mode, code) {
+      $('home').classList.add('hidden');
+      $('stage').classList.remove('hidden');
+      $('loading').classList.remove('hidden');
+      $('help').classList.add('hidden');
+      $('directLink').href = url;
+      $('fsBtn').classList.toggle('hidden', mode !== 'audience');
+      $('frame').onload = () => { $('loading').classList.add('hidden'); };
+      $('frame').src = url;
+      history.replaceState(null, '', '?mode=' + mode + (code ? '&code=' + encodeURIComponent(code) : ''));
+      clearTimeout(helpTimer);
+      helpTimer = setTimeout(() => $('help').classList.remove('hidden'), 9000);
+    }
+    function goFullscreen() {
+      try { if (!document.fullscreenElement) $('stage').requestFullscreen(); else document.exitFullscreen(); } catch (e) {}
+    }
+    $('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') openPlayer(); });
+
+    // روابط مباشرة: index.html?mode=audience  أو  index.html?code=1030
+    (function () {
+      const p = new URLSearchParams(location.search);
+      if (p.get('mode') === 'audience') openAudience();
+      else if (p.get('code')) openPlayer(p.get('code'));
+    })();
+  </script>
+</body>
+</html>
