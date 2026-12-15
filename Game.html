@@ -131,10 +131,10 @@
       const code = String(codeArg || $('codeIn').value || '').trim();
       if (!/^[0-9A-Za-z\-]{1,20}$/.test(code)) { $('err').textContent = 'أدخل رقم تسجيل صحيح.'; return; }
       store.set('buzzer_launch_code', code);
-      load(WEBAPP_URL + '?role=player&code=' + encodeURIComponent(code), 'player', code);
+      location.href = 'player.html?code=' + encodeURIComponent(code);
     }
     function openAudience() {
-      load(WEBAPP_URL + '?role=audience', 'audience');
+      location.href = 'audience.html';
     }
     function load(url, mode, code) {
       $('home').classList.add('hidden');
