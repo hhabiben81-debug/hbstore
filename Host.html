@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المقدم — مسابقة الجرس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0618; --panel: #140e2b; --panel2: #1b1438; --line: #2d2454; --text: #f1edff; --muted: #9a93c2;
+      --violet: #8b5cf6; --cyan: #22d3ee; --gold: #fbbf24; --green: #22c55e; --red: #ef4444; --amber: #f59e0b; --pink: #f472b6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Cairo', Tahoma, Arial, sans-serif; background: radial-gradient(ellipse at top, #1d1145, var(--bg) 60%); background-attachment: fixed; color: var(--text); padding: 16px; font-size: 14px; }
+    .shell { max-width: 1280px; margin: auto; }
+    .hidden { display: none !important; }
+    h3 { margin: 0 0 12px; font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    h3 .sp { flex: 1; }
+    .muted { color: var(--muted); }
+    small.muted { font-size: 12px; }
+
+    /* ───── الشريط العلوي ───── */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, var(--gold), var(--amber)); }
+    .brand b { display: block; font-size: 17px; font-weight: 900; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: #d6d0f5; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, var(--violet), #6d28d9); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(139,92,246,.4); }
+
+    /* ───── شريط الحالة ───── */
+    .strip { display: grid; grid-template-columns: auto 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 12px; align-items: stretch; }
+    @media (max-width: 900px) { .strip { grid-template-columns: 1fr 1fr; } }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; min-width: 0; }
+    .kpi .kl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kpi .kv { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-timer { display: flex; align-items: center; gap: 10px; }
+    .ring { position: relative; width: 52px; height: 52px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .trk { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 10; }
+    .ring .prg { fill: none; stroke: var(--green); stroke-width: 10; stroke-linecap: round; }
+    .ring .n { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 16px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .b-open { background: rgba(34,197,94,.2); color: #86efac; } .b-closed { background: rgba(100,116,139,.25); color: #cbd5e1; }
+    .b-grace { background: rgba(245,158,11,.2); color: #fde68a; } .b-buzz { background: rgba(244,114,182,.2); color: #fbcfe8; }
+    .screen-sw { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 6px; align-items: center; }
+    .screen-sw button { border: 0; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; background: transparent; color: var(--muted); }
+    .screen-sw button.on { background: var(--panel2); color: #fff; box-shadow: inset 0 0 0 1px var(--violet); }
+
+    .panel { display: none; } .panel.active { display: block; }
+    .grid2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
+    @media (max-width: 980px) { .grid2 { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+
+    label.f { display: block; font-size: 12px; font-weight: 700; color: #cfc8ef; margin: 10px 0 4px; }
+    input[type=text], input[type=number], input[type=password], textarea, select {
+      width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--line); background: #0c0820; color: var(--text); font-family: inherit; font-size: 14px; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
+    textarea { min-height: 70px; resize: vertical; line-height: 1.6; }
+    .row { display: grid; gap: 10px; } .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; } .c4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 640px) { .c2, .c3, .c4 { grid-template-columns: 1fr 1fr; } }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { padding: 10px 14px; border: 0; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; color: #fff; background: #2d2454; transition: transform .1s, opacity .2s; white-space: nowrap; }
+    .btn:hover { opacity: .9; } .btn:active { transform: scale(.97); } .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn.big { padding: 13px 18px; font-size: 15px; }
+    .g { background: linear-gradient(135deg, #22c55e, #15803d); } .r { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .a { background: linear-gradient(135deg, #f59e0b, #b45309); } .v { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .c { background: linear-gradient(135deg, #06b6d4, #0e7490); } .gd { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1103; }
+    .ghost { background: transparent; border: 1px solid var(--line); }
+    .sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+
+    /* ───── بنك الأسئلة في المُعِدّ ───── */
+    .qtools { display: grid; grid-template-columns: 1fr 1.3fr auto auto; gap: 8px; align-items: center; }
+    @media (max-width: 640px) { .qtools { grid-template-columns: 1fr 1fr; } }
+    .qlist { max-height: 250px; overflow: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #0c0820; }
+    .qi { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid #1d1640; cursor: pointer; }
+    .qi:hover { background: #1a1236; } .qi.sel { background: rgba(139,92,246,.22); }
+    .qi.used { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+    .qi .id { font-size: 11px; color: var(--muted); font-weight: 800; }
+    .qi .cat { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: rgba(34,211,238,.15); color: #a5f3fc; white-space: nowrap; }
+    .qi .tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .opt-row { display: grid; grid-template-columns: 34px 1fr 38px; gap: 6px; align-items: center; }
+    .opt-row .lt { width: 34px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; }
+    .opt-row:nth-child(1) .lt { background: #7c3aed; } .opt-row:nth-child(2) .lt { background: #0284c7; }
+    .opt-row:nth-child(3) .lt { background: #d97706; } .opt-row:nth-child(4) .lt { background: #db2777; }
+    .mk { width: 38px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #0c0820; color: var(--muted); cursor: pointer; font-size: 16px; }
+    .mk.on { background: var(--green); color: #052e16; border-color: var(--green); }
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 640px) { .opts-grid { grid-template-columns: 1fr; } }
+
+    /* ───── المراقبة الحية ───── */
+    .live-q { padding: 14px; border-radius: 14px; background: #0c0820; border-right: 4px solid var(--violet); font-size: 17px; font-weight: 800; line-height: 1.6; min-height: 60px; }
+    .live-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .live-opts div { padding: 8px 10px; border-radius: 10px; background: #0c0820; border: 1px solid var(--line); font-weight: 700; }
+    .live-opts .ok { border-color: var(--green); background: rgba(34,197,94,.15); }
+    .live-opts .pick { outline: 2px solid var(--gold); }
+    .live-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .buzz-panel { margin-top: 12px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(244,114,182,.18), rgba(139,92,246,.15)); border: 1px solid rgba(244,114,182,.5); animation: pop .4s; }
+    @keyframes pop { from { transform: scale(.95); opacity: 0; } }
+    .buzz-panel .who { font-size: 22px; font-weight: 900; }
+    .buzz-panel .ans { font-size: 16px; font-weight: 700; margin: 4px 0 8px; }
+    .match { display: inline-block; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; }
+    .match.y { background: rgba(34,197,94,.25); color: #86efac; } .match.n { background: rgba(239,68,68,.25); color: #fca5a5; } .match.u { background: rgba(148,163,184,.2); color: #e2e8f0; }
+    .ctrl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .mini-board .mb { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; padding: 6px 8px; border-radius: 10px; margin-bottom: 4px; background: #0c0820; }
+    .mini-board .mb b { color: var(--gold); }
+
+    /* ───── الجداول ───── */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #221a45; text-align: center; vertical-align: middle; }
+    th { color: #b9b0ea; font-size: 12px; font-weight: 800; background: #0f0a24; position: sticky; top: 0; }
+    td.tl { text-align: right; }
+    .tbl-wrap { max-height: 520px; overflow: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .name-in { min-width: 140px; }
+    .name-in.saving { border-color: var(--amber); } .name-in.saved { border-color: var(--green); } .name-in.err { border-color: var(--red); }
+    .code-pill { font-weight: 900; font-family: monospace; font-size: 15px; letter-spacing: 1px; color: var(--cyan); }
+    .score-cell { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .score-cell b { min-width: 36px; font-size: 16px; color: var(--gold); }
+
+    /* ───── المعالج ───── */
+    .step { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .step .n { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; background: linear-gradient(135deg, var(--violet), #6d28d9); }
+    .step b { font-size: 16px; }
+    .src-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 760px) { .src-grid { grid-template-columns: 1fr 1fr; } }
+    .src { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #0c0820; cursor: pointer; text-align: right; color: var(--text); font-family: inherit; }
+    .src b { display: block; font-size: 14px; } .src span { font-size: 11px; color: var(--muted); }
+    .src.on { border-color: var(--violet); background: rgba(139,92,246,.18); box-shadow: 0 0 0 2px rgba(139,92,246,.35); }
+    .src-panel { margin-top: 12px; padding: 12px; border-radius: 14px; background: #0f0a24; border: 1px dashed var(--line); }
+    .stats-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .st { padding: 8px 12px; border-radius: 12px; background: #0c0820; border: 1px solid var(--line); }
+    .st b { display: block; font-size: 18px; color: var(--gold); }
+    .st span { font-size: 11px; color: var(--muted); }
+    .cat-chip { display: inline-block; margin: 2px; padding: 3px 10px; border-radius: 999px; background: rgba(34,211,238,.12); color: #a5f3fc; font-size: 12px; font-weight: 700; }
+    .warns { max-height: 120px; overflow: auto; font-size: 12px; color: #fde68a; background: rgba(245,158,11,.08); border-radius: 10px; padding: 8px 12px; margin-top: 8px; }
+    .radio-line { display: flex; gap: 8px; flex-wrap: wrap; }
+    .radio-line label { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: #0c0820; cursor: pointer; font-weight: 700; }
+    .radio-line input { width: auto; margin: 0; }
+    .chk { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-weight: 700; cursor: pointer; }
+    .chk input { width: auto; margin: 0; }
+    .fmt { font-family: monospace; direction: ltr; text-align: left; background: #07051a; padding: 8px 10px; border-radius: 8px; font-size: 12px; color: #c4b5fd; overflow: auto; white-space: pre; }
+    .link-row { display: grid; grid-template-columns: 120px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    @media (max-width: 640px) { .link-row { grid-template-columns: 1fr auto auto; } .link-row b { grid-column: 1 / -1; } }
+    .link-row input { direction: ltr; font-size: 12px; }
+
+    /* ───── التنبيهات والنوافذ ───── */
+    .toasts { position: fixed; bottom: 16px; left: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+    .toast { padding: 12px 16px; border-radius: 14px; font-weight: 800; background: #1f1745; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: tin .3s; }
+    .toast.ok { border-color: rgba(34,197,94,.6); } .toast.err { border-color: rgba(239,68,68,.7); color: #fecaca; }
+    @keyframes tin { from { opacity: 0; transform: translateY(20px); } }
+    .modal { position: fixed; inset: 0; z-index: 150; background: rgba(5,3,15,.75); display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+    .modal.show { display: flex; }
+    .modal .box { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; text-align: center; }
+    .modal .box p { font-size: 16px; font-weight: 700; line-height: 1.7; white-space: pre-line; }
+    .login-box .logo { margin: 0 auto 10px; width: 64px; height: 64px; font-size: 32px; }
+  </style>
+  <script>
+    /* ═══════ رابط نشر Apps Script (ينتهي بـ /exec) — غيّره إذا أنشأت نشراً جديداً ═══════ */
+    const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxvIv3Pjss0L5N8sW-sOZoubekHnyMpqjnDyD0VXTJIz_Y-zRRH2ArPydgvQObZdqKs/exec';
+
+    /* بديل google.script.run عبر POST (دون حساب Google، ويتحمل البيانات الكبيرة) */
+    (function () {
+      function runner() {
+        let onOk = null, onFail = null, P;
+        const base = {
+          withSuccessHandler(fn) { onOk = fn; return P; },
+          withFailureHandler(fn) { onFail = fn; return P; }
+        };
+        P = new Proxy(base, {
+          get(t, name) {
+            if (name in t) return t[name];
+            return function () {
+              const args = Array.prototype.slice.call(arguments);
+              fetch(WEBAPP_URL, {
+                method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ fn: name, args: args })
+              })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                .then(txt => {
+                  let j;
+                  try { j = JSON.parse(txt); } catch (e) { throw new Error('رد غير متوقع من الخادم — تأكد من الرابط وإعدادات النشر'); }
+                  if (!j.ok) throw new Error(j.error || 'خطأ في الخادم');
+                  if (onOk) onOk(j.data);
+                })
+                .catch(err => { if (onFail) onFail(err); else console.error(err); });
+            };
+          }
+        });
+        return P;
+      }
+      window.google = { script: { get run() { return runner(); } } };
+    })();
+    // رابط صفحة مستضافة بجانب هذه الصفحة
+    const pageUrl = name => new URL(name, location.href).href;
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <!-- الشريط العلوي -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">🎙</div>
+        <div><b id="compTitle">لوحة المقدم</b><span>إدارة الأسئلة والأدوار والمؤقت والمتسابقين</span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="live">🎬 الجولة المباشرة</button>
+        <button class="tab" data-tab="players">👥 المتسابقون</button>
+        <button class="tab" data-tab="questions">📚 بنك الأسئلة</button>
+        <button class="tab" data-tab="newgame">🚀 مسابقة جديدة</button>
+        <button class="tab" data-tab="settings">⚙️ الإعدادات</button>
+      </div>
+    </div>
+
+    <!-- شريط الحالة -->
+    <div class="strip">
+      <div class="kpi mini-timer">
+        <div class="ring"><svg viewBox="0 0 60 60"><circle class="trk" cx="30" cy="30" r="24"></circle><circle class="prg" id="ringArc" cx="30" cy="30" r="24"></circle></svg><div class="n" id="ringNum">--</div></div>
+        <div><div class="kl">الحالة</div><div class="kv"><span class="badge b-closed" id="phaseBadge">مغلق</span></div></div>
+      </div>
+      <div class="kpi"><div class="kl" id="kpiRound">السؤال الحالي</div><div class="kv" id="kpiQ">—</div></div>
+      <div class="kpi"><div class="kl">موجّه إلى</div><div class="kv" id="kpiTarget">—</div></div>
+      <div class="kpi"><div class="kl">الأسئلة المتبقية</div><div class="kv" id="kpiLeft">—</div></div>
+      <div class="screen-sw" title="ما يظهر على شاشة الجمهور">
+        <button data-screen="GAME">▶ السؤال</button>
+        <button data-screen="WAIT">⏸ انتظار</button>
+        <button data-screen="PODIUM">🏆 تتويج</button>
+      </div>
+    </div>
+
+    <!-- ═════ 1. الجولة المباشرة ═════ -->
+    <div class="panel active" id="tab-live">
+      <div class="grid2">
+        <div class="card">
+          <h3>📝 إعداد السؤال <span class="sp"></span><button class="btn sm ghost" onclick="clearComposer()">🧹 تفريغ</button></h3>
+          <div class="qtools">
+            <select id="fCat" onchange="renderQList()"><option value="">كل المجالات</option></select>
+            <input type="text" id="fSearch" placeholder="🔍 بحث في الأسئلة…" oninput="renderQList()">
+            <label class="chk" style="margin:0"><input type="checkbox" id="fHideUsed" checked onchange="renderQList()"> إخفاء المستخدمة</label>
+            <button class="btn sm v" onclick="randomQuestion()">🎲 عشوائي</button>
+          </div>
+          <div class="qlist" id="qList"></div>
+
+          <label class="f">نص السؤال</label>
+          <textarea id="qText" placeholder="اكتب نص السؤال أو اختره من البنك أعلاه…"></textarea>
+
+          <label class="f">الخيارات (اتركها فارغة لسؤال الجرس المفتوح) — اضغط ✓ لتحديد الصحيحة</label>
+          <div class="opts-grid" id="optInputs">
+            <div class="opt-row"><div class="lt">أ</div><input type="text" class="oi"><button class="mk" title="الإجابة الصحيحة">✓</button></div>
+            <div class="opt-row"><div class="lt">ب</div><input type="text" class="oi"><button class="mk" title="الإجابة الصحيحة">✓</button></div>
+            <div class="opt-row"><div class="lt">ج</div><input type="text" class="oi"><button class="mk" title="الإجابة الصحيحة">✓</button></div>
+            <div class="opt-row"><div class="lt">د</div><input type="text" class="oi"><button class="mk" title="الإجابة الصحيحة">✓</button></div>
+          </div>
+
+          <div class="row c2">
+            <div><label class="f">الإجابة الصحيحة (مرجع للمقدم)</label><input type="text" id="qAns" placeholder="الإجابة الصحيحة"></div>
+            <div><label class="f">المجال</label><input type="text" id="qCat" placeholder="مثال: علمي"></div>
+          </div>
+          <div class="row c3">
+            <div><label class="f">النقاط</label><input type="number" id="qPts" value="10" min="0"></div>
+            <div><label class="f">المدة (ث)</label><input type="number" id="qDur" value="20" min="3" max="600"></div>
+            <div><label class="f">توجيه إلى</label><select id="pTarget"><option value="ALL">🌐 الجميع (الأسرع)</option></select></div>
+          </div>
+          <div class="btns">
+            <button class="btn big g" onclick="launch(true)">🚀 إطلاق وفتح الجرس</button>
+            <button class="btn big a" onclick="launch(false)">👁 عرض دون فتح</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>📡 المراقبة الحية</h3>
+            <div class="live-q" id="liveQ">لا يوجد سؤال نشط</div>
+            <div class="live-opts" id="liveOpts"></div>
+            <div class="live-meta" id="liveMeta"></div>
+
+            <div class="buzz-panel hidden" id="buzzPanel">
+              <div class="who" id="bzWho"></div>
+              <div class="ans" id="bzAns"></div>
+              <div id="bzMatch"></div>
+              <div class="row c2" style="margin-top:8px">
+                <div><label class="f" style="margin-top:0">نقاط الإجابة الصحيحة</label><input type="number" id="bzPts" min="0"></div>
+                <div><label class="f" style="margin-top:0">مدة إعادة الفتح (ث)</label><input type="number" id="bzDur" min="3"></div>
+              </div>
+              <div class="btns">
+                <button class="btn big g" onclick="judge(true)">✅ صحيحة</button>
+                <button class="btn big r" onclick="judge(false)">❌ خاطئة</button>
+                <button class="btn big a" id="btnReopen" onclick="judge(false, true)">❌ خاطئة + فتح للبقية</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <button class="btn g" id="btnLock" onclick="toggleLock()">🔓 فتح الجرس</button>
+              <button class="btn c" onclick="reveal()">💡 كشف الإجابة</button>
+              <button class="btn v" onclick="nextQuestion()">⏭ السؤال التالي</button>
+            </div>
+          </div>
+          <div class="card mini-board">
+            <h3>🏆 الصدارة الآن</h3>
+            <div id="miniBoard"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════ 2. المتسابقون ═════ -->
+    <div class="panel" id="tab-players">
+      <div class="grid2">
+        <div class="card">
+          <h3>➕ إضافة متسابق</h3>
+          <div class="row c2">
+            <div><label class="f">الاسم / الفريق</label><input type="text" id="pName" placeholder="مثال: فريق الأمل"></div>
+            <div><label class="f">رقم التسجيل (اختياري)</label><input type="text" id="pCode" placeholder="يُولّد تلقائياً"></div>
+          </div>
+          <div class="btns"><button class="btn c" onclick="addPlayer()">➕ إضافة</button></div>
+        </div>
+        <div class="card">
+          <h3>📋 إضافة جماعية</h3>
+          <textarea id="pBulk" placeholder="اسم في كل سطر&#10;فريق النجوم&#10;فريق الأمل&#10;أحمد بن علي"></textarea>
+          <div class="btns"><button class="btn v" onclick="addBulk()">➕ إضافة الكل بأرقام تلقائية</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>👥 المتسابقون والنقاط
+          <span class="sp"></span>
+          <small class="muted">قيمة التعديل:</small><input type="number" id="adjStep" value="5" style="width:70px">
+          <button class="btn sm ghost" onclick="copyCodes()">📋 نسخ قائمة الرموز</button>
+        </h3>
+        <p class="muted" style="margin-top:-6px">✏️ عدّل الاسم مباشرة في الخانة ثم اضغط Enter أو انتقل خارجها ليُحفظ تلقائياً.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>الرمز</th><th>الاسم</th><th>النقاط</th><th>✔</th><th>✘</th><th>إجراءات</th></tr></thead>
+            <tbody id="playersBody"><tr><td colspan="7">جارٍ التحميل…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════ 3. بنك الأسئلة ═════ -->
+    <div class="panel" id="tab-questions">
+      <div class="card">
+        <h3>📚 بنك الأسئلة الحالي <span class="sp"></span>
+          <button class="btn sm a" onclick="resetUsage()">♻️ إتاحة كل الأسئلة</button>
+          <button class="btn sm c" onclick="openQEditor()">➕ سؤال جديد</button>
+        </h3>
+        <div class="stats-row" id="bankStats"></div>
+        <div class="qtools" style="grid-template-columns: 1fr 2fr">
+          <select id="bCat" onchange="renderBank()"><option value="">كل المجالات</option></select>
+          <input type="text" id="bSearch" placeholder="🔍 بحث…" oninput="renderBank()">
+        </div>
+        <div id="qEditor" class="src-panel hidden">
+          <h3 id="qeTitle">➕ سؤال جديد</h3>
+          <input type="hidden" id="qeId">
+          <label class="f">نص السؤال</label><textarea id="qeText"></textarea>
+          <div class="row c4">
+            <div><label class="f">الخيار أ</label><input type="text" id="qeA"></div>
+            <div><label class="f">الخيار ب</label><input type="text" id="qeB"></div>
+            <div><label class="f">الخيار ج</label><input type="text" id="qeC"></div>
+            <div><label class="f">الخيار د</label><input type="text" id="qeD"></div>
+          </div>
+          <div class="row c3">
+            <div><label class="f">الإجابة الصحيحة (نص أو حرف أ/ب/ج/د)</label><input type="text" id="qeAns"></div>
+            <div><label class="f">المجال</label><input type="text" id="qeCat"></div>
+            <div><label class="f">النقاط</label><input type="number" id="qePts" value="10"></div>
+          </div>
+          <div class="btns"><button class="btn g" onclick="saveQ()">💾 حفظ</button><button class="btn ghost" onclick="closeQEditor()">إلغاء</button></div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>ID</th><th>المجال</th><th>السؤال</th><th>الإجابة</th><th>نقاط</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+            <tbody id="bankBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════ 4. مسابقة جديدة ═════ -->
+    <div class="panel" id="tab-newgame">
+      <div class="card">
+        <div class="step"><div class="n">1</div><b>معلومات المسابقة</b></div>
+        <div class="row c3">
+          <div><label class="f">عنوان المسابقة (يظهر للجمهور)</label><input type="text" id="ngTitle"></div>
+          <div><label class="f">مدة الإجابة الافتراضية (ث)</label><input type="number" id="ngDur" min="3"></div>
+          <div><label class="f">النقاط الافتراضية للسؤال</label><input type="number" id="ngPts" min="0"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step"><div class="n">2</div><b>تحميل أسئلة هذه المسابقة</b></div>
+        <div class="src-grid" id="srcGrid">
+          <button class="src on" data-src="paste"><b>📋 لصق من Excel / Sheets</b><span>انسخ الصفوف والصقها مباشرة</span></button>
+          <button class="src" data-src="file"><b>📁 رفع ملف</b><span>Excel ‏(.xlsx) أو CSV</span></button>
+          <button class="src" data-src="sheet"><b>📑 ورقة من هذا الجدول</b><span>بنوك أسئلة محفوظة كأوراق</span></button>
+          <button class="src" data-src="url"><b>🔗 جدول Google آخر</b><span>بالرابط</span></button>
+          <button class="src" data-src="default"><b>⭐ البنك الافتراضي</b><span>40 سؤالاً متنوعاً</span></button>
+          <button class="src" data-src="keep"><b>♻️ الإبقاء على الحالية</b><span>دون تحميل جديد</span></button>
+        </div>
+
+        <div class="src-panel" data-for="paste">
+          <p class="muted" style="margin-top:0">الأعمدة بالترتيب (مع أو بدون صف عناوين). الإجابة تُكتب نصاً أو حرفاً (أ/ب/ج/د أو A-D أو 1-4):</p>
+          <div class="fmt">المجال | السؤال | الخيار أ | الخيار ب | الخيار ج | الخيار د | الإجابة الصحيحة | النقاط</div>
+          <p class="muted">أسئلة مفتوحة دون خيارات: <span class="fmt" style="display:inline-block;padding:2px 8px">المجال | السؤال | الإجابة</span></p>
+          <textarea id="pasteBox" style="min-height:140px;direction:rtl" placeholder="الصق هنا…"></textarea>
+          <div class="btns"><button class="btn sm ghost" onclick="fillSample()">📝 إدراج مثال</button></div>
+        </div>
+        <div class="src-panel hidden" data-for="file">
+          <input type="file" id="fileIn" accept=".csv,.txt,.tsv,.xlsx,.xls">
+          <div id="fileSheetWrap" class="hidden" style="margin-top:8px"><label class="f">الورقة داخل الملف</label><select id="fileSheet"></select></div>
+          <p class="muted" id="fileInfo">نفس ترتيب الأعمدة أعلاه، أو أي ترتيب مع صف عناوين (السؤال، الإجابة، الخيار…).</p>
+        </div>
+        <div class="src-panel hidden" data-for="sheet">
+          <div class="row c2" style="align-items:end">
+            <div><label class="f">اختر الورقة</label><select id="srcSheet"></select></div>
+            <div><button class="btn sm ghost" onclick="loadSources()">🔄 تحديث القائمة</button></div>
+          </div>
+          <p class="muted">💡 احفظ كل بنك أسئلة في ورقة مستقلة داخل هذا الجدول (مثل: «علوم»، «دين»، «رياضة») واختر منها عند كل مسابقة.</p>
+        </div>
+        <div class="src-panel hidden" data-for="url">
+          <div class="row c2">
+            <div><label class="f">رابط جدول Google</label><input type="text" id="srcUrl" placeholder="https://docs.google.com/spreadsheets/d/…" style="direction:ltr"></div>
+            <div><label class="f">اسم الورقة (اختياري — الأولى افتراضياً)</label><input type="text" id="srcUrlSheet"></div>
+          </div>
+        </div>
+        <div class="src-panel hidden" data-for="default"><p class="muted" style="margin:0">⭐ سيُحمَّل البنك المدمج: 14 ثقافي، 13 علمي، 13 ديني.</p></div>
+        <div class="src-panel hidden" data-for="keep">
+          <label class="chk"><input type="checkbox" id="ngResetUsage" checked> إعادة إتاحة جميع الأسئلة الحالية</label>
+        </div>
+
+        <div id="importExtra">
+          <div class="row c3">
+            <div><label class="f">مجال افتراضي (للأسئلة دون مجال)</label><input type="text" id="impCat" placeholder="عام"></div>
+            <div><label class="f">طريقة التحميل</label>
+              <select id="impMode"><option value="replace">استبدال الأسئلة الحالية</option><option value="append">إضافة إلى الأسئلة الحالية</option></select></div>
+            <div style="display:flex;align-items:end"><button class="btn v" style="width:100%" onclick="preview()">🔍 معاينة الأسئلة</button></div>
+          </div>
+        </div>
+        <div id="previewBox" class="hidden" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <div class="step"><div class="n">3</div><b>المتسابقون</b></div>
+        <div class="radio-line">
+          <label><input type="radio" name="ngPlayers" value="reset" checked> تصفير النقاط مع إبقاء المتسابقين</label>
+          <label><input type="radio" name="ngPlayers" value="keep"> الإبقاء على النقاط</label>
+          <label><input type="radio" name="ngPlayers" value="clear"> حذف جميع المتسابقين</label>
+        </div>
+        <div class="btns" style="margin-top:18px">
+          <button class="btn big gd" onclick="startCompetition()">🎬 إطلاق المسابقة الجديدة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═════ 5. الإعدادات ═════ -->
+    <div class="panel" id="tab-settings">
+      <div class="grid2">
+        <div class="card">
+          <h3>⚙️ قواعد اللعب</h3>
+          <div class="row c2">
+            <div><label class="f">عنوان المسابقة</label><input type="text" id="sTitle"></div>
+            <div><label class="f">النقاط الافتراضية</label><input type="number" id="sPts" min="0"></div>
+            <div><label class="f">مدة الإجابة الافتراضية (ث)</label><input type="number" id="sDur" min="3"></div>
+            <div><label class="f">المهلة الإضافية بعد انتهاء الوقت (ث)</label><input type="number" id="sGrace" min="0"></div>
+            <div><label class="f">خصم نقاط عند الخطأ (0 = بدون)</label><input type="number" id="sPen" min="0"></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="sShuffle"> خلط ترتيب الخيارات عند عرض كل سؤال</label>
+          <label class="chk"><input type="checkbox" id="sRebuzz"> السماح بفتح السؤال للبقية بعد إجابة خاطئة</label>
+          <div class="btns"><button class="btn g" onclick="saveSettings()">💾 حفظ الإعدادات</button></div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>🔗 روابط الواجهات</h3>
+            <div id="links"><p class="muted">انشر المشروع كتطبيق ويب لتظهر الروابط.</p></div>
+          </div>
+          <div class="card">
+            <h3>🔐 رمز دخول المقدم</h3>
+            <p class="muted" id="pinState" style="margin-top:0"></p>
+            <div class="row c2" style="align-items:end">
+              <div><input type="password" id="newPin" placeholder="رمز جديد (فارغ = إلغاء الحماية)"></div>
+              <div><button class="btn v" onclick="savePin()">حفظ الرمز</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد -->
+  <div class="modal" id="askModal"><div class="box"><p id="askMsg"></p><div class="btns" style="justify-content:center"><button class="btn r" id="askYes">نعم، متابعة</button><button class="btn ghost" id="askNo">إلغاء</button></div></div></div>
+  <!-- نافذة الدخول -->
+  <div class="modal" id="loginModal"><div class="box login-box">
+    <div class="logo">🔐</div><h3 style="justify-content:center">دخول المقدم</h3>
+    <input type="password" id="pinIn" placeholder="رمز المقدم" style="text-align:center;font-size:20px">
+    <div class="muted" id="pinErr" style="min-height:22px;color:#fca5a5;margin-top:6px"></div>
+    <div class="btns" style="justify-content:center"><button class="btn v big" onclick="tryPin()">دخول</button></div>
+  </div></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LET = ['أ', 'ب', 'ج', 'د'];
+    const ARC = 2 * Math.PI * 24;
+    const ss = {
+      get(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+      set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+    };
+
+    let PIN = ss.get('host_pin');
+    let BOOT = { questions: [], players: [], settings: {}, sources: [], url: '' };
+    let FEED = null, offset = 0, polling = null, inflight = false;
+    let selectedQ = null, buzzKey = '', src = 'paste', importRows = null, importPreview = null, fileBook = null;
+
+    /* ───── أدوات عامة ───── */
+    function toast(msg, type) {
+      if (!msg) return;
+      const t = document.createElement('div');
+      t.className = 'toast ' + (type || '');
+      t.textContent = msg;
+      $('toasts').appendChild(t);
+      setTimeout(() => t.remove(), 3800);
+    }
+    function ask(msg) {
+      return new Promise(res => {
+        $('askMsg').textContent = msg;
+        $('askModal').classList.add('show');
+        $('askYes').onclick = () => { $('askModal').classList.remove('show'); res(true); };
+        $('askNo').onclick = () => { $('askModal').classList.remove('show'); res(false); };
+      });
+    }
+    function api(action, payload, silent) {
+      return new Promise(resolve => {
+        google.script.run
+          .withSuccessHandler(r => {
+            r = r || {};
+            if (r.auth === false) showLogin(r.msg);
+            else if (!silent && r.msg) toast(r.msg, r.ok ? 'ok' : 'err');
+            resolve(r);
+          })
+          .withFailureHandler(e => {
+            if (!silent) toast('⚠️ ' + (e && e.message ? e.message : e), 'err');
+            resolve({ ok: false, msg: String(e) });
+          })
+          .hostCall(PIN, action, payload || {});
+      });
+    }
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('📋 تم النسخ', 'ok')).catch(() => toast('تعذّر النسخ — انسخه يدوياً', 'err'));
+      else toast(ok ? '📋 تم النسخ' : 'تعذّر النسخ', ok ? 'ok' : 'err');
+    }
+
+    /* ───── الدخول ───── */
+    function showLogin(msg) {
+      $('loginModal').classList.add('show');
+      $('pinErr').textContent = msg && PIN ? msg : '';
+      setTimeout(() => $('pinIn').focus(), 100);
+      if (polling) { clearInterval(polling); polling = null; }
+    }
+    async function tryPin() {
+      PIN = $('pinIn').value.trim();
+      const r = await api('ping', {}, true);
+      if (r.ok) { ss.set('host_pin', PIN); $('loginModal').classList.remove('show'); boot(); }
+      else $('pinErr').textContent = 'رمز غير صحيح.';
+    }
+    $('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); });
+
+    /* ───── التبويبات ───── */
+    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      $('tab-' + b.dataset.tab).classList.add('active');
+      if (b.dataset.tab === 'questions') renderBank();
+      if (b.dataset.tab === 'players') renderPlayers(true);
+    }));
+    document.querySelectorAll('.screen-sw button').forEach(b => b.addEventListener('click', async () => {
+      await api('screen', { screen: b.dataset.screen });
+      poll();
+    }));
+
+    /* ───── التحميل الأولي ───── */
+    async function boot() {
+      const r = await api('bootstrap', {}, true);
+      if (!r.ok) return;
+      applyBoot(r);
+      poll();
+      if (polling) clearInterval(polling);
+      polling = setInterval(poll, 1500);
+    }
+    async function reloadBoot() {
+      const r = await api('bootstrap', {}, true);
+      if (r.ok) applyBoot(r);
+    }
+    function applyBoot(r) {
+      BOOT = r;
+      const s = r.settings || {};
+      $('compTitle').textContent = s.title || 'لوحة المقدم';
+      if (!$('qDur').dataset.touched) $('qDur').value = s.duration || 20;
+      ['ngTitle', 'sTitle'].forEach(id => $(id).value = s.title || '');
+      $('ngDur').value = $('sDur').value = s.duration;
+      $('ngPts').value = $('sPts').value = s.defaultPoints;
+      $('sGrace').value = s.grace; $('sPen').value = s.penalty;
+      $('sShuffle').checked = !!s.shuffle; $('sRebuzz').checked = !!s.allowRebuzz;
+      $('pinState').textContent = r.hasPin ? '🔒 لوحة المقدم محمية برمز.' : '🔓 لوحة المقدم غير محمية حالياً — يُنصح بتعيين رمز.';
+      fillCategories();
+      renderQList();
+      renderBank();
+      fillTargets(r.players || []);
+      renderLinks(r.url);
+      fillSources(r.sources || []);
+    }
+
+    function fillCategories() {
+      const cats = [...new Set(BOOT.questions.map(q => q.category))].sort((a, b) => a.localeCompare(b, 'ar'));
+      ['fCat', 'bCat'].forEach(id => {
+        const sel = $(id), prev = sel.value;
+        sel.innerHTML = '<option value="">كل المجالات</option>' + cats.map(c => {
+          const n = BOOT.questions.filter(q => q.category === c && !q.used).length;
+          return `<option value="${esc(c)}">${esc(c)} (${n} متاح)</option>`;
+        }).join('');
+        sel.value = cats.indexOf(prev) > -1 ? prev : '';
+      });
+    }
+    function fillTargets(players) {
+      const sel = $('pTarget'), prev = sel.value || 'ALL';
+      sel.innerHTML = '<option value="ALL">🌐 الجميع (الأسرع)</option>' + players.map(p => `<option value="${esc(p.regCode)}">🎯 ${esc(p.name)} (#${esc(p.regCode)})</option>`).join('');
+      sel.value = players.some(p => p.regCode === prev) ? prev : 'ALL';
+    }
+
+    /* ───── مُعِدّ السؤال ───── */
+    function filteredQs(catId, searchId, hideUsed) {
+      const cat = $(catId).value, q = $(searchId).value.trim().toLowerCase();
+      return BOOT.questions.filter(x => (!cat || x.category === cat) && (!hideUsed || !x.used) &&
+        (!q || x.question.toLowerCase().includes(q) || x.correctAnswer.toLowerCase().includes(q)));
+    }
+    function renderQList() {
+      const list = filteredQs('fCat', 'fSearch', $('fHideUsed').checked);
+      $('qList').innerHTML = list.length ? list.map(q => `
+        <div class="qi ${q.used ? 'used' : ''} ${selectedQ && selectedQ.id === q.id ? 'sel' : ''}" data-id="${q.id}">
+          <span class="id">#${q.id}</span><span class="tx">${esc(q.question)}</span><span class="cat">${esc(q.category)} • ${q.points}ن</span>
+        </div>`).join('') : '<div class="qi muted" style="cursor:default">لا توجد أسئلة مطابقة.</div>';
+      [...$('qList').querySelectorAll('.qi[data-id]')].forEach(el => el.addEventListener('click', () => {
+        const q = BOOT.questions.find(x => x.id === Number(el.dataset.id));
+        if (q && !q.used) selectQ(q);
+      }));
+    }
+    function selectQ(q) {
+      selectedQ = q;
+      $('qText').value = q.question;
+      const ins = [...document.querySelectorAll('#optInputs .oi')];
+      ins.forEach((inp, i) => inp.value = q.options[i] || '');
+      $('qAns').value = q.correctAnswer;
+      $('qCat').value = q.category;
+      $('qPts').value = q.points;
+      syncMarks();
+      renderQList();
+    }
+    function randomQuestion() {
+      const pool = filteredQs('fCat', 'fSearch', true);
+      if (!pool.length) { toast('لا توجد أسئلة متاحة في هذا المجال.', 'err'); return; }
+      selectQ(pool[Math.floor(Math.random() * pool.length)]);
+      toast('🎲 تم اختيار سؤال عشوائي');
+    }
+    function clearComposer() {
+      selectedQ = null;
+      $('qText').value = ''; $('qAns').value = ''; $('qCat').value = '';
+      $('qPts').value = BOOT.settings.defaultPoints || 10;
+      document.querySelectorAll('#optInputs .oi').forEach(i => i.value = '');
+      syncMarks(); renderQList();
+    }
+    function syncMarks() {
+      const ans = $('qAns').value.trim();
+      document.querySelectorAll('#optInputs .opt-row').forEach(row => {
+        const v = row.querySelector('.oi').value.trim();
+        row.querySelector('.mk').classList.toggle('on', !!v && v === ans);
+      });
+    }
+    document.querySelectorAll('#optInputs .opt-row').forEach(row => {
+      row.querySelector('.mk').addEventListener('click', () => { const v = row.querySelector('.oi').value.trim(); if (v) { $('qAns').value = v; syncMarks(); } });
+      row.querySelector('.oi').addEventListener('input', syncMarks);
+    });
+    $('qAns').addEventListener('input', syncMarks);
+    $('qText').addEventListener('input', () => { if (selectedQ && $('qText').value.trim() === '') { selectedQ = null; renderQList(); } });
+    $('qDur').addEventListener('input', () => { $('qDur').dataset.touched = '1'; });
+
+    async function launch(open) {
+      const text = $('qText').value.trim();
+      if (!text) { toast('اكتب نص السؤال أو اختره من البنك.', 'err'); return; }
+      const st = FEED && FEED.state;
+      if (st && st.lastBuzz && !(await ask('يوجد مشاركة لم تُحكَّم بعد من «' + st.lastBuzz + '». إطلاق سؤال جديد سيتجاهلها. متابعة؟'))) return;
+      const options = [...document.querySelectorAll('#optInputs .oi')].map(i => i.value.trim()).filter(Boolean);
+      const r = await api('launch', {
+        questionId: selectedQ ? selectedQ.id : 0,
+        text, options,
+        correct: $('qAns').value.trim(),
+        points: Number($('qPts').value || 0),
+        category: $('qCat').value.trim(),
+        target: $('pTarget').value,
+        duration: Number($('qDur').value || 20),
+        open
+      });
+      if (r.ok) {
+        if (selectedQ) { selectedQ.used = true; }
+        selectedQ = null;
+        renderQList();
+        poll();
+        reloadBoot();
+      }
+    }
+
+    /* ───── التحكم الحي ───── */
+    async function toggleLock() {
+      if (!FEED) return;
+      const open = !FEED.state.isOpen;
+      await api('setLock', { open, duration: Number($('qDur').value || 20), target: open ? $('pTarget').value : '' });
+      poll();
+    }
+    async function judge(correct, reopen) {
+      await api('judge', { correct, reopen: !!reopen, points: Number($('bzPts').value || 0), duration: $('bzDur').value });
+      poll();
+    }
+    async function reveal() { await api('reveal'); poll(); }
+    function nextQuestion() {
+      if (!BOOT.questions.some(q => !q.used)) { toast('لا توجد أسئلة متاحة. أعد إتاحتها من تبويب بنك الأسئلة.', 'err'); return; }
+      randomQuestion();
+      $('qText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ───── الاستطلاع ───── */
+    function poll() {
+      if (inflight) return;
+      inflight = true;
+      const t0 = Date.now();
+      google.script.run
+        .withSuccessHandler(f => {
+          inflight = false;
+          if (f && f.auth === false) { showLogin(f.msg); return; }
+          if (!f || !f.state) return;
+          offset = f.serverNow - (t0 + Date.now()) / 2;
+          FEED = f;
+          renderLive();
+          renderPlayers(false);
+        })
+        .withFailureHandler(() => { inflight = false; })
+        .hostCall(PIN, 'state', {});
+    }
+
+    function phaseOf(st, now) {
+      if (!st || !st.question) return { phase: 'IDLE' };
+      if (st.lastBuzz) return { phase: 'BUZZED' };
+      if (!st.isOpen || !st.startMs) return { phase: st.startMs ? 'CLOSED' : 'WAITING' };
+      const el = (now - st.startMs) / 1000, d = st.durationSec, g = st.graceSec;
+      if (el < 0) return { phase: 'READY', rem: -el };
+      if (el <= d) return { phase: 'MAIN', rem: d - el, frac: 1 - el / d };
+      if (el <= d + g) return { phase: 'GRACE', rem: d + g - el, frac: (d + g - el) / (g || 1) };
+      return { phase: 'EXPIRED', rem: 0, frac: 0 };
+    }
+    function nameOf(code) {
+      const p = FEED && FEED.leaderboard.find(x => x.regCode === code);
+      return p ? p.name : '#' + code;
+    }
+
+    function renderLive() {
+      const st = FEED.state, board = FEED.leaderboard;
+      $('compTitle').textContent = FEED.title;
+      $('kpiRound').textContent = st.roundNo ? `السؤال رقم ${st.roundNo}${st.category ? ' — ' + st.category : ''}` : 'السؤال الحالي';
+      $('kpiQ').textContent = st.question || '—';
+      $('kpiTarget').textContent = st.activePlayer === 'ALL' ? '🌐 الجميع' : (st.activePlayer ? '🎯 ' + nameOf(st.activePlayer) : '—');
+      $('kpiLeft').textContent = `${Math.max(0, FEED.stats.total - FEED.stats.used)} من ${FEED.stats.total}`;
+      document.querySelectorAll('.screen-sw button').forEach(b => b.classList.toggle('on', b.dataset.screen === st.screen));
+
+      $('liveQ').textContent = st.question || 'لا يوجد سؤال نشط';
+      const pick = st.lastAnswer || (st.result && st.result.turnId === st.turnId ? st.result.answer : '');
+      $('liveOpts').innerHTML = st.options.map((o, i) =>
+        `<div class="${o === st.correctAnswer ? 'ok' : ''} ${o === pick ? 'pick' : ''}">${LET[i] || i + 1}) ${esc(o)} ${o === st.correctAnswer ? '✓' : ''}</div>`).join('');
+      const meta = [];
+      if (st.question) {
+        meta.push(`<span class="badge b-open">⭐ ${st.points} نقطة</span>`);
+        if (!st.options.length && st.correctAnswer) meta.push(`<span class="badge b-grace">💡 ${esc(st.correctAnswer)}</span>`);
+        if (st.reveal) meta.push('<span class="badge b-open">الإجابة مكشوفة للجمهور</span>');
+        if (!st.isOpen && !st.lastBuzz && !st.reveal && !(st.result && st.result.turnId === st.turnId)) meta.push('<span class="badge b-grace">⚠️ الجرس مغلق — المتسابقون لا يستطيعون الإجابة حتى تضغط «فتح الجرس»</span>');
+        if (st.lockedOut.length) meta.push(`<span class="badge b-buzz">مستبعدون: ${st.lockedOut.map(c => esc(nameOf(c))).join('، ')}</span>`);
+        if (st.result && st.result.turnId === st.turnId) {
+          const r = st.result;
+          meta.push(`<span class="badge ${r.type === 'CORRECT' ? 'b-open' : 'b-closed'}">${r.type === 'CORRECT' ? '✅ ' + esc(r.name) : r.type === 'WRONG' ? '❌ ' + esc(r.name) : '⏰ انتهى الوقت'}</span>`);
+        }
+      }
+      $('liveMeta').innerHTML = meta.join('');
+
+      // لوحة التحكيم
+      const bp = $('buzzPanel');
+      if (st.lastBuzz) {
+        bp.classList.remove('hidden');
+        const k = st.turnId + '|' + st.lastPlayerCode;
+        if (k !== buzzKey) { buzzKey = k; $('bzPts').value = st.points; $('bzDur').value = Math.max(5, Math.round(st.durationSec / 2)); }
+        $('bzWho').textContent = `🔔 ${st.lastBuzz}  (#${st.lastPlayerCode})`;
+        $('bzAns').textContent = (st.options.length ? 'اختار: ' + st.lastAnswer : 'ضغط الجرس — استمع لإجابته') + (st.reactionSec != null ? `   ⚡ ${st.reactionSec}ث` : '');
+        let m = '';
+        if (st.options.length && st.correctAnswer) m = st.lastAnswer === st.correctAnswer ? '<span class="match y">✔ مطابقة للإجابة الصحيحة</span>' : `<span class="match n">✘ غير مطابقة — الصحيحة: ${esc(st.correctAnswer)}</span>`;
+        else if (st.correctAnswer) m = `<span class="match u">💡 الإجابة المرجعية: ${esc(st.correctAnswer)}</span>`;
+        $('bzMatch').innerHTML = m;
+        $('btnReopen').classList.toggle('hidden', !BOOT.settings.allowRebuzz);
+      } else {
+        bp.classList.add('hidden');
+      }
+
+      $('btnLock').textContent = st.isOpen ? '🔒 إغلاق الجرس' : '🔓 فتح الجرس';
+      $('btnLock').className = 'btn ' + (st.isOpen ? 'r' : 'g');
+
+      $('miniBoard').innerHTML = board.slice(0, 6).map((p, i) =>
+        `<div class="mb"><span>${i < 3 && p.score > 0 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span>${esc(p.name)}</span><b>${p.score}</b></div>`).join('') || '<p class="muted">لا يوجد متسابقون.</p>';
+
+      // تحديث قائمة التوجيه إن تغيّر المتسابقون
+      const pk = board.map(p => p.regCode + p.name).sort().join('|');
+      if (pk !== $('pTarget').dataset.k) { $('pTarget').dataset.k = pk; fillTargets(board); }
+    }
+
+    function tick() {
+      if (!FEED) return;
+      const st = FEED.state, ph = phaseOf(st, Date.now() + offset);
+      const arc = $('ringArc'); arc.style.strokeDasharray = ARC;
+      let frac = 0, color = '#64748b', n = '--', txt = 'لا سؤال', cls = 'b-closed';
+      switch (ph.phase) {
+        case 'READY': frac = 1; n = Math.ceil(ph.rem); txt = 'يُفتح الآن…'; cls = 'b-grace'; color = '#a78bfa'; break;
+        case 'MAIN': frac = ph.frac; n = Math.ceil(ph.rem); txt = 'الجرس مفتوح'; cls = 'b-open'; color = ph.rem <= 5 ? '#ef4444' : '#22c55e'; break;
+        case 'GRACE': frac = ph.frac; n = Math.ceil(ph.rem); txt = 'مهلة إضافية'; cls = 'b-grace'; color = '#fbbf24'; break;
+        case 'BUZZED': n = '🔔'; txt = 'بانتظار التحكيم'; cls = 'b-buzz'; break;
+        case 'EXPIRED': n = '0'; txt = 'انتهى الوقت'; break;
+        case 'WAITING': n = '👁'; txt = 'معروض (مغلق)'; break;
+        case 'CLOSED': n = '🔒'; txt = 'مغلق'; break;
+      }
+      if (st.screen !== 'GAME') { txt += st.screen === 'PODIUM' ? ' • تتويج' : ' • انتظار'; }
+      arc.style.strokeDashoffset = ARC * (1 - Math.max(0, Math.min(1, frac)));
+      arc.style.stroke = color;
+      $('ringNum').textContent = n;
+      $('phaseBadge').textContent = txt;
+      $('phaseBadge').className = 'badge ' + cls;
+    }
+
+    /* ───── المتسابقون ───── */
+    let playersSig = '';
+    function renderPlayers(force) {
+      const list = FEED ? FEED.leaderboard : (BOOT.players || []);
+      const body = $('playersBody');
+      const ae = document.activeElement;
+      if (!force && ae && body.contains(ae)) return; // لا نعيد الرسم أثناء التعديل
+      const sig = JSON.stringify(list);
+      if (!force && sig === playersSig) return;
+      playersSig = sig;
+      if (!list.length) { body.innerHTML = '<tr><td colspan="7" class="muted">لا يوجد متسابقون. أضف متسابقاً من الأعلى.</td></tr>'; return; }
+      body.innerHTML = list.map((p, i) => `
+        <tr data-code="${esc(p.regCode)}">
+          <td>${i < 3 && p.score > 0 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td>
+          <td><span class="code-pill">${esc(p.regCode)}</span></td>
+          <td><input type="text" class="name-in" value="${esc(p.name)}" data-orig="${esc(p.name)}"></td>
+          <td><div class="score-cell"><button class="btn sm r" data-act="minus">−</button><b>${p.score}</b><button class="btn sm g" data-act="plus">+</button></div></td>
+          <td>${p.correct}</td><td>${p.wrong}</td>
+          <td><button class="btn sm ghost" data-act="link" title="نسخ رابط دخول مباشر">🔗</button> <button class="btn sm r" data-act="del" title="حذف">🗑</button></td>
+        </tr>`).join('');
+      body.querySelectorAll('tr[data-code]').forEach(tr => {
+        const code = tr.dataset.code, inp = tr.querySelector('.name-in');
+        const save = async () => {
+          const v = inp.value.trim();
+          if (!v || v === inp.dataset.orig) { inp.value = inp.dataset.orig; return; }
+          inp.className = 'name-in saving';
+          const r = await api('updatePlayer', { code, name: v });
+          inp.className = 'name-in ' + (r.ok ? 'saved' : 'err');
+          if (r.ok) { inp.dataset.orig = v; setTimeout(() => inp.className = 'name-in', 1500); poll(); }
+        };
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } if (e.key === 'Escape') { inp.value = inp.dataset.orig; inp.blur(); } });
+        inp.addEventListener('blur', save);
+        tr.querySelector('[data-act=plus]').onclick = () => adjust(code, +1);
+        tr.querySelector('[data-act=minus]').onclick = () => adjust(code, -1);
+        tr.querySelector('[data-act=link]').onclick = () => {
+          copyText(pageUrl('player.html?code=' + encodeURIComponent(code)));
+        };
+        tr.querySelector('[data-act=del]').onclick = async () => {
+          if (!(await ask('حذف المتسابق «' + inp.dataset.orig + '» ونقاطه نهائياً؟'))) return;
+          const r = await api('deletePlayer', { code });
+          if (r.ok) { poll(); reloadBoot(); }
+        };
+      });
+    }
+    async function adjust(code, sign) {
+      const d = Math.abs(Number($('adjStep').value || 0)) * sign;
+      if (!d) return;
+      await api('adjustScore', { code, delta: d });
+      poll();
+    }
+    async function addPlayer() {
+      const name = $('pName').value.trim();
+      if (!name) { toast('اكتب اسم المتسابق.', 'err'); return; }
+      const r = await api('addPlayer', { name, code: $('pCode').value.trim() });
+      if (r.ok) { $('pName').value = ''; $('pCode').value = ''; poll(); reloadBoot(); }
+    }
+    async function addBulk() {
+      const names = $('pBulk').value.trim();
+      if (!names) { toast('اكتب الأسماء (اسم في كل سطر).', 'err'); return; }
+      const r = await api('addPlayersBulk', { names });
+      if (r.ok) { $('pBulk').value = ''; poll(); reloadBoot(); }
+    }
+    function copyCodes() {
+      const list = FEED ? FEED.leaderboard : BOOT.players;
+      if (!list.length) return;
+      copyText(list.map(p => `${p.name}: ${p.regCode}  ${pageUrl('player.html?code=' + encodeURIComponent(p.regCode))}`).join('\n'));
+    }
+
+    /* ───── بنك الأسئلة ───── */
+    function renderBank() {
+      const all = BOOT.questions, used = all.filter(q => q.used).length;
+      const cats = {};
+      all.forEach(q => cats[q.category] = (cats[q.category] || 0) + 1);
+      $('bankStats').innerHTML = `<div class="st"><b>${all.length}</b><span>إجمالي</span></div><div class="st"><b>${all.length - used}</b><span>متاح</span></div><div class="st"><b>${used}</b><span>مستخدم</span></div>
+        <div class="st" style="flex:1">${Object.keys(cats).map(c => `<span class="cat-chip">${esc(c)}: ${cats[c]}</span>`).join('') || '<span class="muted">لا توجد أسئلة</span>'}</div>`;
+      const list = filteredQs('bCat', 'bSearch', false);
+      $('bankBody').innerHTML = list.map(q => `
+        <tr data-id="${q.id}" style="${q.used ? 'opacity:.55' : ''}">
+          <td>${q.id}</td><td><span class="cat-chip">${esc(q.category)}</span></td>
+          <td class="tl">${esc(q.question)}${q.options.length ? `<br><small class="muted">${q.options.map(esc).join(' • ')}</small>` : ''}</td>
+          <td>${esc(q.correctAnswer)}</td><td>${q.points}</td>
+          <td><button class="btn sm ${q.used ? 'ghost' : 'g'}" data-act="used">${q.used ? 'مستخدم' : 'متاح'}</button></td>
+          <td><button class="btn sm v" data-act="edit">✏️</button> <button class="btn sm r" data-act="del">🗑</button></td>
+        </tr>`).join('') || '<tr><td colspan="7" class="muted">لا توجد أسئلة.</td></tr>';
+      $('bankBody').querySelectorAll('tr[data-id]').forEach(tr => {
+        const q = BOOT.questions.find(x => x.id === Number(tr.dataset.id));
+        tr.querySelector('[data-act=used]').onclick = async () => { const r = await api('toggleUsed', { id: q.id, used: !q.used }, true); if (r.ok) reloadBoot(); };
+        tr.querySelector('[data-act=edit]').onclick = () => openQEditor(q);
+        tr.querySelector('[data-act=del]').onclick = async () => {
+          if (!(await ask('حذف السؤال نهائياً؟\n' + q.question))) return;
+          const r = await api('deleteQuestion', { id: q.id }); if (r.ok) reloadBoot();
+        };
+      });
+    }
+    function openQEditor(q) {
+      $('qEditor').classList.remove('hidden');
+      $('qeTitle').textContent = q ? '✏️ تعديل السؤال #' + q.id : '➕ سؤال جديد';
+      $('qeId').value = q ? q.id : '';
+      $('qeText').value = q ? q.question : '';
+      ['qeA', 'qeB', 'qeC', 'qeD'].forEach((id, i) => $(id).value = q ? (q.options[i] || '') : '');
+      $('qeAns').value = q ? q.correctAnswer : '';
+      $('qeCat').value = q ? q.category : ($('bCat').value || '');
+      $('qePts').value = q ? q.points : (BOOT.settings.defaultPoints || 10);
+      $('qEditor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('qeText').focus();
+    }
+    function closeQEditor() { $('qEditor').classList.add('hidden'); }
+    async function saveQ() {
+      const r = await api('saveQuestion', {
+        id: Number($('qeId').value || 0), question: $('qeText').value, category: $('qeCat').value,
+        options: ['qeA', 'qeB', 'qeC', 'qeD'].map(id => $(id).value), correct: $('qeAns').value, points: $('qePts').value
+      });
+      if (r.ok) { closeQEditor(); reloadBoot(); }
+    }
+    async function resetUsage() {
+      if (!(await ask('إعادة إتاحة كل الأسئلة المستخدمة؟'))) return;
+      const r = await api('resetUsage'); if (r.ok) reloadBoot();
+    }
+
+    /* ───── معالج المسابقة الجديدة ───── */
+    document.querySelectorAll('#srcGrid .src').forEach(b => b.addEventListener('click', () => {
+      src = b.dataset.src;
+      document.querySelectorAll('#srcGrid .src').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.src-panel[data-for]').forEach(p => p.classList.toggle('hidden', p.dataset.for !== src));
+      $('importExtra').classList.toggle('hidden', src === 'keep');
+      importPreview = null; $('previewBox').classList.add('hidden');
+      if (src === 'sheet') loadSources();
+    }));
+
+    function fillSample() {
+      $('pasteBox').value = [
+        'المجال\tالسؤال\tالخيار أ\tالخيار ب\tالخيار ج\tالخيار د\tالإجابة\tالنقاط',
+        'جغرافيا\tما عاصمة الجزائر؟\tوهران\tالجزائر\tقسنطينة\tعنابة\tب\t10',
+        'علوم\tكم عدد كواكب المجموعة الشمسية؟\t7\t8\t9\t10\t8\t15',
+        'رياضيات\tكم يساوي 7 × 8؟\t\t\t\t\t56\t10'
+      ].join('\n');
+    }
+
+    function parseDelimited(text) {
+      text = String(text || '').replace(/^﻿/, '');
+      const first = text.split(/\r?\n/).find(l => l.trim()) || '';
+      const delim = first.includes('\t') ? '\t' : first.includes('|') ? '|' : (first.split(';').length > first.split(',').length ? ';' : ',');
+      const rows = []; let row = [], cur = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+        else if (ch === '"' && cur.trim() === '') { q = true; cur = ''; }
+        else if (ch === delim) { row.push(cur); cur = ''; }
+        else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+        else if (ch !== '\r') cur += ch;
+      }
+      if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+      return rows.map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
+    }
+
+    function loadXLSX() {
+      return new Promise((res, rej) => {
+        if (window.XLSX) return res(window.XLSX);
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        s.onload = () => res(window.XLSX);
+        s.onerror = () => rej(new Error('تعذّر تحميل قارئ Excel — احفظ الملف بصيغة CSV وأعد المحاولة.'));
+        document.head.appendChild(s);
+      });
+    }
+    $('fileIn').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      importRows = null; fileBook = null; importPreview = null;
+      $('fileSheetWrap').classList.add('hidden'); $('previewBox').classList.add('hidden');
+      if (!f) return;
+      try {
+        if (/\.xlsx?$/i.test(f.name)) {
+          $('fileInfo').textContent = '⏳ جارٍ قراءة ملف Excel…';
+          const X = await loadXLSX();
+          const buf = await f.arrayBuffer();
+          fileBook = X.read(buf, { type: 'array' });
+          const names = fileBook.SheetNames;
+          $('fileSheet').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+          $('fileSheetWrap').classList.toggle('hidden', names.length < 2);
+          readBookSheet();
+        } else {
+          const text = await f.text();
+          importRows = parseDelimited(text);
+          $('fileInfo').textContent = `📄 ${f.name}: ${importRows.length} صف — اضغط «معاينة الأسئلة».`;
+        }
+      } catch (err) { $('fileInfo').textContent = '⚠️ ' + err.message; }
+    });
+    $('fileSheet').addEventListener('change', readBookSheet);
+    function readBookSheet() {
+      if (!fileBook) return;
+      const ws = fileBook.Sheets[$('fileSheet').value || fileBook.SheetNames[0]];
+      importRows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' }).map(r => r.map(c => String(c)));
+      importPreview = null; $('previewBox').classList.add('hidden');
+      $('fileInfo').textContent = `📊 ${importRows.filter(r => r.some(Boolean)).length} صف — اضغط «معاينة الأسئلة».`;
+    }
+
+    async function loadSources() {
+      const r = await api('listSources', {}, true);
+      if (r.ok) fillSources(r.sources);
+    }
+    function fillSources(list) {
+      $('srcSheet').innerHTML = list.length
+        ? list.map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${s.rows} صف)</option>`).join('')
+        : '<option value="">لا توجد أوراق إضافية — أنشئ ورقة جديدة بأسئلتك</option>';
+    }
+
+    function importPayload() {
+      const base = { defaultPoints: Number($('ngPts').value || 10), defaultCategory: $('impCat').value.trim() };
+      if (src === 'paste') {
+        const rows = parseDelimited($('pasteBox').value);
+        if (!rows.length) { toast('الصق الأسئلة أولاً.', 'err'); return null; }
+        return Object.assign(base, { source: 'rows', rows });
+      }
+      if (src === 'file') {
+        if (!importRows || !importRows.length) { toast('اختر ملفاً أولاً.', 'err'); return null; }
+        return Object.assign(base, { source: 'rows', rows: importRows });
+      }
+      if (src === 'sheet') {
+        if (!$('srcSheet').value) { toast('لا توجد ورقة لاختيارها.', 'err'); return null; }
+        return Object.assign(base, { source: 'sheet', sheetName: $('srcSheet').value });
+      }
+      if (src === 'url') {
+        if (!$('srcUrl').value.trim()) { toast('أدخل رابط الجدول.', 'err'); return null; }
+        return Object.assign(base, { source: 'url', url: $('srcUrl').value.trim(), sheetName: $('srcUrlSheet').value.trim() });
+      }
+      if (src === 'default') return Object.assign(base, { source: 'default' });
+      return null;
+    }
+
+    async function preview() {
+      const p = importPayload();
+      if (!p) return false;
+      $('previewBox').classList.remove('hidden');
+      $('previewBox').innerHTML = '<p class="muted">⏳ جارٍ التحليل…</p>';
+      const r = await api('previewImport', p, true);
+      if (!r.ok) {
+        importPreview = null;
+        $('previewBox').innerHTML = `<p style="color:#fca5a5;font-weight:800">⚠️ ${esc(r.msg)}</p>` + (r.warnings && r.warnings.length ? `<div class="warns">${r.warnings.map(esc).join('<br>')}</div>` : '');
+        return false;
+      }
+      importPreview = r.questions;
+      const s = r.stats;
+      $('previewBox').innerHTML = `
+        <div class="stats-row">
+          <div class="st"><b>${s.total}</b><span>سؤال</span></div>
+          <div class="st"><b>${s.withOptions}</b><span>باختيارات</span></div>
+          <div class="st"><b>${s.open}</b><span>مفتوح (جرس)</span></div>
+          <div class="st"><b>${s.totalPoints}</b><span>مجموع النقاط</span></div>
+          <div class="st" style="flex:1">${Object.keys(s.categories).map(c => `<span class="cat-chip">${esc(c)}: ${s.categories[c]}</span>`).join('')}</div>
+        </div>
+        ${r.warnings.length ? `<div class="warns">⚠️ ${r.warnings.length} ملاحظة:<br>${r.warnings.slice(0, 40).map(esc).join('<br>')}</div>` : '<p style="color:#86efac;font-weight:800">✅ جميع الأسئلة سليمة</p>'}
+        <div class="tbl-wrap" style="max-height:300px;margin-top:10px"><table>
+          <thead><tr><th>#</th><th>المجال</th><th>السؤال</th><th>الخيارات</th><th>الإجابة</th><th>نقاط</th></tr></thead>
+          <tbody>${r.questions.slice(0, 60).map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.category)}</td><td class="tl">${esc(q.question)}</td><td><small>${q.options.map(esc).join(' • ') || '—'}</small></td><td>${esc(q.correct)}</td><td>${q.points}</td></tr>`).join('')}</tbody>
+        </table></div>
+        ${r.questions.length > 60 ? `<p class="muted">… و${r.questions.length - 60} سؤالاً آخر</p>` : ''}`;
+      return true;
+    }
+
+    async function startCompetition() {
+      let questions = null;
+      if (src !== 'keep') {
+        if (!importPreview) { const ok = await preview(); if (!ok) return; }
+        questions = importPreview;
+      }
+      const players = document.querySelector('input[name=ngPlayers]:checked').value;
+      const mode = $('impMode').value;
+      const lines = [
+        '🎬 بدء مسابقة جديدة: «' + ($('ngTitle').value.trim() || 'مسابقة الجرس') + '»',
+        src === 'keep' ? '• الإبقاء على الأسئلة الحالية' + ($('ngResetUsage').checked ? ' مع إعادة إتاحتها' : '') : `• ${mode === 'replace' ? 'استبدال الأسئلة بـ' : 'إضافة'} ${questions.length} سؤال`,
+        players === 'reset' ? '• تصفير نقاط المتسابقين' : players === 'clear' ? '• حذف جميع المتسابقين' : '• الإبقاء على النقاط'
+      ];
+      if (!(await ask(lines.join('\n') + '\n\nمتابعة؟'))) return;
+      const r = await api('startCompetition', {
+        title: $('ngTitle').value.trim(), duration: Number($('ngDur').value || 20), defaultPoints: Number($('ngPts').value || 10),
+        questions, qMode: mode, resetUsage: src === 'keep' ? $('ngResetUsage').checked : false, players
+      });
+      if (r.ok) {
+        importPreview = null; $('previewBox').classList.add('hidden');
+        $('qDur').dataset.touched = '';
+        await reloadBoot();
+        clearComposer();
+        poll();
+        document.querySelector('.tab[data-tab=live]').click();
+      }
+    }
+
+    /* ───── الإعدادات ───── */
+    async function saveSettings() {
+      const r = await api('saveSettings', {
+        title: $('sTitle').value, defaultPoints: $('sPts').value, duration: $('sDur').value, grace: $('sGrace').value,
+        penalty: $('sPen').value, shuffle: $('sShuffle').checked, allowRebuzz: $('sRebuzz').checked
+      });
+      if (r.ok) { $('qDur').dataset.touched = ''; reloadBoot(); }
+    }
+    async function savePin() {
+      const pin = $('newPin').value.trim();
+      if (!(await ask(pin ? 'تعيين رمز جديد للمقدم؟ احفظه جيداً.' : 'إلغاء حماية لوحة المقدم؟'))) return;
+      const r = await api('setPin', { pin });
+      if (r.ok) { PIN = r.pin || ''; ss.set('host_pin', PIN); $('newPin').value = ''; reloadBoot(); }
+    }
+    function renderLinks(url) {
+      const L = [['🎙 المقدم', pageUrl('host.html')], ['📺 الجمهور', pageUrl('audience.html')], ['📱 المتسابق', pageUrl('player.html')], ['🏠 صفحة الدخول', pageUrl('index.html')]];
+      if (url) L.push(['☁️ المقدم (Google)', url + '?role=host']);
+      $('links').innerHTML = L.map(l => `<div class="link-row"><b>${l[0]}</b><input type="text" readonly value="${esc(l[1])}"><button class="btn sm ghost" data-u="${esc(l[1])}">📋</button><a class="btn sm c" href="${esc(l[1])}" target="_blank" style="text-decoration:none">فتح</a></div>`).join('');
+      $('links').querySelectorAll('button[data-u]').forEach(b => b.onclick = () => copyText(b.dataset.u));
+    }
+
+    /* ───── البدء ───── */
+    setInterval(tick, 200);
+    google.script.run
+      .withSuccessHandler(info => {
+        if (info.needPin && !PIN) showLogin();
+        else api('ping', {}, true).then(r => { if (r.ok) boot(); });
+      })
+      .withFailureHandler(e => toast('⚠️ ' + e.message, 'err'))
+      .hostAuthInfo();
+  </script>
+</body>
+</html>
