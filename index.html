@@ -259,6 +259,19 @@
       font-weight: 700;
     }
 
+    .gallery-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
     .zoom-chip {
       position: absolute;
       bottom: 10px;
@@ -402,7 +415,7 @@
       position: relative;
     }
 
-    .modal-content.product-view-modal { max-width: 680px; }
+    .modal-content.product-view-modal { max-width: 720px; }
 
     .modal-top-bar {
       display: flex;
@@ -470,6 +483,40 @@
       cursor: pointer;
     }
 
+    .thumbs-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 9px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+
+    .thumb-btn {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #f1f5f9;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: all 0.16s ease;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
     /* عارض ملء الشاشة المخصص للهاتف والكمبيوتر */
     .fullscreen-viewer {
       display: none;
@@ -483,6 +530,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px;
+      gap: 8px;
       touch-action: manipulation;
     }
 
@@ -533,13 +581,37 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px 0;
+      padding: 8px 0;
+      position: relative;
       -webkit-overflow-scrolling: touch;
     }
 
+    .fs-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fs-nav-btn.visible { display: inline-flex; }
+    .fs-nav-prev { right: 14px; }
+    .fs-nav-next { left: 14px; }
+
     .fs-stage img {
       max-width: 100%;
-      max-height: 82vh;
+      max-height: 74vh;
       object-fit: contain;
       border-radius: 10px;
       transition: transform 0.25s ease, width 0.25s ease, max-width 0.25s ease;
@@ -552,6 +624,24 @@
       max-height: none;
       width: 190%;
       cursor: zoom-out;
+    }
+
+    .fs-thumbs {
+      display: flex;
+      gap: 7px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 2px 4px;
+    }
+
+    .fs-thumbs .thumb-btn {
+      width: 48px;
+      height: 48px;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .fs-thumbs .thumb-btn.active {
+      border-color: var(--wa);
     }
 
     .fs-hint {
@@ -732,9 +822,12 @@
       <button class="close-x" onclick="toggleModal('product-view-modal')" aria-label="إغلاق">×</button>
     </div>
     <div class="pv-layout">
-      <div class="pv-img-box" onclick="openFullscreenViewer(currentPreviewProduct?.image, currentPreviewProduct?.name)">
-        <img id="pv-img" src="" alt="">
-        <button type="button" class="pv-fullscreen-btn" onclick="event.stopPropagation(); openFullscreenViewer(currentPreviewProduct?.image, currentPreviewProduct?.name)">🔎 تكبير ملء الشاشة</button>
+      <div>
+        <div class="pv-img-box" onclick="openProductFullscreenAt(currentPreviewIndex)">
+          <img id="pv-img" src="" alt="">
+          <button type="button" class="pv-fullscreen-btn" onclick="event.stopPropagation(); openProductFullscreenAt(currentPreviewIndex)">🔎 تكبير ملء الشاشة</button>
+        </div>
+        <div id="pv-thumbs" class="thumbs-row"></div>
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -775,9 +868,12 @@
     </div>
   </div>
   <div class="fs-stage" onclick="handleFullscreenStageClick(event)">
+    <button type="button" id="fs-prev-btn" class="fs-nav-btn fs-nav-prev" onclick="event.stopPropagation(); stepFullscreenGallery(-1)" aria-label="الصورة السابقة">›</button>
     <img id="fs-img" src="" alt="" ondblclick="toggleFullscreenZoom()">
+    <button type="button" id="fs-next-btn" class="fs-nav-btn fs-nav-next" onclick="event.stopPropagation(); stepFullscreenGallery(1)" aria-label="الصورة التالية">‹</button>
   </div>
-  <div class="fs-hint">انقر على الصورة أو نقراً مزدوجاً للتكبير والتصغير • اسحب للتنقل عند التكبير</div>
+  <div id="fs-thumbs" class="fs-thumbs"></div>
+  <div class="fs-hint">انقر على الصورة أو نقراً مزدوجاً للتكبير والتصغير • تنقّل بين الصور بالأسهم أو المصغرات</div>
 </div>
 
 <!-- نافذة السلة -->
@@ -847,13 +943,39 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbxsH8gv8fLqV8KboZAi2JOQceAPWx8D7_hmYn9FBMOFrmp6z3MmBCaijPCo0QZFSBUI/exec";
+  const EXTRA_IMAGE_KEYS = ["image_2", "image_3", "image_4", "image_5", "image_6"];
   let cart = JSON.parse(localStorage.getItem("store_cart")) || [];
   let storeSettings = {};
   let allProducts = [];
   let activeCategory = "الكل";
   let lastInvoiceData = null;
   let currentPreviewProduct = null;
+  let currentPreviewImages = [];
+  let currentPreviewIndex = 0;
+  let fullscreenImages = [];
+  let fullscreenIndex = 0;
+  let fullscreenBaseTitle = "";
   let isFullscreenZoomed = false;
+
+  function getProductImages(product) {
+    if (!product) return [];
+    const main = String(product.image || "").trim();
+    const list = [];
+    const pushUnique = url => {
+      const clean = String(url || "").trim();
+      if (clean && !list.includes(clean) && list.length < 6) list.push(clean);
+    };
+
+    pushUnique(main);
+    if (Array.isArray(product.images)) {
+      product.images.forEach(pushUnique);
+    }
+    if (Array.isArray(product.gallery)) {
+      product.gallery.forEach(pushUnique);
+    }
+    EXTRA_IMAGE_KEYS.forEach(key => pushUnique(product[key]));
+    return list;
+  }
 
   function showToast(message) {
     const container = document.getElementById("toast-container");
@@ -999,6 +1121,9 @@
         ? '<span class="stock-tag out">نفد المخزون</span>'
         : (p.stock !== "" && p.stock !== undefined ? `<span class="stock-tag">متوفر: ${p.stock}</span>` : "");
 
+      const images = getProductImages(p);
+      const extraCount = Math.max(0, images.length - 1);
+      const galleryBadge = extraCount > 0 ? `<span class="gallery-badge">+${extraCount} صور</span>` : "";
       const catBadge = p.category ? `<span class="cat-badge">${p.category}</span>` : "";
       const safeName = String(p.name || "").replace(/'/g, "\\'");
 
@@ -1006,8 +1131,9 @@
         <div class="card">
           <div class="img-wrap" onclick="openProductPreview('${p.id}')">
             ${catBadge}
-            <img src="${p.image}" alt="${p.name}" loading="lazy">
-            <button type="button" class="zoom-chip" onclick="event.stopPropagation(); openFullscreenViewer('${p.image}', '${safeName}')">🔍 تكبير</button>
+            ${galleryBadge}
+            <img src="${images[0] || p.image}" alt="${p.name}" loading="lazy">
+            <button type="button" class="zoom-chip" onclick="event.stopPropagation(); openFullscreenViewer(getProductImages(allProducts.find(x => String(x.id) === '${p.id}')), '${safeName}', 0)">🔍 تكبير</button>
           </div>
           <div class="card-body">
             <div>
@@ -1037,16 +1163,40 @@
     });
   }
 
+  function renderPreviewThumbnails() {
+    const wrap = document.getElementById("pv-thumbs");
+    if (!wrap) return;
+    if (currentPreviewImages.length <= 1) {
+      wrap.innerHTML = "";
+      return;
+    }
+    wrap.innerHTML = currentPreviewImages.map((url, idx) => `
+      <button type="button" class="thumb-btn ${idx === currentPreviewIndex ? "active" : ""}" onclick="selectPreviewImage(${idx})" aria-label="صورة ${idx + 1}">
+        <img src="${url}" alt="مصغر ${idx + 1}">
+      </button>
+    `).join("");
+  }
+
+  function selectPreviewImage(index) {
+    if (!currentPreviewImages.length) return;
+    currentPreviewIndex = Math.max(0, Math.min(index, currentPreviewImages.length - 1));
+    document.getElementById("pv-img").src = currentPreviewImages[currentPreviewIndex];
+    renderPreviewThumbnails();
+  }
+
   function openProductPreview(productId) {
     const p = allProducts.find(item => String(item.id) === String(productId));
     if (!p) return;
     currentPreviewProduct = p;
+    currentPreviewImages = getProductImages(p);
+    currentPreviewIndex = 0;
 
     document.getElementById("pv-title").innerText = p.name;
-    document.getElementById("pv-img").src = p.image;
+    document.getElementById("pv-img").src = currentPreviewImages[0] || p.image;
     document.getElementById("pv-img").alt = p.name;
     document.getElementById("pv-price").innerText = `${p.price} دج`;
     document.getElementById("pv-cat").innerText = p.category || "عام";
+    renderPreviewThumbnails();
 
     const stockNum = Number(p.stock);
     const isOutOfStock = p.stock !== "" && p.stock !== undefined && !isNaN(stockNum) && stockNum <= 0;
@@ -1080,6 +1230,11 @@
     toggleModal("product-view-modal");
   }
 
+  function openProductFullscreenAt(index) {
+    if (!currentPreviewProduct) return;
+    openFullscreenViewer(currentPreviewImages, currentPreviewProduct.name, index);
+  }
+
   function addFromPreview() {
     if (!currentPreviewProduct) return;
     const size = document.getElementById("pv-size").value;
@@ -1107,15 +1262,58 @@
     showToast(`أُضيف "${currentPreviewProduct.name}" (${variantLabel} × ${qty}) إلى السلة`);
   }
 
-  function openFullscreenViewer(imgSrc, title = "") {
-    if (!imgSrc) return;
-    const viewer = document.getElementById("fullscreen-viewer");
+  function openFullscreenViewer(imagesOrSrc, title = "", startIndex = 0) {
+    const arr = Array.isArray(imagesOrSrc)
+      ? imagesOrSrc.filter(Boolean)
+      : (imagesOrSrc ? [imagesOrSrc] : []);
+    if (!arr.length) return;
+
+    fullscreenImages = arr;
+    fullscreenBaseTitle = title || "معاينة الصورة";
+    fullscreenIndex = Math.max(0, Math.min(startIndex, arr.length - 1));
+
+    renderFullscreenSlide();
+    document.getElementById("fullscreen-viewer").classList.add("open");
+  }
+
+  function renderFullscreenSlide() {
     const fsImg = document.getElementById("fs-img");
-    document.getElementById("fs-title").innerText = title || "معاينة الصورة";
-    fsImg.src = imgSrc;
-    fsImg.alt = title;
+    const url = fullscreenImages[fullscreenIndex];
+    fsImg.src = url;
+    fsImg.alt = fullscreenBaseTitle;
     setFullscreenZoom(false);
-    viewer.classList.add("open");
+
+    const counter = fullscreenImages.length > 1
+      ? ` (${fullscreenIndex + 1}/${fullscreenImages.length})`
+      : "";
+    document.getElementById("fs-title").innerText = `${fullscreenBaseTitle}${counter}`;
+
+    const hasMany = fullscreenImages.length > 1;
+    document.getElementById("fs-prev-btn").classList.toggle("visible", hasMany);
+    document.getElementById("fs-next-btn").classList.toggle("visible", hasMany);
+
+    const thumbsWrap = document.getElementById("fs-thumbs");
+    if (!hasMany) {
+      thumbsWrap.innerHTML = "";
+      return;
+    }
+    thumbsWrap.innerHTML = fullscreenImages.map((imgUrl, idx) => `
+      <button type="button" class="thumb-btn ${idx === fullscreenIndex ? "active" : ""}" onclick="event.stopPropagation(); jumpFullscreenGallery(${idx})" aria-label="صورة ${idx + 1}">
+        <img src="${imgUrl}" alt="مصغر ${idx + 1}">
+      </button>
+    `).join("");
+  }
+
+  function stepFullscreenGallery(delta) {
+    if (fullscreenImages.length <= 1) return;
+    fullscreenIndex = (fullscreenIndex + delta + fullscreenImages.length) % fullscreenImages.length;
+    renderFullscreenSlide();
+  }
+
+  function jumpFullscreenGallery(index) {
+    if (index < 0 || index >= fullscreenImages.length) return;
+    fullscreenIndex = index;
+    renderFullscreenSlide();
   }
 
   function closeFullscreenViewer() {
@@ -1148,11 +1346,14 @@
   }
 
   document.addEventListener("keydown", e => {
+    const fsOpen = document.getElementById("fullscreen-viewer").classList.contains("open");
+    if (fsOpen) {
+      if (e.key === "Escape") closeFullscreenViewer();
+      else if (e.key === "ArrowLeft") stepFullscreenGallery(1);
+      else if (e.key === "ArrowRight") stepFullscreenGallery(-1);
+      return;
+    }
     if (e.key === "Escape") {
-      if (document.getElementById("fullscreen-viewer").classList.contains("open")) {
-        closeFullscreenViewer();
-        return;
-      }
       ["product-view-modal", "cart-modal", "invoice-modal"].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.style.display === "flex") el.style.display = "none";
