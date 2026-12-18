@@ -112,6 +112,38 @@
       gap: 14px;
     }
 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .gallery-slot {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .gallery-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .gallery-preview {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 7px;
+      display: none;
+      background: #fff;
+    }
+
     label { font-size: 0.85rem; font-weight: 700; color: #334155; display: block; }
 
     input, select {
@@ -146,7 +178,8 @@
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { opacity: 0.95; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-sm {
       padding: 5px 10px;
@@ -185,6 +218,17 @@
 
     img.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 
+    .extra-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
     .logo-preview {
       max-height: 62px;
       max-width: 145px;
@@ -210,7 +254,6 @@
       gap: 10px;
     }
 
-    /* الطلبات: عرض سطر واحد لكل طلبية مع تفاصيل قابلة للطي */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .filter-pill {
@@ -227,9 +270,7 @@
     .filter-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
     .orders-table-wrap { width: 100%; overflow-x: auto; }
-
     .orders-table td { white-space: nowrap; }
-
     .order-row:hover td { background: #f8fafc; }
 
     .status-select {
@@ -271,16 +312,10 @@
       font-size: 0.86rem;
     }
 
-    .order-item-line {
-      padding: 4px 0;
-      border-bottom: 1px dashed #eef2f6;
-    }
-
+    .order-item-line { padding: 4px 0; border-bottom: 1px dashed #eef2f6; }
     .order-item-line:last-child { border-bottom: none; }
-
     .actions-cell { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* التصنيفات */
     .cat-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .cat-row {
       display: flex;
@@ -325,7 +360,6 @@
 </head>
 <body>
 
-<!-- شاشة تسجيل الدخول -->
 <div id="login-screen" class="login-box">
   <h2>دخول الإدارة</h2>
   <input type="text" id="user" placeholder="اسم المستخدم">
@@ -334,7 +368,6 @@
   <p id="login-msg" style="color:var(--danger); font-size:0.88rem; font-weight:600; min-height:20px;"></p>
 </div>
 
-<!-- لوحة التحكم الرئيسية -->
 <div id="admin-panel" class="container">
   <header>
     <h3 id="admin-header-title">⚙️ لوحة تحكم المتجر</h3>
@@ -348,14 +381,13 @@
     <button class="tab-btn" id="tab-settings-btn" onclick="switchTab('settings')">🏪 إعدادات المتجر والدخول</button>
   </div>
 
-  <!-- 1. تبويب معالجة الطلبات ومراسلة العملاء -->
+  <!-- 1. تبويب معالجة الطلبات -->
   <div id="tab-orders">
     <div class="card">
       <div class="section-title">
         <span>إدارة الطلبات الواردة ومراسلة العملاء</span>
         <button class="btn-sm" style="background:var(--navy); color:#fff;" onclick="loadOrders()">🔄 تحديث الطلبات</button>
       </div>
-
       <div id="orders-filter-bar" class="filter-bar"></div>
       <div id="orders-list" class="orders-table-wrap">جاري تحميل الطلبات...</div>
     </div>
@@ -392,11 +424,18 @@
           <input type="number" id="prod-stock" value="10">
         </div>
         <div>
-          <label>صورة المنتج:</label>
-          <input type="file" id="prod-file" accept="image/*">
-          <input type="text" id="prod-img-url" placeholder="أو رابط الصورة مباشرة" style="margin-top:6px;">
+          <label>الصورة الرئيسية للمنتج:</label>
+          <input type="file" id="prod-file" accept="image/*" onchange="previewSlot('prod-img-url', 'prev-img-1')">
+          <input type="text" id="prod-img-url" placeholder="أو رابط الصورة الرئيسية مباشرة" style="margin-top:6px;" oninput="previewSlot('prod-img-url', 'prev-img-1')">
+          <img id="prev-img-1" class="gallery-preview" alt="معاينة الصورة الرئيسية">
         </div>
       </div>
+
+      <div style="margin-top:18px;">
+        <label style="color:var(--navy); font-size:0.92rem;">🖼️ صور إضافية للمنتج (حتى 5 صور — تُنشئ أعمدة image_2 إلى image_6 تلقائياً):</label>
+        <div id="extra-images-grid" class="gallery-grid"></div>
+      </div>
+
       <button class="btn" id="save-btn" onclick="saveProduct()">حفظ المنتج</button>
       <button class="btn" id="cancel-btn" style="background:#64748b; display:none;" onclick="resetForm()">إلغاء التعديل</button>
     </div>
@@ -421,7 +460,7 @@
     </div>
   </div>
 
-  <!-- 3. تبويب إدارة التصنيفات -->
+  <!-- 3. تبويب التصنيفات -->
   <div id="tab-categories" style="display:none;">
     <div class="card">
       <h4 class="section-title">إضافة أو تعديل تصنيفات المتجر</h4>
@@ -432,12 +471,11 @@
         </div>
         <button class="btn" style="margin-top:0;" onclick="addCategory()">➕ إضافة التصنيف</button>
       </div>
-
       <div id="categories-list" class="cat-list"></div>
     </div>
   </div>
 
-  <!-- 4. تبويب بيانات المتجر والاتصال والدخول -->
+  <!-- 4. تبويب إعدادات المتجر والدخول -->
   <div id="tab-settings" style="display:none;">
     <div class="card">
       <h4 class="section-title">معلومات المتجر والشعار والاتصال (تظهر للعملاء)</h4>
@@ -496,6 +534,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbxsH8gv8fLqV8KboZAi2JOQceAPWx8D7_hmYn9FBMOFrmp6z3MmBCaijPCo0QZFSBUI/exec";
   const IMGBB_KEY = "11029c93fe3682ab4f9a2333098d0790";
+  const EXTRA_IMAGE_KEYS = ["image_2", "image_3", "image_4", "image_5", "image_6"];
 
   const ORDER_STATUSES = [
     "قيد المراجعة",
@@ -513,6 +552,43 @@
   let storeNameGlobal = "متجر الملابس";
   let activeOrderFilter = "الكل";
 
+  function renderExtraImageSlots() {
+    const grid = document.getElementById("extra-images-grid");
+    if (!grid) return;
+    grid.innerHTML = EXTRA_IMAGE_KEYS.map((key, idx) => `
+      <div class="gallery-slot">
+        <div class="gallery-slot-head">
+          <label style="margin:0;">صورة إضافية ${idx + 1} (${key})</label>
+          <button type="button" class="btn-sm btn-del" style="padding:2px 7px; font-size:0.72rem;" onclick="clearExtraSlot('${key}')">مسح</button>
+        </div>
+        <input type="file" id="file-${key}" accept="image/*" onchange="previewSlot('url-${key}', 'prev-${key}')">
+        <input type="text" id="url-${key}" placeholder="أو رابط الصورة" style="margin-top:6px;" oninput="previewSlot('url-${key}', 'prev-${key}')">
+        <img id="prev-${key}" class="gallery-preview" alt="معاينة ${key}">
+      </div>
+    `).join("");
+  }
+
+  function previewSlot(urlInputId, imgId) {
+    const url = (document.getElementById(urlInputId)?.value || "").trim();
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    if (url) {
+      img.src = url;
+      img.style.display = "block";
+    } else {
+      img.removeAttribute("src");
+      img.style.display = "none";
+    }
+  }
+
+  function clearExtraSlot(key) {
+    const fileEl = document.getElementById(`file-${key}`);
+    const urlEl = document.getElementById(`url-${key}`);
+    if (fileEl) fileEl.value = "";
+    if (urlEl) urlEl.value = "";
+    previewSlot(`url-${key}`, `prev-${key}`);
+  }
+
   function showToast(message, isError = false) {
     const container = document.getElementById("toast-container");
     const toast = document.createElement("div");
@@ -527,9 +603,7 @@
     }, 2400);
   }
 
-  if (creds) {
-    silentAuth(creds.username, creds.password);
-  }
+  if (creds) silentAuth(creds.username, creds.password);
 
   async function silentAuth(username, password) {
     const res = await fetch(API_URL, {
@@ -612,6 +686,7 @@
   function showPanel() {
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("admin-panel").style.display = "block";
+    renderExtraImageSlots();
     renderCategoriesUI();
     loadOrders();
     loadAdminProducts();
@@ -624,7 +699,7 @@
     });
   }
 
-  /* ================== معالجة الطلبات ومراسلة العملاء (سطر واحد لكل طلبية) ================== */
+  /* ================== معالجة الطلبات ================== */
   async function loadOrders() {
     const list = document.getElementById("orders-list");
     list.innerHTML = "جاري تحميل الطلبات...";
@@ -712,8 +787,7 @@
     if (!order) return;
     const waPhone = normalizePhoneForWhatsApp(order.phone);
     if (!waPhone) return;
-    const msg = buildStageMessage(order);
-    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(buildStageMessage(order))}`, "_blank");
   }
 
   async function changeOrderStatus(invoiceId, newStatus) {
@@ -747,7 +821,6 @@
     const row = document.getElementById(`details-row-${invoiceId}`);
     const btn = document.getElementById(`toggle-btn-${invoiceId}`);
     if (!row || !btn) return;
-
     const isOpen = row.classList.toggle("open");
     const count = btn.dataset.count || 0;
     btn.innerHTML = isOpen ? `🔼 إخفاء` : `📦 البنود (${count})`;
@@ -779,11 +852,10 @@
 
       const waPhone = normalizePhoneForWhatsApp(o.phone);
       const waBtnHtml = waPhone
-        ? `<button class="btn-sm btn-wa" title="مراسلة العميل عبر واتساب" onclick="messageCustomerWhatsApp('${o.invoice_id}')">💬 واتساب</button>`
+        ? `<button class="btn-sm btn-wa" onclick="messageCustomerWhatsApp('${o.invoice_id}')">💬 واتساب</button>`
         : "";
-
       const telBtnHtml = o.phone
-        ? `<a href="tel:${o.phone}" class="btn-sm btn-tel" title="اتصال بالعميل">📞 اتصال</a>`
+        ? `<a href="tel:${o.phone}" class="btn-sm btn-tel">📞 اتصال</a>`
         : "";
 
       return `
@@ -796,16 +868,8 @@
           <td><span class="badge-status ${getStatusClass(o.status)}">${o.status}</span></td>
           <td>
             <div class="actions-cell">
-              <button
-                id="toggle-btn-${o.invoice_id}"
-                data-count="${o.items_count}"
-                class="btn-sm btn-details"
-                onclick="toggleOrderDetails('${o.invoice_id}')">
-                📦 البنود (${o.items_count})
-              </button>
-              <select class="status-select" onchange="changeOrderStatus('${o.invoice_id}', this.value)">
-                ${options}
-              </select>
+              <button id="toggle-btn-${o.invoice_id}" data-count="${o.items_count}" class="btn-sm btn-details" onclick="toggleOrderDetails('${o.invoice_id}')">📦 البنود (${o.items_count})</button>
+              <select class="status-select" onchange="changeOrderStatus('${o.invoice_id}', this.value)">${options}</select>
               ${waBtnHtml}
               ${telBtnHtml}
             </div>
@@ -825,13 +889,7 @@
       <table class="orders-table">
         <thead>
           <tr>
-            <th>الفاتورة</th>
-            <th>العميل</th>
-            <th>الهاتف</th>
-            <th>العنوان</th>
-            <th>الإجمالي</th>
-            <th>الحالة</th>
-            <th>المعالجة والمراسلة</th>
+            <th>الفاتورة</th><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>المعالجة والمراسلة</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
@@ -849,7 +907,6 @@
 
     const listDiv = document.getElementById("categories-list");
     if (!listDiv) return;
-
     listDiv.innerHTML = categories.map((cat, idx) => `
       <div class="cat-row">
         <input type="text" id="cat-input-${idx}" value="${cat}" style="max-width:300px; margin-top:0;">
@@ -869,7 +926,7 @@
           action: "update_categories",
           username: creds.username,
           password: creds.password,
-          categories: categories,
+          categories,
           oldCategory: oldCat,
           newCategory: newCat
         })
@@ -890,14 +947,8 @@
   async function addCategory() {
     const input = document.getElementById("new-cat-name");
     const val = input.value.trim();
-    if (!val) {
-      showToast("يرجى كتابة اسم التصنيف", true);
-      return;
-    }
-    if (categories.includes(val)) {
-      showToast("هذا التصنيف موجود مسبقاً", true);
-      return;
-    }
+    if (!val) return showToast("يرجى كتابة اسم التصنيف", true);
+    if (categories.includes(val)) return showToast("هذا التصنيف موجود مسبقاً", true);
     categories.push(val);
     input.value = "";
     await syncCategoriesToSheet();
@@ -906,20 +957,14 @@
   async function renameCategory(index) {
     const oldCat = categories[index];
     const newCat = document.getElementById(`cat-input-${index}`).value.trim();
-    if (!newCat) {
-      showToast("لا يمكن ترك اسم التصنيف فارغاً", true);
-      return;
-    }
+    if (!newCat) return showToast("لا يمكن ترك اسم التصنيف فارغاً", true);
     if (oldCat === newCat) return;
     categories[index] = newCat;
     await syncCategoriesToSheet(oldCat, newCat);
   }
 
   async function deleteCategory(index) {
-    if (categories.length <= 1) {
-      showToast("يجب الإبقاء على تصنيف واحد على الأقل", true);
-      return;
-    }
+    if (categories.length <= 1) return showToast("يجب الإبقاء على تصنيف واحد على الأقل", true);
     categories.splice(index, 1);
     await syncCategoriesToSheet();
   }
@@ -940,11 +985,7 @@
     const btn = document.getElementById("save-settings-btn");
     const newUser = document.getElementById("set-username").value.trim();
     const newPass = document.getElementById("set-password").value.trim();
-
-    if (!newUser || !newPass) {
-      showToast("لا يمكن ترك اسم المستخدم أو كلمة المرور فارغين", true);
-      return;
-    }
+    if (!newUser || !newPass) return showToast("لا يمكن ترك اسم المستخدم أو كلمة المرور فارغين", true);
 
     btn.disabled = true;
     btn.innerText = "جاري الحفظ...";
@@ -974,10 +1015,7 @@
         new_password: newPass
       };
 
-      const res = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
       const result = await res.json();
 
       if (result.status === "success") {
@@ -1014,9 +1052,14 @@
     tbody.innerHTML = "";
 
     allProducts.forEach(p => {
+      const extraCount = Array.isArray(p.gallery)
+        ? p.gallery.length
+        : EXTRA_IMAGE_KEYS.filter(k => String(p[k] || "").trim()).length;
+      const extraBadge = extraCount > 0 ? `<div class="extra-badge">+${extraCount} صور</div>` : "";
+
       tbody.innerHTML += `
         <tr>
-          <td><img src="${p.image}" class="thumb"></td>
+          <td><img src="${p.image}" class="thumb">${extraBadge}</td>
           <td>${p.name}</td>
           <td>${p.price} دج</td>
           <td>${p.sizes}</td>
@@ -1031,12 +1074,15 @@
     });
   }
 
-  async function uploadImageIfSelected() {
-    const fileInput = document.getElementById("prod-file");
-    if (fileInput.files.length === 0) {
-      return document.getElementById("prod-img-url").value.trim();
+  async function resolveSlotImage(fileInputId, urlInputId) {
+    const fileInput = document.getElementById(fileInputId);
+    if (fileInput && fileInput.files && fileInput.files.length > 0) {
+      const uploadedUrl = await uploadFileToImgBB(fileInput.files[0]);
+      document.getElementById(urlInputId).value = uploadedUrl;
+      fileInput.value = "";
+      return uploadedUrl;
     }
-    return await uploadFileToImgBB(fileInput.files[0]);
+    return (document.getElementById(urlInputId)?.value || "").trim();
   }
 
   async function saveProduct() {
@@ -1049,18 +1095,22 @@
     const category = document.getElementById("prod-cat").value;
     const stock = document.getElementById("prod-stock").value;
 
-    if (!name || !price) {
-      showToast("يرجى إدخال اسم المنتج والسعر", true);
-      return;
-    }
+    if (!name || !price) return showToast("يرجى إدخال اسم المنتج والسعر", true);
 
     btn.disabled = true;
     btn.innerText = "جاري الحفظ...";
 
     try {
-      const image = await uploadImageIfSelected();
-      const action = id ? "edit_product" : "add_product";
+      const image = await resolveSlotImage("prod-file", "prod-img-url");
+      previewSlot("prod-img-url", "prev-img-1");
 
+      const extraImages = {};
+      for (const key of EXTRA_IMAGE_KEYS) {
+        extraImages[key] = await resolveSlotImage(`file-${key}`, `url-${key}`);
+        previewSlot(`url-${key}`, `prev-${key}`);
+      }
+
+      const action = id ? "edit_product" : "add_product";
       const res = await fetch(API_URL, {
         method: "POST",
         body: JSON.stringify({
@@ -1074,7 +1124,7 @@
           category,
           stock,
           image,
-          extraFields: { colors }
+          extraFields: Object.assign({ colors }, extraImages)
         })
       });
 
@@ -1109,9 +1159,20 @@
     document.getElementById("prod-colors").value = p.colors || "";
     document.getElementById("prod-cat").value = p.category;
     document.getElementById("prod-stock").value = p.stock;
-    document.getElementById("prod-img-url").value = p.image;
+    document.getElementById("prod-img-url").value = p.image || "";
+    previewSlot("prod-img-url", "prev-img-1");
+
+    EXTRA_IMAGE_KEYS.forEach((key, idx) => {
+      const val = p[key] || (Array.isArray(p.gallery) ? p.gallery[idx] : "") || "";
+      const urlEl = document.getElementById(`url-${key}`);
+      const fileEl = document.getElementById(`file-${key}`);
+      if (fileEl) fileEl.value = "";
+      if (urlEl) urlEl.value = val;
+      previewSlot(`url-${key}`, `prev-${key}`);
+    });
+
     document.getElementById("cancel-btn").style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function resetForm() {
@@ -1124,6 +1185,9 @@
     document.getElementById("prod-stock").value = "10";
     document.getElementById("prod-file").value = "";
     document.getElementById("prod-img-url").value = "";
+    previewSlot("prod-img-url", "prev-img-1");
+
+    EXTRA_IMAGE_KEYS.forEach(clearExtraSlot);
     document.getElementById("cancel-btn").style.display = "none";
   }
 
