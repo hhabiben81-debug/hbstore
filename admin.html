@@ -1168,7 +1168,7 @@
           category,
           stock,
           image,
-          extraFields: Object.assign({ colors }, extraImages)
+          extraFields: Object.assign({ colors, has_wheel: wheelEnabled ? "TRUE" : "FALSE" }, extraImages)
         })
       });
 
