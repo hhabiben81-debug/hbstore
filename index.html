@@ -6,7 +6,6 @@
   <title>متجر الملابس</title>
   <meta property="og:title" content="متجر الملابس - تسوّق الآن">
   <meta property="og:description" content="تصفح أحدث الملابس، اختر مقاسك ولونك المفضل، وأصدر فاتورتك فوراً.">
-  <meta property="og:image" content="ضع_هنا_رابط_صورة_أو_شعار_المتجر">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +26,6 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       font-family: 'Cairo', Tahoma, sans-serif;
       margin: 0;
@@ -52,527 +50,156 @@
       gap: 10px;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
     }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .store-logo {
-      height: 44px;
-      max-width: 105px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #fff;
-      padding: 3px;
-      display: none;
-      flex-shrink: 0;
-    }
-
-    .brand-box { min-width: 0; }
-    .brand-box h2 {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-box small {
-      color: #cbd5e1;
-      font-size: 0.78rem;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .store-logo { height: 44px; max-width: 105px; object-fit: contain; border-radius: 10px; background: #fff; padding: 3px; display: none; flex-shrink: 0; }
+    .brand-box h2 { margin: 0; font-size: 1.18rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-box small { color: #cbd5e1; font-size: 0.78rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .cart-btn {
       background: linear-gradient(135deg, var(--accent) 0%, #f43f5e 100%);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
-      transition: transform 0.18s ease;
+      color: #fff; border: none; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; flex-shrink: 0; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
     }
-    .cart-btn:hover { transform: translateY(-1px); }
 
     .toolbar {
-      max-width: 1240px;
-      width: 100%;
-      margin: 18px auto 0;
-      padding: 0 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 1240px; width: 100%; margin: 18px auto 0; padding: 0 18px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
     }
-
-    .category-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      max-width: 100%;
-    }
+    .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; max-width: 100%; }
     .category-pills::-webkit-scrollbar { display: none; }
-
     .pill-btn {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 7px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.86rem;
-      white-space: nowrap;
-      transition: all 0.18s ease;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      padding: 7px 15px; border-radius: 999px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.86rem; white-space: nowrap;
     }
-    .pill-btn:hover { border-color: var(--primary); }
-    .pill-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
-    }
+    .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .controls-right {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex: 1 1 320px;
-      justify-content: flex-end;
-    }
+    .controls-right { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 320px; justify-content: flex-end; }
     .search-box { flex: 1 1 200px; min-width: 170px; }
-    .search-box input {
-      width: 100%;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 0.88rem;
-      margin-top: 0;
-    }
-    .sort-select {
-      width: auto;
-      min-width: 145px;
-      margin-top: 0;
-      padding: 9px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--surface);
-    }
+    .search-box input { width: 100%; padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-family: inherit; font-size: 0.88rem; margin-top: 0; }
+    .sort-select { width: auto; min-width: 145px; margin-top: 0; padding: 9px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: var(--surface); }
 
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 18px;
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      flex: 1;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px; padding: 18px; max-width: 1240px; width: 100%; margin: 0 auto; flex: 1;
     }
-
-    .state-message {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-      font-weight: 600;
-    }
+    .state-message { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); font-weight: 600; }
 
     .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(229, 231, 235, 0.85);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid rgba(229, 231, 235, 0.85);
+      display: flex; flex-direction: column; transition: transform 0.22s ease;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px rgba(17, 24, 39, 0.11);
-    }
+    .card:hover { transform: translateY(-4px); }
+    .img-wrap { position: relative; background: #f1f5f9; overflow: hidden; cursor: zoom-in; }
+    .card img { width: 100%; height: 265px; object-fit: cover; display: block; }
 
-    .img-wrap {
-      position: relative;
-      background: #f1f5f9;
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-    .card img {
-      width: 100%;
-      height: 265px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .card:hover .img-wrap img { transform: scale(1.04); }
+    .cat-badge { position: absolute; top: 10px; right: 10px; background: rgba(15, 23, 42, 0.82); color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .wheel-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    .gallery-badge { position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, 0.92); color: var(--primary); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .zoom-chip { position: absolute; bottom: 10px; left: 10px; background: rgba(255, 255, 255, 0.92); color: var(--ink); border: none; padding: 5px 10px; border-radius: 999px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-    .cat-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .gallery-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-    }
-    .zoom-chip {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      border: none;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .card-body {
-      padding: 15px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .prod-title { margin: 0; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .prod-title:hover { color: var(--accent); }
     .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
     .price { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
-    .stock-tag {
-      font-size: 0.76rem;
-      color: #065f46;
-      background: #d1fae5;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
+    .stock-tag { font-size: 0.76rem; color: #065f46; background: #d1fae5; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
     .stock-tag.out { color: #991b1b; background: #fee2e2; }
 
     .options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .options-row.single { grid-template-columns: 1fr; }
     label.field-label { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-
-    select, input, textarea {
-      width: 100%;
-      min-height: 40px;
-      padding: 8px 10px;
-      margin-top: 4px;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #fff;
-      color: var(--ink);
-    }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
-    }
+    select, input, textarea { width: 100%; min-height: 40px; padding: 8px 10px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 9px; font-family: inherit; font-size: 0.9rem; background: #fff; color: var(--ink); }
 
     .btn {
       background: linear-gradient(135deg, #111827 0%, #273549 100%);
-      color: #fff;
-      border: none;
-      min-height: 42px;
-      padding: 10px 14px;
-      width: 100%;
-      border-radius: 10px;
-      margin-top: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #fff; border: none; min-height: 42px; padding: 10px 14px; width: 100%;
+      border-radius: 10px; margin-top: 8px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.9rem;
     }
-    .btn:hover:not(:disabled) { opacity: 0.95; transform: translateY(-1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn.added-pulse { background: var(--success) !important; }
     .btn-outline { background: #f8fafc; color: var(--ink); border: 1px solid var(--border); }
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(3px);
-      justify-content: center;
-      align-items: center;
-      z-index: 200;
-      padding: 12px;
-    }
-    .modal-content {
-      background: var(--surface);
-      padding: 22px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
-      position: relative;
-    }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(3px); justify-content: center; align-items: center; z-index: 200; padding: 12px; }
+    .modal-content { background: var(--surface); padding: 22px; border-radius: 16px; width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); }
     .modal-content.product-view-modal { max-width: 720px; }
     .modal-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .modal-top-bar h3 { margin: 0; font-weight: 800; font-size: 1.12rem; }
-    .close-x {
-      background: #f1f5f9;
-      color: var(--ink);
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .close-x:hover { background: #e2e8f0; }
+    .close-x { background: #f1f5f9; color: var(--ink); border: none; width: 36px; height: 36px; border-radius: 999px; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
 
     .pv-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-    .pv-img-box {
-      position: relative;
-      background: #f8fafc;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-    }
+    .pv-img-box { position: relative; background: #f8fafc; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); cursor: zoom-in; }
     .pv-img-box img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
-    .pv-fullscreen-btn {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .pv-fullscreen-btn { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.85); color: #fff; border: none; padding: 7px 12px; border-radius: 999px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .thumbs-row { display: flex; gap: 7px; margin-top: 9px; overflow-x: auto; padding-bottom: 3px; }
-    .thumb-btn {
-      width: 56px;
-      height: 56px;
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 9px;
-      overflow: hidden;
-      cursor: pointer;
-      background: #f1f5f9;
-      flex-shrink: 0;
-      opacity: 0.72;
-      transition: all 0.16s ease;
-    }
+    .thumb-btn { width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 9px; overflow: hidden; cursor: pointer; background: #f1f5f9; flex-shrink: 0; opacity: 0.72; }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-btn.active { border-color: var(--accent); opacity: 1; }
 
-    .fullscreen-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #060911;
-      z-index: 500;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
+    /* صندوق عجلة الحظ داخل السلة */
+    .wheel-promo-banner {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      border-radius: 12px;
       padding: 14px;
-      gap: 8px;
-      touch-action: manipulation;
-    }
-    .fullscreen-viewer.open { display: flex; }
-    .fs-bar { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; z-index: 10; }
-    .fs-title { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fs-controls { display: flex; gap: 8px; flex-shrink: 0; }
-    .fs-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .fs-btn.close-fs { background: var(--accent); border-color: var(--accent); }
-    .fs-stage {
-      flex: 1;
-      width: 100%;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 8px 0;
-      position: relative;
-      -webkit-overflow-scrolling: touch;
-    }
-    .fs-nav-btn {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 12;
+      margin: 12px 0;
+      text-align: center;
       display: none;
-      align-items: center;
-      justify-content: center;
     }
+    .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+    .wheel-pointer {
+      width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-bottom: 24px solid #ff4757; position: absolute; top: -12px; z-index: 10;
+    }
+    .wheel-circle { position: relative; width: 220px; height: 220px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.4); overflow: hidden; }
+    #wheel-canvas { width: 100%; height: 100%; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); display: block; }
+    #wheel-spin-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 56px; height: 56px; background: #fff; color: #2a5298; border: 3px solid #1e3c72;
+      border-radius: 50%; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; z-index: 5;
+    }
+    #wheel-spin-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    .discount-chip { background: #d1fae5; color: #065f46; padding: 6px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; margin-top: 8px; display: inline-block; }
+
+    .fullscreen-viewer { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #060911; z-index: 500; flex-direction: column; justify-content: space-between; align-items: center; padding: 14px; gap: 8px; }
+    .fullscreen-viewer.open { display: flex; }
+    .fs-bar { width: 100%; max-width: 1100px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; }
+    .fs-btn { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 7px 13px; border-radius: 999px; font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .fs-btn.close-fs { background: var(--accent); border-color: var(--accent); }
+    .fs-stage { flex: 1; width: 100%; overflow: auto; display: flex; justify-content: center; align-items: center; padding: 8px 0; position: relative; }
+    .fs-stage img { max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 10px; cursor: zoom-in; }
+    .fs-stage img.zoomed { max-width: none; max-height: none; width: 190%; cursor: zoom-out; }
+    .fs-nav-btn { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(15, 23, 42, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); width: 42px; height: 42px; border-radius: 999px; font-size: 1.2rem; font-weight: 700; cursor: pointer; display: none; align-items: center; justify-content: center; }
     .fs-nav-btn.visible { display: inline-flex; }
     .fs-nav-prev { right: 14px; }
     .fs-nav-next { left: 14px; }
-    .fs-stage img {
-      max-width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
-      border-radius: 10px;
-      transition: transform 0.25s ease, width 0.25s ease, max-width 0.25s ease;
-      cursor: zoom-in;
-      user-select: none;
-    }
-    .fs-stage img.zoomed { max-width: none; max-height: none; width: 190%; cursor: zoom-out; }
-    .fs-thumbs { display: flex; gap: 7px; max-width: 100%; overflow-x: auto; padding: 2px 4px; }
+    .fs-thumbs { display: flex; gap: 7px; max-width: 100%; overflow-x: auto; }
     .fs-thumbs .thumb-btn { width: 48px; height: 48px; border-color: rgba(255, 255, 255, 0.22); }
     .fs-thumbs .thumb-btn.active { border-color: var(--wa); }
-    .fs-hint { color: #94a3b8; font-size: 0.78rem; text-align: center; }
 
     table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; }
     th, td { border-bottom: 1px solid #eceff4; padding: 8px 5px; text-align: right; }
     th { background: #f8fafc; color: var(--muted); font-weight: 700; }
-    .qty-btn {
-      background: #e5e7eb;
-      color: var(--ink);
-      border: none;
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
-      border-radius: 7px;
-      font-family: inherit;
-      font-weight: 700;
-      line-height: 1;
-    }
-
+    .qty-btn { background: #e5e7eb; color: var(--ink); border: none; width: 28px; height: 28px; cursor: pointer; border-radius: 7px; font-family: inherit; font-weight: 700; }
     .invoice-box { border: 2px dashed #cbd5e1; padding: 18px; background: #fcfdff; border-radius: 12px; }
     .inv-logo { max-height: 58px; max-width: 125px; object-fit: contain; display: none; margin: 0 auto 8px auto; }
     .form-feedback { color: var(--accent); font-size: 0.85rem; font-weight: 600; min-height: 20px; margin-top: 6px; }
-
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 450;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .toast {
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
-      border-right: 4px solid var(--success);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
+    .toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 450; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; border-right: 4px solid var(--success); opacity: 0; transform: translateY(10px); transition: all 0.22s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     footer { background: linear-gradient(135deg, #0f172a 0%, #1d3557 100%); color: #fff; padding: 24px 20px; margin-top: 32px; }
     .footer-inner { max-width: 1240px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
-    .contact-links a {
-      display: inline-block;
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      margin-left: 8px;
-      margin-top: 6px;
-      font-weight: 700;
-    }
+    .contact-links a { display: inline-block; color: #fff; text-decoration: none; padding: 9px 15px; border-radius: 9px; font-size: 0.88rem; margin-left: 8px; margin-top: 6px; font-weight: 700; }
     .wa-link { background: var(--wa); color: #052e16 !important; }
     .tel-link { background: #0d9488; }
 
     @media (max-width: 640px) {
       .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; }
       .card img { height: 185px; }
-      .card-body { padding: 11px; gap: 8px; }
-      .prod-title { font-size: 0.9rem; }
-      .price { font-size: 0.98rem; }
-      .options-row { grid-template-columns: 1fr; gap: 6px; }
-      .pv-layout { grid-template-columns: 1fr; gap: 14px; }
-      .pv-img-box img { max-height: 300px; }
-      .controls-right { justify-content: stretch; }
-      .sort-select { flex: 1 1 130px; }
+      .pv-layout { grid-template-columns: 1fr; }
+      .options-row { grid-template-columns: 1fr; }
     }
-
     @media print {
       body * { visibility: hidden; }
       #invoice-print-area, #invoice-print-area * { visibility: visible; }
@@ -599,9 +226,7 @@
     <button class="pill-btn active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
   </div>
   <div class="controls-right">
-    <div class="search-box">
-      <input type="search" id="search-input" placeholder="ابحث عن منتج أو لون..." oninput="applyFilters()">
-    </div>
+    <div class="search-box"><input type="search" id="search-input" placeholder="ابحث عن منتج أو لون..." oninput="applyFilters()"></div>
     <select id="sort-select" class="sort-select" onchange="applyFilters()">
       <option value="default">الترتيب: الافتراضي</option>
       <option value="price-asc">السعر: الأقل أولاً</option>
@@ -630,7 +255,7 @@
   <div class="modal-content product-view-modal">
     <div class="modal-top-bar">
       <h3 id="pv-title">تفاصيل المنتج</h3>
-      <button class="close-x" onclick="toggleModal('product-view-modal')" aria-label="إغلاق">×</button>
+      <button class="close-x" onclick="toggleModal('product-view-modal')">×</button>
     </div>
     <div class="pv-layout">
       <div>
@@ -646,22 +271,21 @@
           <span id="pv-stock" class="stock-tag"></span>
         </div>
         <div class="price" id="pv-price" style="font-size:1.35rem; margin:10px 0;"></div>
-
-        <div id="pv-size-wrap" style="margin-top:8px;">
+        <div id="pv-wheel-note" style="display:none;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:7px 10px;border-radius:8px;font-size:0.84rem;font-weight:700;margin-bottom:10px;">
+          🎡 هذا المنتج مؤهل لعجلة حظ الخصومات عند إتمام الطلب!
+        </div>
+        <div style="margin-top:8px;">
           <label class="field-label">اختر المقاس:</label>
           <select id="pv-size"></select>
         </div>
-
         <div id="pv-color-wrap" style="margin-top:10px; display:none;">
           <label class="field-label">اختر اللون:</label>
           <select id="pv-color"></select>
         </div>
-
         <div style="margin-top:10px;">
           <label class="field-label">الكمية:</label>
           <input type="number" id="pv-qty" value="1" min="1">
         </div>
-
         <button class="btn" id="pv-add-btn" onclick="addFromPreview()">🛒 أضف إلى السلة</button>
         <button class="btn btn-outline" onclick="toggleModal('product-view-modal'); toggleModal('cart-modal');">فتح السلة وإتمام الطلب</button>
       </div>
@@ -672,27 +296,26 @@
 <!-- عارض ملء الشاشة -->
 <div id="fullscreen-viewer" class="fullscreen-viewer">
   <div class="fs-bar">
-    <span id="fs-title" class="fs-title"></span>
-    <div class="fs-controls">
+    <span id="fs-title"></span>
+    <div style="display:flex;gap:8px;">
       <button type="button" id="fs-zoom-btn" class="fs-btn" onclick="toggleFullscreenZoom()">🔍 تكبير ×2</button>
       <button type="button" class="fs-btn close-fs" onclick="closeFullscreenViewer()">✕ إغلاق</button>
     </div>
   </div>
-  <div class="fs-stage" onclick="handleFullscreenStageClick(event)">
-    <button type="button" id="fs-prev-btn" class="fs-nav-btn fs-nav-prev" onclick="event.stopPropagation(); stepFullscreenGallery(-1)" aria-label="الصورة السابقة">›</button>
+  <div class="fs-stage" onclick="if(event.target.id==='fs-img') toggleFullscreenZoom()">
+    <button type="button" id="fs-prev-btn" class="fs-nav-btn fs-nav-prev" onclick="event.stopPropagation(); stepFullscreenGallery(-1)">›</button>
     <img id="fs-img" src="" alt="" ondblclick="toggleFullscreenZoom()">
-    <button type="button" id="fs-next-btn" class="fs-nav-btn fs-nav-next" onclick="event.stopPropagation(); stepFullscreenGallery(1)" aria-label="الصورة التالية">‹</button>
+    <button type="button" id="fs-next-btn" class="fs-nav-btn fs-nav-next" onclick="event.stopPropagation(); stepFullscreenGallery(1)">‹</button>
   </div>
   <div id="fs-thumbs" class="fs-thumbs"></div>
-  <div class="fs-hint">انقر على الصورة أو نقراً مزدوجاً للتكبير والتصغير • تنقّل بين الصور بالأسهم أو المصغرات</div>
 </div>
 
-<!-- نافذة السلة -->
+<!-- نافذة السلة + عجلة الحظ -->
 <div id="cart-modal" class="modal" onclick="handleBackdropClick(event, 'cart-modal')">
   <div class="modal-content">
     <div class="modal-top-bar">
       <h3>سلة المشتريات</h3>
-      <button class="close-x" onclick="toggleModal('cart-modal')" aria-label="إغلاق">×</button>
+      <button class="close-x" onclick="toggleModal('cart-modal')">×</button>
     </div>
     <table>
       <thead>
@@ -706,7 +329,27 @@
       </thead>
       <tbody id="cart-items"></tbody>
     </table>
-    <h4 style="text-align:left; margin:10px 0;">الإجمالي الكلي: <span id="cart-total">0</span> دج</h4>
+
+    <!-- قسم عجلة حظ الخصومات (يظهر فقط عند وجود منتج مفعّل فيه has_wheel) -->
+    <div id="wheel-promo-banner" class="wheel-promo-banner">
+      <div style="font-weight:800;font-size:1rem;">🎡 لديك منتج مؤهل لعجلة حظ الخصومات!</div>
+      <div id="wheel-status-msg" style="font-size:0.84rem;color:#fde68a;margin-top:4px;">اضغط دوران للحصول على خصم فوري على المنتجات المؤهلة</div>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-circle">
+          <canvas id="wheel-canvas" width="400" height="400"></canvas>
+          <button type="button" id="wheel-spin-btn" onclick="spinWheel()">دوران</button>
+        </div>
+      </div>
+      <div id="wheel-discount-badge" class="discount-chip" style="display:none;"></div>
+    </div>
+
+    <div style="text-align:left; margin:10px 0; font-size:0.95rem;">
+      <div>المجموع الفرعي: <span id="cart-subtotal">0</span> دج</div>
+      <div id="cart-discount-row" style="color:#059669; font-weight:700; display:none;">الخصم (عجلة الحظ): -<span id="cart-discount-val">0</span> دج</div>
+      <h4 style="margin:6px 0 0 0;">الإجمالي الكلي: <span id="cart-total">0</span> دج</h4>
+    </div>
+
     <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
     <h4 style="margin:0 0 8px 0;">بيانات العميل والتوصيل</h4>
     <input type="text" id="cust-name" placeholder="الاسم الكامل" required>
@@ -772,7 +415,7 @@
       <option value="57 - المغير">57 - المغير</option>
       <option value="58 - المنيعة">58 - المنيعة</option>
     </select>
-    <textarea id="cust-address" placeholder="البلدية  (اختياري)" rows="2"></textarea>
+    <textarea id="cust-address" placeholder="البلدية والحي والعنوان التفصيلي (اختياري)" rows="2"></textarea>
     <div id="order-feedback" class="form-feedback"></div>
     <button class="btn" style="background:linear-gradient(135deg, #059669 0%, #10b981 100%);" id="submit-btn" onclick="submitOrder()">تأكيد وإصدار الفاتورة</button>
     <button class="btn" style="background:#6b7280;" onclick="toggleModal('cart-modal')">متابعة التسوق</button>
@@ -791,6 +434,7 @@
       <p style="margin:6px 0;"><strong>التاريخ:</strong> <span id="inv-date"></span></p>
       <p style="margin:6px 0;"><strong>العميل:</strong> <span id="inv-name"></span> | <strong>الهاتف:</strong> <span id="inv-phone"></span></p>
       <p style="margin:6px 0;"><strong>العنوان:</strong> <span id="inv-address"></span></p>
+      <p id="inv-coupon-row" style="margin:6px 0; display:none; color:#065f46;"><strong>كود الخصم:</strong> <span id="inv-coupon"></span></p>
       <table>
         <thead>
           <tr>
@@ -803,7 +447,10 @@
         </thead>
         <tbody id="inv-items"></tbody>
       </table>
-      <h3 style="text-align:left; margin-bottom:0;">المبلغ الإجمالي: <span id="inv-total"></span> دج</h3>
+      <div style="text-align:left;">
+        <div id="inv-discount-line" style="display:none;color:#059669;font-weight:700;">الخصم: -<span id="inv-discount">0</span> دج</div>
+        <h3 style="margin:6px 0 0 0;">المبلغ الإجمالي: <span id="inv-total"></span> دج</h3>
+      </div>
     </div>
     <button class="btn no-print" style="background:#1d3557;" onclick="window.print()">🖨️ طباعة / حفظ الفاتورة PDF</button>
     <button id="btn-wa-store" class="btn no-print" style="background:var(--wa); color:#052e16; display:none;" onclick="sendStoreWhatsAppConfirmation()">💬 تأكيد الطلب عبر واتساب المتجر</button>
@@ -829,15 +476,137 @@
   let fullscreenBaseTitle = "";
   let isFullscreenZoomed = false;
 
+  // إعدادات عجلة حظ الخصومات
+  const WHEEL_SLICES = [
+    { label: '5%', pct: 5, color: '#f6b93b' },
+    { label: '10%', pct: 10, color: '#e55039' },
+    { label: '15%', pct: 15, color: '#4a69bd' },
+    { label: '20%', pct: 20, color: '#60a3bc' },
+    { label: '25%', pct: 25, color: '#78e08f' },
+    { label: '30%', pct: 30, color: '#fa983a' },
+    { label: '40%', pct: 40, color: '#eb2f06' },
+    { label: '50%', pct: 50, color: '#1e3799' },
+    { label: '70%', pct: 70, color: '#079992' },
+    { label: 'مجاناً!', pct: 100, color: '#b71540' }
+  ];
+  let wheelAngle = 0;
+  let isWheelSpinning = false;
+  let appliedWheelPct = Number(localStorage.getItem("wheel_saved_pct")) || 0;
+  let appliedWheelCode = localStorage.getItem("wheel_saved_code") || "";
+
+  function isWheelEnabled(product) {
+    const v = String(product && product.has_wheel || "").toLowerCase().trim();
+    return v === "true" || v === "1" || v === "yes" || v === "نعم";
+  }
+
+  function drawWheelCanvas() {
+    const canvas = document.getElementById("wheel-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const r = canvas.width / 2;
+    const arc = (2 * Math.PI) / WHEEL_SLICES.length;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    WHEEL_SLICES.forEach((slice, i) => {
+      const a = i * arc;
+      ctx.beginPath();
+      ctx.fillStyle = slice.color;
+      ctx.moveTo(r, r);
+      ctx.arc(r, r, r, a, a + arc);
+      ctx.lineTo(r, r);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(r, r);
+      ctx.rotate(a + arc / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 20px Tahoma";
+      ctx.fillText(slice.label, r - 28, 8);
+      ctx.restore();
+    });
+  }
+
+  function updateWheelUI() {
+    const banner = document.getElementById("wheel-promo-banner");
+    const spinBtn = document.getElementById("wheel-spin-btn");
+    const statusMsg = document.getElementById("wheel-status-msg");
+    const badge = document.getElementById("wheel-discount-badge");
+    const hasEligible = cart.some(item => item.has_wheel);
+
+    banner.style.display = hasEligible ? "block" : "none";
+    if (!hasEligible) return;
+
+    drawWheelCanvas();
+    const played = localStorage.getItem("wheel_played_status") === "true";
+    if (played && appliedWheelCode) {
+      spinBtn.disabled = true;
+      spinBtn.textContent = "منتهي";
+      statusMsg.textContent = "تم تطبيق خصم العجلة على المنتجات المؤهلة في السلة!";
+      badge.textContent = `الكود: ${appliedWheelCode} (${appliedWheelPct === 100 ? "مجاناً" : appliedWheelPct + "%"})`;
+      badge.style.display = "inline-block";
+    } else {
+      spinBtn.disabled = false;
+      spinBtn.textContent = "دوران";
+      statusMsg.textContent = "لديك محاولة واحدة متاحة الآن!";
+      badge.style.display = "none";
+    }
+  }
+
+  function spinWheel() {
+    const spinBtn = document.getElementById("wheel-spin-btn");
+    if (isWheelSpinning || spinBtn.disabled) return;
+    isWheelSpinning = true;
+    spinBtn.disabled = true;
+
+    const totalSlices = WHEEL_SLICES.length;
+    const winningIndex = Math.floor(Math.random() * totalSlices);
+    const degPerSlice = 360 / totalSlices;
+    const target = (360 * 6) + (360 - (winningIndex * degPerSlice)) - (degPerSlice / 2);
+    wheelAngle += target;
+    document.getElementById("wheel-canvas").style.transform = `rotate(${wheelAngle}deg)`;
+
+    setTimeout(() => {
+      isWheelSpinning = false;
+      const win = WHEEL_SLICES[winningIndex];
+      const randomStr = Math.random().toString(36).substring(2, 7).toUpperCase();
+      appliedWheelPct = win.pct;
+      appliedWheelCode = `DISC-${win.pct === 100 ? "FREE" : win.pct}-${randomStr}`;
+
+      localStorage.setItem("wheel_played_status", "true");
+      localStorage.setItem("wheel_saved_code", appliedWheelCode);
+      localStorage.setItem("wheel_saved_pct", String(appliedWheelPct));
+
+      updateWheelUI();
+      renderCart();
+      showToast(`مبروك! حصلت على خصم ${win.label} (${appliedWheelCode})`);
+    }, 4000);
+  }
+
+  function getCartTotals() {
+    let subtotal = 0;
+    let eligibleSubtotal = 0;
+    cart.forEach(item => {
+      const sub = item.price * item.qty;
+      subtotal += sub;
+      if (item.has_wheel) eligibleSubtotal += sub;
+    });
+    const discount = (appliedWheelPct > 0 && eligibleSubtotal > 0)
+      ? Math.round((eligibleSubtotal * appliedWheelPct) / 100)
+      : 0;
+    return { subtotal, eligibleSubtotal, discount, total: Math.max(0, subtotal - discount) };
+  }
+
   function getProductImages(product) {
     if (!product) return [];
-    const main = String(product.image || "").trim();
     const list = [];
     const pushUnique = url => {
       const clean = String(url || "").trim();
       if (clean && !list.includes(clean) && list.length < 6) list.push(clean);
     };
-    pushUnique(main);
+    pushUnique(product.image);
     if (Array.isArray(product.images)) product.images.forEach(pushUnique);
     if (Array.isArray(product.gallery)) product.gallery.forEach(pushUnique);
     EXTRA_IMAGE_KEYS.forEach(key => pushUnique(product[key]));
@@ -851,10 +620,7 @@
     toast.textContent = message;
     container.appendChild(toast);
     requestAnimationFrame(() => toast.classList.add("show"));
-    setTimeout(() => {
-      toast.classList.remove("show");
-      setTimeout(() => toast.remove(), 240);
-    }, 2100);
+    setTimeout(() => { toast.classList.remove("show"); setTimeout(() => toast.remove(), 240); }, 2100);
   }
 
   async function loadStoreData() {
@@ -887,15 +653,7 @@
     if (s.logo_link) {
       headerLogo.src = s.logo_link; headerLogo.style.display = "block";
       invLogo.src = s.logo_link; invLogo.style.display = "block";
-    } else {
-      headerLogo.style.display = "none"; invLogo.style.display = "none";
     }
-
-    const contactParts = [];
-    if (s.phone) contactParts.push(`هاتف: ${s.phone}`);
-    if (s.address) contactParts.push(`العنوان: ${s.address}`);
-    document.getElementById("inv-store-contact").innerText = contactParts.join(" | ");
-
     const actions = document.getElementById("contact-actions");
     actions.innerHTML = "";
     if (s.phone) actions.innerHTML += `<a href="tel:${s.phone}" class="tel-link">📞 اتصال: ${s.phone}</a>`;
@@ -917,9 +675,7 @@
 
   function selectCategory(cat) {
     activeCategory = cat;
-    document.querySelectorAll(".pill-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.cat === cat);
-    });
+    document.querySelectorAll(".pill-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
     applyFilters();
   }
 
@@ -928,10 +684,7 @@
     const sortBy = document.getElementById("sort-select").value;
     let filtered = allProducts.filter(p => {
       const matchCat = activeCategory === "الكل" || String(p.category || "").trim() === activeCategory;
-      const matchSearch = !q
-        || String(p.name || "").toLowerCase().includes(q)
-        || String(p.category || "").toLowerCase().includes(q)
-        || String(p.colors || "").toLowerCase().includes(q);
+      const matchSearch = !q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q) || String(p.colors || "").toLowerCase().includes(q);
       return matchCat && matchSearch;
     });
     if (sortBy === "price-asc") filtered = [...filtered].sort((a, b) => Number(a.price) - Number(b.price));
@@ -949,8 +702,7 @@
     products.forEach(p => {
       const sizes = String(p.sizes || "M,L,XL").split(",").map(s => s.trim()).filter(Boolean).map(s => `<option value="${s}">${s}</option>`).join("");
       const colorArr = String(p.colors || "").split(",").map(c => c.trim()).filter(Boolean);
-      const hasColors = colorArr.length > 0;
-      const colorsSelectHtml = hasColors
+      const colorsSelectHtml = colorArr.length
         ? `<div><label class="field-label">اللون:</label><select id="color-${p.id}">${colorArr.map(c => `<option value="${c}">${c}</option>`).join("")}</select></div>`
         : "";
       const stockNum = Number(p.stock);
@@ -960,15 +712,15 @@
         : (p.stock !== "" && p.stock !== undefined ? `<span class="stock-tag">متوفر: ${p.stock}</span>` : "");
       const images = getProductImages(p);
       const extraCount = Math.max(0, images.length - 1);
-      const galleryBadge = extraCount > 0 ? `<span class="gallery-badge">+${extraCount} صور</span>` : "";
-      const catBadge = p.category ? `<span class="cat-badge">${p.category}</span>` : "";
+      const wheelOn = isWheelEnabled(p);
       const safeName = String(p.name || "").replace(/'/g, "\\'");
 
       container.innerHTML += `
         <div class="card">
           <div class="img-wrap" onclick="openProductPreview('${p.id}')">
-            ${catBadge}
-            ${galleryBadge}
+            ${p.category ? `<span class="cat-badge">${p.category}</span>` : ""}
+            ${extraCount > 0 ? `<span class="gallery-badge">+${extraCount} صور</span>` : ""}
+            ${wheelOn ? `<span class="wheel-badge">🎡 عجلة خصم</span>` : ""}
             <img src="${images[0] || p.image}" alt="${p.name}" loading="lazy">
             <button type="button" class="zoom-chip" onclick="event.stopPropagation(); openFullscreenViewer(getProductImages(allProducts.find(x => String(x.id) === '${p.id}')), '${safeName}', 0)">🔍 تكبير</button>
           </div>
@@ -979,40 +731,20 @@
                 <span class="price">${p.price} دج</span>
                 ${stockText}
               </div>
-              <div class="options-row ${hasColors ? "" : "single"}">
+              <div class="options-row ${colorArr.length ? "" : "single"}">
                 <div><label class="field-label">المقاس:</label><select id="size-${p.id}">${sizes}</select></div>
                 ${colorsSelectHtml}
               </div>
             </div>
             <div>
-              <button class="btn" id="add-btn-${p.id}" ${isOutOfStock ? "disabled" : ""} onclick="addToCart('${p.id}', '${safeName}', ${p.price})">
+              <button class="btn" id="add-btn-${p.id}" ${isOutOfStock ? "disabled" : ""} onclick="addToCart('${p.id}', '${safeName}', ${p.price}, ${wheelOn})">
                 ${isOutOfStock ? "غير متوفر" : "أضف إلى السلة"}
               </button>
-              <button type="button" class="btn btn-outline" style="margin-top:6px; min-height:36px; padding:6px 10px; font-size:0.82rem;" onclick="openProductPreview('${p.id}')">
-                👁️ معاينة المنتج
-              </button>
+              <button type="button" class="btn btn-outline" style="margin-top:6px; min-height:36px; padding:6px 10px; font-size:0.82rem;" onclick="openProductPreview('${p.id}')">👁️ معاينة المنتج</button>
             </div>
           </div>
         </div>`;
     });
-  }
-
-  function renderPreviewThumbnails() {
-    const wrap = document.getElementById("pv-thumbs");
-    if (!wrap) return;
-    if (currentPreviewImages.length <= 1) { wrap.innerHTML = ""; return; }
-    wrap.innerHTML = currentPreviewImages.map((url, idx) => `
-      <button type="button" class="thumb-btn ${idx === currentPreviewIndex ? "active" : ""}" onclick="selectPreviewImage(${idx})" aria-label="صورة ${idx + 1}">
-        <img src="${url}" alt="مصغر ${idx + 1}">
-      </button>
-    `).join("");
-  }
-
-  function selectPreviewImage(index) {
-    if (!currentPreviewImages.length) return;
-    currentPreviewIndex = Math.max(0, Math.min(index, currentPreviewImages.length - 1));
-    document.getElementById("pv-img").src = currentPreviewImages[currentPreviewIndex];
-    renderPreviewThumbnails();
   }
 
   function openProductPreview(productId) {
@@ -1024,160 +756,93 @@
 
     document.getElementById("pv-title").innerText = p.name;
     document.getElementById("pv-img").src = currentPreviewImages[0] || p.image;
-    document.getElementById("pv-img").alt = p.name;
     document.getElementById("pv-price").innerText = `${p.price} دج`;
     document.getElementById("pv-cat").innerText = p.category || "عام";
-    renderPreviewThumbnails();
+    document.getElementById("pv-wheel-note").style.display = isWheelEnabled(p) ? "block" : "none";
 
-    const stockNum = Number(p.stock);
-    const isOutOfStock = p.stock !== "" && p.stock !== undefined && !isNaN(stockNum) && stockNum <= 0;
-    const stockEl = document.getElementById("pv-stock");
-    stockEl.innerText = isOutOfStock ? "نفد المخزون" : (p.stock !== "" ? `متوفر: ${p.stock}` : "متاح");
-    stockEl.className = `stock-tag ${isOutOfStock ? "out" : ""}`;
+    const thumbsWrap = document.getElementById("pv-thumbs");
+    thumbsWrap.innerHTML = currentPreviewImages.length > 1
+      ? currentPreviewImages.map((u, i) => `<button type="button" class="thumb-btn ${i===0?'active':''}" onclick="selectPreviewImage(${i})"><img src="${u}"></button>`).join("")
+      : "";
 
-    const sizeSelect = document.getElementById("pv-size");
     const sizes = String(p.sizes || "M,L,XL").split(",").map(s => s.trim()).filter(Boolean);
-    sizeSelect.innerHTML = sizes.map(s => `<option value="${s}">${s}</option>`).join("");
-    const cardSize = document.getElementById(`size-${p.id}`);
-    if (cardSize && sizes.includes(cardSize.value)) sizeSelect.value = cardSize.value;
-
-    const colorWrap = document.getElementById("pv-color-wrap");
-    const colorSelect = document.getElementById("pv-color");
+    document.getElementById("pv-size").innerHTML = sizes.map(s => `<option value="${s}">${s}</option>`).join("");
     const colors = String(p.colors || "").split(",").map(c => c.trim()).filter(Boolean);
-    if (colors.length > 0) {
-      colorSelect.innerHTML = colors.map(c => `<option value="${c}">${c}</option>`).join("");
-      const cardColor = document.getElementById(`color-${p.id}`);
-      if (cardColor && colors.includes(cardColor.value)) colorSelect.value = cardColor.value;
-      colorWrap.style.display = "block";
-    } else {
-      colorWrap.style.display = "none";
-    }
-
+    document.getElementById("pv-color-wrap").style.display = colors.length ? "block" : "none";
+    document.getElementById("pv-color").innerHTML = colors.map(c => `<option value="${c}">${c}</option>`).join("");
     document.getElementById("pv-qty").value = 1;
-    const addBtn = document.getElementById("pv-add-btn");
-    addBtn.disabled = isOutOfStock;
-    addBtn.innerText = isOutOfStock ? "غير متوفر" : "🛒 أضف إلى السلة";
     toggleModal("product-view-modal");
   }
 
-  function openProductFullscreenAt(index) {
-    if (!currentPreviewProduct) return;
-    openFullscreenViewer(currentPreviewImages, currentPreviewProduct.name, index);
+  function selectPreviewImage(i) {
+    currentPreviewIndex = i;
+    document.getElementById("pv-img").src = currentPreviewImages[i];
+    document.querySelectorAll("#pv-thumbs .thumb-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
   }
+
+  function openProductFullscreenAt(i) { if (currentPreviewProduct) openFullscreenViewer(currentPreviewImages, currentPreviewProduct.name, i); }
 
   function addFromPreview() {
     if (!currentPreviewProduct) return;
     const size = document.getElementById("pv-size").value;
-    const colorWrap = document.getElementById("pv-color-wrap");
-    const color = colorWrap.style.display !== "none" ? document.getElementById("pv-color").value : "";
+    const color = document.getElementById("pv-color-wrap").style.display !== "none" ? document.getElementById("pv-color").value : "";
     const qty = Math.max(1, parseInt(document.getElementById("pv-qty").value, 10) || 1);
-    const existing = cart.find(item => item.id === currentPreviewProduct.id && item.size === size && (item.color || "") === color);
-    if (existing) existing.qty += qty;
-    else cart.push({ id: currentPreviewProduct.id, name: currentPreviewProduct.name, price: Number(currentPreviewProduct.price), size, color, qty });
+    const wheelOn = isWheelEnabled(currentPreviewProduct);
+    const ex = cart.find(item => item.id === currentPreviewProduct.id && item.size === size && (item.color || "") === color);
+    if (ex) { ex.qty += qty; ex.has_wheel = wheelOn; }
+    else cart.push({ id: currentPreviewProduct.id, name: currentPreviewProduct.name, price: Number(currentPreviewProduct.price), size, color, qty, has_wheel: wheelOn });
     saveCart();
-    showToast(`أُضيف "${currentPreviewProduct.name}" (${color ? size + " - " + color : size} × ${qty}) إلى السلة`);
+    showToast(`أُضيف "${currentPreviewProduct.name}" إلى السلة`);
   }
 
-  function openFullscreenViewer(imagesOrSrc, title = "", startIndex = 0) {
-    const arr = Array.isArray(imagesOrSrc) ? imagesOrSrc.filter(Boolean) : (imagesOrSrc ? [imagesOrSrc] : []);
-    if (!arr.length) return;
-    fullscreenImages = arr;
-    fullscreenBaseTitle = title || "معاينة الصورة";
-    fullscreenIndex = Math.max(0, Math.min(startIndex, arr.length - 1));
-    renderFullscreenSlide();
-    document.getElementById("fullscreen-viewer").classList.add("open");
-  }
-
-  function renderFullscreenSlide() {
-    const fsImg = document.getElementById("fs-img");
-    fsImg.src = fullscreenImages[fullscreenIndex];
-    fsImg.alt = fullscreenBaseTitle;
-    setFullscreenZoom(false);
-    const counter = fullscreenImages.length > 1 ? ` (${fullscreenIndex + 1}/${fullscreenImages.length})` : "";
-    document.getElementById("fs-title").innerText = `${fullscreenBaseTitle}${counter}`;
-    const hasMany = fullscreenImages.length > 1;
-    document.getElementById("fs-prev-btn").classList.toggle("visible", hasMany);
-    document.getElementById("fs-next-btn").classList.toggle("visible", hasMany);
-    const thumbsWrap = document.getElementById("fs-thumbs");
-    if (!hasMany) { thumbsWrap.innerHTML = ""; return; }
-    thumbsWrap.innerHTML = fullscreenImages.map((imgUrl, idx) => `
-      <button type="button" class="thumb-btn ${idx === fullscreenIndex ? "active" : ""}" onclick="event.stopPropagation(); jumpFullscreenGallery(${idx})" aria-label="صورة ${idx + 1}">
-        <img src="${imgUrl}" alt="مصغر ${idx + 1}">
-      </button>
-    `).join("");
-  }
-
-  function stepFullscreenGallery(delta) {
-    if (fullscreenImages.length <= 1) return;
-    fullscreenIndex = (fullscreenIndex + delta + fullscreenImages.length) % fullscreenImages.length;
-    renderFullscreenSlide();
-  }
-  function jumpFullscreenGallery(index) {
-    if (index < 0 || index >= fullscreenImages.length) return;
-    fullscreenIndex = index;
-    renderFullscreenSlide();
-  }
-  function closeFullscreenViewer() { setFullscreenZoom(false); document.getElementById("fullscreen-viewer").classList.remove("open"); }
-  function setFullscreenZoom(zoomed) {
-    isFullscreenZoomed = zoomed;
-    document.getElementById("fs-img").classList.toggle("zoomed", zoomed);
-    document.getElementById("fs-zoom-btn").innerText = zoomed ? "🔎 تصغير ×1" : "🔍 تكبير ×2";
-  }
-  function toggleFullscreenZoom() { setFullscreenZoom(!isFullscreenZoomed); }
-  function handleFullscreenStageClick(e) { if (e.target.id === "fs-img") toggleFullscreenZoom(); }
-  function handleBackdropClick(e, modalId) { if (e.target.id === modalId) toggleModal(modalId); }
-
-  document.addEventListener("keydown", e => {
-    const fsOpen = document.getElementById("fullscreen-viewer").classList.contains("open");
-    if (fsOpen) {
-      if (e.key === "Escape") closeFullscreenViewer();
-      else if (e.key === "ArrowLeft") stepFullscreenGallery(1);
-      else if (e.key === "ArrowRight") stepFullscreenGallery(-1);
-      return;
-    }
-    if (e.key === "Escape") {
-      ["product-view-modal", "cart-modal", "invoice-modal"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.style.display === "flex") el.style.display = "none";
-      });
-    }
-  });
-
-  function addToCart(id, name, price) {
+  function addToCart(id, name, price, wheelOn) {
     const size = document.getElementById(`size-${id}`).value;
     const colorEl = document.getElementById(`color-${id}`);
     const color = colorEl ? colorEl.value : "";
-    const existing = cart.find(item => item.id === id && item.size === size && (item.color || "") === color);
-    if (existing) existing.qty += 1;
-    else cart.push({ id, name, price: Number(price), size, color, qty: 1 });
+    const ex = cart.find(item => item.id === id && item.size === size && (item.color || "") === color);
+    if (ex) { ex.qty += 1; ex.has_wheel = Boolean(wheelOn); }
+    else cart.push({ id, name, price: Number(price), size, color, qty: 1, has_wheel: Boolean(wheelOn) });
     saveCart();
-    const btn = document.getElementById(`add-btn-${id}`);
-    if (btn) {
-      const originalText = btn.textContent;
-      btn.textContent = "✓ تمت الإضافة";
-      btn.classList.add("added-pulse");
-      setTimeout(() => { btn.textContent = originalText; btn.classList.remove("added-pulse"); }, 900);
-    }
-    showToast(`أُضيف "${name}" (${color ? size + " - " + color : size}) إلى السلة`);
+    showToast(`أُضيف "${name}" إلى السلة`);
   }
 
-  function changeQty(index, delta) {
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) cart.splice(index, 1);
+  function openFullscreenViewer(imgs, title, start = 0) {
+    fullscreenImages = Array.isArray(imgs) ? imgs.filter(Boolean) : [imgs];
+    fullscreenBaseTitle = title || "";
+    fullscreenIndex = start;
+    renderFullscreenSlide();
+    document.getElementById("fullscreen-viewer").classList.add("open");
+  }
+  function renderFullscreenSlide() {
+    document.getElementById("fs-img").src = fullscreenImages[fullscreenIndex];
+    setFullscreenZoom(false);
+    document.getElementById("fs-title").innerText = `${fullscreenBaseTitle} (${fullscreenIndex + 1}/${fullscreenImages.length})`;
+    const many = fullscreenImages.length > 1;
+    document.getElementById("fs-prev-btn").classList.toggle("visible", many);
+    document.getElementById("fs-next-btn").classList.toggle("visible", many);
+    document.getElementById("fs-thumbs").innerHTML = many ? fullscreenImages.map((u, i) => `<button type="button" class="thumb-btn ${i===fullscreenIndex?'active':''}" onclick="event.stopPropagation();fullscreenIndex=${i};renderFullscreenSlide()"><img src="${u}"></button>`).join("") : "";
+  }
+  function stepFullscreenGallery(d) { fullscreenIndex = (fullscreenIndex + d + fullscreenImages.length) % fullscreenImages.length; renderFullscreenSlide(); }
+  function closeFullscreenViewer() { document.getElementById("fullscreen-viewer").classList.remove("open"); }
+  function setFullscreenZoom(z) { isFullscreenZoomed = z; document.getElementById("fs-img").classList.toggle("zoomed", z); document.getElementById("fs-zoom-btn").innerText = z ? "🔎 تصغير ×1" : "🔍 تكبير ×2"; }
+  function toggleFullscreenZoom() { setFullscreenZoom(!isFullscreenZoomed); }
+  function handleBackdropClick(e, id) { if (e.target.id === id) toggleModal(id); }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveCart();
     renderCart();
   }
-
   function saveCart() {
     localStorage.setItem("store_cart", JSON.stringify(cart));
-    document.getElementById("cart-count").innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("cart-count").innerText = cart.reduce((s, i) => s + i.qty, 0);
   }
-
   function toggleModal(id) {
-    const modal = document.getElementById(id);
-    const nextState = modal.style.display === "flex" ? "none" : "flex";
-    modal.style.display = nextState;
-    if (id === "cart-modal" && nextState === "flex") {
+    const el = document.getElementById(id);
+    const next = el.style.display === "flex" ? "none" : "flex";
+    el.style.display = next;
+    if (id === "cart-modal" && next === "flex") {
       document.getElementById("order-feedback").textContent = "";
       renderCart();
     }
@@ -1185,26 +850,27 @@
 
   function renderCart() {
     const tbody = document.getElementById("cart-items");
-    let total = 0;
-    tbody.innerHTML = cart.length === 0 ? "<tr><td colspan='5' style='text-align:center; padding:18px;'>السلة فارغة</td></tr>" : "";
+    tbody.innerHTML = cart.length === 0 ? "<tr><td colspan='5' style='text-align:center;padding:18px;'>السلة فارغة</td></tr>" : "";
     cart.forEach((item, idx) => {
-      const subtotal = item.price * item.qty;
-      total += subtotal;
+      const sub = item.price * item.qty;
       const variant = item.color ? `${item.size} / ${item.color}` : item.size;
+      const wheelTag = item.has_wheel ? ' <span title="مؤهل لعجلة الخصم">🎡</span>' : '';
       tbody.innerHTML += `
         <tr>
-          <td>${item.name}</td>
+          <td>${item.name}${wheelTag}</td>
           <td>${variant}</td>
-          <td>
-            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            <span style="margin:0 6px; font-weight:700;">${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-          </td>
-          <td>${subtotal} دج</td>
-          <td><button class="qty-btn" style="background:#fee2e2; color:#dc2626;" onclick="changeQty(${idx}, -${item.qty})">×</button></td>
+          <td><button class="qty-btn" onclick="changeQty(${idx},-1)">-</button> <span style="margin:0 6px;font-weight:700;">${item.qty}</span> <button class="qty-btn" onclick="changeQty(${idx},1)">+</button></td>
+          <td>${sub} دج</td>
+          <td><button class="qty-btn" style="background:#fee2e2;color:#dc2626;" onclick="changeQty(${idx},-${item.qty})">×</button></td>
         </tr>`;
     });
-    document.getElementById("cart-total").innerText = total;
+
+    const totals = getCartTotals();
+    document.getElementById("cart-subtotal").innerText = totals.subtotal;
+    document.getElementById("cart-discount-val").innerText = totals.discount;
+    document.getElementById("cart-discount-row").style.display = totals.discount > 0 ? "block" : "none";
+    document.getElementById("cart-total").innerText = totals.total;
+    updateWheelUI();
   }
 
   async function submitOrder() {
@@ -1212,116 +878,90 @@
     const phone = document.getElementById("cust-phone").value.trim();
     const wilaya = document.getElementById("cust-wilaya").value.trim();
     const address = document.getElementById("cust-address").value.trim();
-    const feedback = document.getElementById("order-feedback");
+    const fb = document.getElementById("order-feedback");
 
     if (!name || !phone || !wilaya || cart.length === 0) {
-      feedback.textContent = "يرجى اختيار الولاية وملء جميع البيانات والتأكد من وجود منتجات في السلة.";
+      fb.textContent = "يرجى اختيار الولاية وملء الاسم والهاتف والتأكد من وجود منتجات في السلة.";
       return;
     }
 
-    feedback.textContent = "";
+    const totals = getCartTotals();
     const btn = document.getElementById("submit-btn");
     btn.disabled = true;
     btn.innerText = "جاري إصدار الفاتورة...";
 
-    const invoiceId = "INV-" + Date.now().toString().slice(-6);
     const payload = {
-      invoiceId,
+      invoiceId: "INV-" + Date.now().toString().slice(-6),
       name,
       phone,
-      address,
-      extraFields: { wilaya },
+      address: [wilaya, address].filter(Boolean).join(" — "),
+      extraFields: {
+        wilaya,
+        coupon: totals.discount > 0 ? appliedWheelCode : "",
+        discount: totals.discount
+      },
       items: cart
     };
 
     try {
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify(payload)
-      });
-      showInvoice(payload);
+      await fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      showInvoice(payload, totals);
       cart = [];
       saveCart();
       toggleModal("cart-modal");
-      showToast("تم إصدار الفاتورة وتسجيل الطلب بنجاح");
+      showToast("تم إصدار الفاتورة بنجاح");
     } catch (e) {
-      feedback.textContent = "تعذر إرسال الطلب، يرجى التحقق من الاتصال والمحاولة مجدداً.";
+      fb.textContent = "تعذر إرسال الطلب، يرجى المحاولة مجدداً.";
     } finally {
       btn.disabled = false;
       btn.innerText = "تأكيد وإصدار الفاتورة";
     }
   }
 
-  function showInvoice(data) {
-    const wilaya = (data.extraFields && data.extraFields.wilaya) || data.wilaya || "";
+  function showInvoice(data, totals) {
     document.getElementById("inv-id").innerText = data.invoiceId;
     document.getElementById("inv-date").innerText = new Date().toLocaleString("ar-DZ");
     document.getElementById("inv-name").innerText = data.name;
     document.getElementById("inv-phone").innerText = data.phone;
-    document.getElementById("inv-address").innerText = wilaya ? `${wilaya} — ${data.address}` : data.address;
+    document.getElementById("inv-address").innerText = data.address;
+
+    const couponRow = document.getElementById("inv-coupon-row");
+    const discLine = document.getElementById("inv-discount-line");
+    if (totals.discount > 0) {
+      couponRow.style.display = "block";
+      document.getElementById("inv-coupon").innerText = `${data.extraFields.coupon} (-${totals.discount} دج)`;
+      discLine.style.display = "block";
+      document.getElementById("inv-discount").innerText = totals.discount;
+    } else {
+      couponRow.style.display = "none";
+      discLine.style.display = "none";
+    }
 
     const tbody = document.getElementById("inv-items");
-    tbody.innerHTML = "";
-    let total = 0;
-    data.items.forEach(item => {
-      const sub = item.price * item.qty;
-      total += sub;
-      const variant = item.color ? `${item.size} / ${item.color}` : item.size;
-      tbody.innerHTML += `
-        <tr>
-          <td>${item.name}</td>
-          <td>${variant}</td>
-          <td>${item.qty}</td>
-          <td>${item.price} دج</td>
-          <td>${sub} دج</td>
-        </tr>`;
-    });
-
-    document.getElementById("inv-total").innerText = total;
-    lastInvoiceData = data;
-    updateStoreWhatsAppButton();
+    tbody.innerHTML = data.items.map(i => `
+      <tr>
+        <td>${i.name}${i.has_wheel ? ' 🎡' : ''}</td>
+        <td>${i.color ? i.size + " / " + i.color : i.size}</td>
+        <td>${i.qty}</td>
+        <td>${i.price} دج</td>
+        <td>${i.price * i.qty} دج</td>
+      </tr>`).join("");
+    document.getElementById("inv-total").innerText = totals.total;
+    lastInvoiceData = { ...data, totals };
+    const digits = String(storeSettings.whatsapp || "").replace(/\D/g, "");
+    document.getElementById("btn-wa-store").style.display = digits.length >= 8 ? "block" : "none";
     toggleModal("invoice-modal");
-  }
-
-  function normalizeStoreWhatsAppPhone(raw) {
-    if (!raw) return "";
-    let digits = String(raw).replace(/\D/g, "");
-    if (!digits) return "";
-    if (digits.startsWith("0") && !digits.startsWith("00")) digits = "213" + digits.slice(1);
-    else if (digits.startsWith("00")) digits = digits.slice(2);
-    if (digits.length < 8 || digits.length > 15) return "";
-    return digits;
-  }
-
-  function updateStoreWhatsAppButton() {
-    const storeWa = normalizeStoreWhatsAppPhone(storeSettings.whatsapp);
-    document.getElementById("btn-wa-store").style.display = storeWa ? "block" : "none";
   }
 
   function sendStoreWhatsAppConfirmation() {
     if (!lastInvoiceData) return;
-    const storeWa = normalizeStoreWhatsAppPhone(storeSettings.whatsapp);
-    if (!storeWa) return;
-    const lines = lastInvoiceData.items.map(i => {
-      const colorPart = i.color ? ` | لون: ${i.color}` : "";
-      return `• ${i.name} | مقاس: ${i.size}${colorPart} | كمية: ${i.qty} | المجموع: ${i.price * i.qty} دج`;
-    }).join("\n");
-    const total = lastInvoiceData.items.reduce((sum, i) => sum + (i.price * i.qty), 0);
-    const storeName = storeSettings.store_name || "متجر الملابس";
-    const wilaya = (lastInvoiceData.extraFields && lastInvoiceData.extraFields.wilaya) || "";
+    let digits = String(storeSettings.whatsapp || "").replace(/\D/g, "");
+    if (digits.startsWith("0") && !digits.startsWith("00")) digits = "213" + digits.slice(1);
+    const lines = lastInvoiceData.items.map(i => `• ${i.name} | مقاس: ${i.size}${i.color ? " | لون: " + i.color : ""} | كمية: ${i.qty} | ${i.price * i.qty} دج`).join("\n");
+    const discTxt = lastInvoiceData.totals.discount > 0 ? `\n🎁 خصم (${lastInvoiceData.extraFields.coupon}): -${lastInvoiceData.totals.discount} دج` : "";
     const text =
-      `تأكيد طلب جديد عبر *${storeName}*:\n` +
-      `🧾 رقم الفاتورة: *${lastInvoiceData.invoiceId}*\n` +
-      `👤 العميل: ${lastInvoiceData.name}\n` +
-      `📞 الهاتف: ${lastInvoiceData.phone}\n` +
-      (wilaya ? `🗺️ الولاية: ${wilaya}\n` : "") +
-      `📍 العنوان: ${lastInvoiceData.address}\n` +
-      `------------------\n` +
-      `${lines}\n` +
-      `------------------\n` +
-      `💰 *الإجمالي: ${total} دج*`;
-    window.open(`https://wa.me/${storeWa}?text=${encodeURIComponent(text)}`, "_blank");
+      `تأكيد طلب جديد:\n🧾 الفاتورة: *${lastInvoiceData.invoiceId}*\n👤 العميل: ${lastInvoiceData.name}\n📞 الهاتف: ${lastInvoiceData.phone}\n📍 العنوان: ${lastInvoiceData.address}\n------------------\n${lines}\n------------------${discTxt}\n💰 *الإجمالي النهائي: ${lastInvoiceData.totals.total} دج*`;
+    window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, "_blank");
   }
 
   saveCart();
