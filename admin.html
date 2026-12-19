@@ -112,11 +112,35 @@
       gap: 14px;
     }
 
+    .bulk-upload-box {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bulk-upload-info {
+      flex: 1 1 260px;
+    }
+
+    .bulk-upload-status {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .gallery-slot {
@@ -451,6 +475,16 @@
 
       <div style="margin-top:18px;">
         <label style="color:var(--navy); font-size:0.92rem;">🖼️ صور إضافية للمنتج (حتى 5 صور — تُنشئ أعمدة image_2 إلى image_6 تلقائياً):</label>
+
+        <div class="bulk-upload-box">
+          <div class="bulk-upload-info">
+            <label for="bulk-extra-files" style="margin:0; color:var(--navy);">⚡ تحميل جماعي فوري (اختر حتى 5 صور مرة واحدة):</label>
+            <input type="file" id="bulk-extra-files" accept="image/*" multiple onchange="handleBulkExtraImages(event)">
+            <div id="bulk-upload-status" class="bulk-upload-status">سيتم توزيع الروابط تلقائياً على image_2 إلى image_6 فور الرفع.</div>
+          </div>
+          <button type="button" class="btn-sm btn-del" onclick="clearAllExtraSlots()">🗑️ مسح كل الصور الإضافية</button>
+        </div>
+
         <div id="extra-images-grid" class="gallery-grid"></div>
       </div>
 
@@ -570,6 +604,7 @@
   let categories = ["رجال", "نساء", "أطفال", "أحذية"];
   let storeNameGlobal = "متجر الملابس";
   let activeOrderFilter = "الكل";
+  let isBulkUploading = false;
 
   function getLocalWheelIds() {
     try {
@@ -629,6 +664,70 @@
     if (fileEl) fileEl.value = "";
     if (urlEl) urlEl.value = "";
     previewSlot(`url-${key}`, `prev-${key}`);
+  }
+
+  function clearAllExtraSlots() {
+    EXTRA_IMAGE_KEYS.forEach(clearExtraSlot);
+    const bulkInput = document.getElementById("bulk-extra-files");
+    if (bulkInput) bulkInput.value = "";
+    const statusEl = document.getElementById("bulk-upload-status");
+    if (statusEl) statusEl.textContent = "تم مسح جميع الصور الإضافية.";
+  }
+
+  function getEmptyExtraKeys() {
+    return EXTRA_IMAGE_KEYS.filter(key => !(document.getElementById(`url-${key}`)?.value || "").trim());
+  }
+
+  async function handleBulkExtraImages(event) {
+    const input = event.target;
+    const statusEl = document.getElementById("bulk-upload-status");
+    const saveBtn = document.getElementById("save-btn");
+    const selectedFiles = Array.from(input.files || []);
+    if (!selectedFiles.length) return;
+
+    let filesToUpload = selectedFiles;
+    if (selectedFiles.length > EXTRA_IMAGE_KEYS.length) {
+      filesToUpload = selectedFiles.slice(0, EXTRA_IMAGE_KEYS.length);
+      showToast(`تم اختيار ${selectedFiles.length} صور؛ سيتم رفع أول ${EXTRA_IMAGE_KEYS.length} صور فقط.`, true);
+    }
+
+    // توزيع على الخانات الفارغة أولاً، وإذا لم تكفِ يُعاد التوزيع من البداية على العدد المختار
+    let targetKeys = getEmptyExtraKeys();
+    if (targetKeys.length < filesToUpload.length) {
+      targetKeys = EXTRA_IMAGE_KEYS.slice(0, filesToUpload.length);
+    } else {
+      targetKeys = targetKeys.slice(0, filesToUpload.length);
+    }
+
+    isBulkUploading = true;
+    input.disabled = true;
+    if (saveBtn) saveBtn.disabled = true;
+    if (statusEl) statusEl.textContent = `⏳ جاري رفع ${filesToUpload.length} صور وتوزيع روابطها...`;
+
+    try {
+      const urls = await Promise.all(filesToUpload.map(file => uploadFileToImgBB(file)));
+      urls.forEach((url, idx) => {
+        const key = targetKeys[idx];
+        const urlInput = document.getElementById(`url-${key}`);
+        const fileInput = document.getElementById(`file-${key}`);
+        if (urlInput) urlInput.value = url;
+        if (fileInput) fileInput.value = "";
+        previewSlot(`url-${key}`, `prev-${key}`);
+      });
+
+      if (statusEl) {
+        statusEl.textContent = `✅ تم رفع وتوزيع ${urls.length} صور على (${targetKeys.join("، ")}).`;
+      }
+      showToast(`تم رفع وتوزيع ${urls.length} صور إضافية بنجاح`);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "❌ تعذر رفع بعض الصور، يرجى المحاولة مرة أخرى.";
+      showToast("حدث خطأ أثناء رفع الصور الجماعية", true);
+    } finally {
+      isBulkUploading = false;
+      input.disabled = false;
+      input.value = "";
+      if (saveBtn) saveBtn.disabled = false;
+    }
   }
 
   function showToast(message, isError = false) {
@@ -1020,6 +1119,9 @@
       body: formData
     });
     const data = await res.json();
+    if (!data || !data.success || !data.data || !data.data.url) {
+      throw new Error("ImgBB upload failed");
+    }
     return data.data.url;
   }
 
@@ -1129,6 +1231,7 @@
   }
 
   async function saveProduct() {
+    if (isBulkUploading) return showToast("يرجى انتظار انتهاء رفع الصور الإضافية", true);
     const btn = document.getElementById("save-btn");
     const id = document.getElementById("prod-id").value;
     const name = document.getElementById("prod-name").value.trim();
@@ -1220,6 +1323,9 @@
       previewSlot(`url-${key}`, `prev-${key}`);
     });
 
+    const statusEl = document.getElementById("bulk-upload-status");
+    if (statusEl) statusEl.textContent = "سيتم توزيع الروابط تلقائياً على image_2 إلى image_6 فور الرفع.";
+
     document.getElementById("cancel-btn").style.display = "inline-block";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1237,7 +1343,9 @@
     document.getElementById("prod-img-url").value = "";
     previewSlot("prod-img-url", "prev-img-1");
 
-    EXTRA_IMAGE_KEYS.forEach(clearExtraSlot);
+    clearAllExtraSlots();
+    const statusEl = document.getElementById("bulk-upload-status");
+    if (statusEl) statusEl.textContent = "سيتم توزيع الروابط تلقائياً على image_2 إلى image_6 فور الرفع.";
     document.getElementById("cancel-btn").style.display = "none";
   }
 
