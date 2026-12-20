@@ -208,6 +208,7 @@
       <div class="tabs">
         <button class="tab active" data-tab="live">🎬 الجولة المباشرة</button>
         <button class="tab" data-tab="players">👥 المتسابقون</button>
+        <button class="tab" data-tab="applicants">📥 الطلبات</button>
         <button class="tab" data-tab="questions">📚 بنك الأسئلة</button>
         <button class="tab" data-tab="newgame">🚀 مسابقة جديدة</button>
         <button class="tab" data-tab="settings">⚙️ الإعدادات</button>
@@ -335,6 +336,48 @@
             <tbody id="playersBody"><tr><td colspan="7">جارٍ التحميل…</td></tr></tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <!-- ═════ طلبات المشاركة ═════ -->
+    <div class="panel" id="tab-applicants">
+      <div class="card">
+        <h3>📥 طلبات المشاركة <span class="sp"></span>
+          <button class="btn sm ghost" onclick="loadApplicants()">⟳ تحديث</button>
+        </h3>
+        <div class="row c3" id="apStats"></div>
+        <div class="btns" style="margin-top:10px">
+          <button class="btn sm ghost" data-apf="ALL" onclick="setApf('ALL')">الكل</button>
+          <button class="btn sm ghost" data-apf="PENDING" onclick="setApf('PENDING')">⏳ معلّقة</button>
+          <button class="btn sm ghost" data-apf="ACCEPTED" onclick="setApf('ACCEPTED')">✅ مقبولة</button>
+          <button class="btn sm ghost" data-apf="REJECTED" onclick="setApf('REJECTED')">✖ مرفوضة</button>
+        </div>
+        <p class="muted" style="margin-top:8px">المرفوضون تُحذف بياناتهم بعد ثلاثة أيام من الرفض، ويحدث ذلك عند فتح هذه الصفحة. المقبولون تبقى بياناتهم محفوظة.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.ap-sel').forEach(c => c.checked = this.checked)"></th><th>الاسم</th><th>العمر</th><th>المدينة</th><th>الهاتف</th><th>الحالة</th><th>مشاركات</th><th>أعلى رصيد</th><th>إجراءات</th></tr></thead>
+            <tbody id="apBody"><tr><td colspan="9" class="muted">جارٍ التحميل…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="btns"><button class="btn v" onclick="addSelectedApplicants()">➕ إضافة المحددين إلى المسابقة الحالية</button></div>
+      </div>
+      <div class="card">
+        <h3>🎲 قرعة المشاركين</h3>
+        <div class="row c4">
+          <div><label class="f">المعيار</label>
+            <select id="drRule">
+              <option value="NEVER">لم يشارك من قبل</option>
+              <option value="LEAST">الأقل مشاركة</option>
+              <option value="TOP">الأكبر رصيداً</option>
+              <option value="RANDOM">عشوائي تماماً</option>
+            </select></div>
+          <div><label class="f">عدد المختارين</label><input type="number" id="drCount" value="5" min="1" max="50"></div>
+          <div><label class="f">المدينة (اختياري)</label><input type="text" id="drCity" placeholder="مثال: الجزائر"></div>
+          <div><label class="f">العمر (اختياري)</label>
+            <div class="row c2"><input type="number" id="drMin" placeholder="من"><input type="number" id="drMax" placeholder="إلى"></div></div>
+        </div>
+        <div class="btns"><button class="btn" onclick="previewDraw()">🔍 معاينة الاختيار</button></div>
+        <div id="drResult"></div>
       </div>
     </div>
 
@@ -910,6 +953,79 @@
       if (!list.length) return;
       copyText(list.map(p => `${p.name}: ${p.regCode}  ${pageUrl('player.html?code=' + encodeURIComponent(p.regCode))}`).join('\n'));
     }
+
+    /* ───── طلبات المشاركة ───── */
+    let APPS = [], APF = 'ALL', DRAW_PICK = [];
+    const AP_LABEL = { PENDING: '⏳ معلّق', ACCEPTED: '✅ مقبول', REJECTED: '✖ مرفوض' };
+    const AP_COLOR = { PENDING: '#f59e0b', ACCEPTED: '#22c55e', REJECTED: '#ef4444' };
+    async function loadApplicants() {
+      const r = await api('listApplicants', {}, true);
+      if (!r.ok) { toast(r.msg || 'تعذّر تحميل الطلبات', 'err'); return; }
+      APPS = r.applicants || [];
+      if (r.purged) toast('🧹 حُذفت بيانات ' + r.purged + ' مرفوض مضى عليهم ثلاثة أيام', 'ok');
+      renderApplicants();
+    }
+    function setApf(f) { APF = f; renderApplicants(); }
+    function renderApplicants() {
+      const cnt = s => APPS.filter(a => a.status === s).length;
+      $('apStats').innerHTML = [['PENDING', '⏳ معلّقة'], ['ACCEPTED', '✅ مقبولة'], ['REJECTED', '✖ مرفوضة']]
+        .map(([s, l]) => `<div class="kpi"><div class="kl">${l}</div><div class="kv">${cnt(s)}</div></div>`).join('');
+      document.querySelectorAll('[data-apf]').forEach(b => b.classList.toggle('on', b.dataset.apf === APF));
+      const list = APPS.filter(a => APF === 'ALL' || a.status === APF);
+      const body = $('apBody');
+      if (!list.length) { body.innerHTML = '<tr><td colspan="9" class="muted">لا توجد طلبات في هذا التصنيف.</td></tr>'; return; }
+      body.innerHTML = list.map(a => {
+        const col = AP_COLOR[a.status] || '#94a3b8';
+        const sel = a.status === 'ACCEPTED' && !a.inCompetition
+          ? `<input type="checkbox" class="ap-sel" value="${esc(a.id)}">` : (a.inCompetition ? '🎯' : '');
+        let acts = '';
+        if (a.status === 'PENDING') acts = `<button class="btn sm g" onclick="decideApp('${esc(a.id)}','ACCEPT')">قبول</button> <button class="btn sm r" onclick="decideApp('${esc(a.id)}','REJECT')">رفض</button>`;
+        else if (a.status === 'REJECTED') acts = `<button class="btn sm g" onclick="decideApp('${esc(a.id)}','ACCEPT')">قبول</button>`;
+        else acts = `<button class="btn sm ghost" onclick="decideApp('${esc(a.id)}','REJECT')">رفض</button>`;
+        return `<tr>
+          <td>${sel}</td>
+          <td><b>${esc(a.name)}</b></td><td>${a.age}</td><td>${esc(a.city)}</td>
+          <td dir="ltr"><a href="tel:${esc(a.phone)}" style="color:inherit">${esc(a.phone)}</a></td>
+          <td><span class="badge" style="background:${col}22;color:${col}">${AP_LABEL[a.status] || esc(a.status)}${a.inCompetition ? ' · في المسابقة' : ''}</span></td>
+          <td>${a.seasons}</td><td>${a.bestScore}</td>
+          <td>${acts}</td>
+        </tr>`;
+      }).join('');
+    }
+    async function decideApp(id, decision) {
+      const r = await api('decideApplicant', { id, decision });
+      if (r.ok) loadApplicants();
+    }
+    async function addSelectedApplicants() {
+      const ids = [...document.querySelectorAll('.ap-sel:checked')].map(c => c.value);
+      if (!ids.length) { toast('حدّد متسابقاً أو أكثر من القائمة.', 'err'); return; }
+      await addToCompetition(ids);
+    }
+    async function addToCompetition(ids) {
+      const r = await api('addApplicants', { ids });
+      if (r.ok) { loadApplicants(); poll(); reloadBoot(); }
+    }
+    async function previewDraw() {
+      const r = await api('drawApplicants', {
+        rule: $('drRule').value, count: $('drCount').value, city: $('drCity').value,
+        minAge: $('drMin').value, maxAge: $('drMax').value
+      }, true);
+      if (!r.ok) { toast(r.msg || 'تعذّرت القرعة', 'err'); return; }
+      DRAW_PICK = r.picked || [];
+      const out = $('drResult');
+      if (!DRAW_PICK.length) { out.innerHTML = `<p class="muted">${esc(r.msg || 'لا نتائج.')}</p>`; return; }
+      out.innerHTML = `<p class="muted">المتاحون حسب المعيار: ${r.poolSize}. هذه المعاينة لم تُضف أحداً بعد:</p>
+        <ul style="padding-right:18px">${DRAW_PICK.map(x => `<li>${esc(x.name)} — ${x.age} سنة — ${esc(x.city)} (مشاركات: ${x.seasons}، أعلى رصيد: ${x.bestScore})</li>`).join('')}</ul>
+        <div class="btns"><button class="btn v" onclick="confirmDraw()">✅ تأكيد وإضافة هؤلاء</button>
+        <button class="btn ghost" onclick="DRAW_PICK=[];$('drResult').innerHTML=''">إلغاء</button></div>`;
+    }
+    async function confirmDraw() {
+      const ids = DRAW_PICK.map(x => x.id);
+      DRAW_PICK = [];
+      $('drResult').innerHTML = '';
+      if (ids.length) await addToCompetition(ids);
+    }
+    document.querySelector('.tab[data-tab=applicants]').addEventListener('click', loadApplicants);
 
     /* ───── بنك الأسئلة ───── */
     function renderBank() {
