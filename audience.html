@@ -676,22 +676,20 @@
       }
       optsEl.style.display = st.options.length ? '' : 'none';
 
-      const chosen = st.lastAnswer || (st.result && st.result.turnId === st.turnId && st.result.type !== 'TIMEOUT' ? st.result.answer : '');
-      const wrongChosen = st.result && st.result.type === 'WRONG' && st.result.turnId === st.turnId ? st.result.answer : '';
+      // لا تُظهر الشاشة أي اختيار إلا عند الحكم «إجابة صحيحة» (أو عند كشف الإجابة)،
+      // فلا يعرف الجمهور ولا المتسابقون الآخرون الاختيار الخاطئ أو المختار قبل الحكم.
       [...optsEl.children].forEach(el => {
-        const v = el.dataset.v;
-        const isCorrect = st.reveal && st.correctAnswer && v === st.correctAnswer;
-        el.classList.toggle('correct', !!isCorrect);
-        el.classList.toggle('wrong', !isCorrect && !!wrongChosen && v === wrongChosen && !st.isOpen);
-        el.classList.toggle('chosen', !st.reveal && !!st.lastAnswer && v === st.lastAnswer);
-        el.classList.toggle('dim', st.reveal && !!st.correctAnswer && !isCorrect && v !== chosen);
+        const isCorrect = !!st.correctAnswer && el.dataset.v === st.correctAnswer;
+        el.classList.toggle('correct', isCorrect);
+        el.classList.remove('wrong', 'chosen');
+        el.classList.toggle('dim', !!st.reveal && !!st.correctAnswer && !isCorrect);
       });
 
       // شريط صاحب الضغطة
       const bs = $('buzzStrip');
       if (st.lastBuzz) {
         bs.classList.add('show');
-        bs.innerHTML = `<div class="ico">🔔</div><div><div class="who">${esc(st.lastBuzz)}</div><div class="meta">${st.options.length ? 'اختار: «' + esc(st.lastAnswer) + '» — بانتظار حكم المقدم…' : 'يجيب الآن… بانتظار حكم المقدم'}${st.reactionSec != null ? ' • ⚡ ' + st.reactionSec + 'ث' : ''}</div></div>`;
+        bs.innerHTML = `<div class="ico">🔔</div><div><div class="who">${esc(st.lastBuzz)}</div><div class="meta">يجيب الآن… بانتظار حكم المقدم${st.reactionSec != null ? ' • ⚡ ' + st.reactionSec + 'ث' : ''}</div></div>`;
       } else bs.classList.remove('show');
 
       // بطاقة الإجابة (للأسئلة دون خيارات)
