@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg0: #07021a; --bg1: #120634; --bg2: #24105e;
+      --bg0: #031711; --bg1: #0b3024; --bg2: #145a42;
       --glass: rgba(255,255,255,0.06); --glass-b: rgba(255,255,255,0.12);
       --text: #f5f3ff; --muted: #a5a0c8;
       --gold: #fbbf24; --gold2: #f59e0b; --cyan: #22d3ee; --pink: #f472b6; --violet: #a78bfa;
@@ -34,7 +34,7 @@
       background-size: 46px 46px; opacity: .08; animation: drift 60s linear infinite; }
     @keyframes drift { to { background-position: 460px 460px; } }
     .floor { position: absolute; bottom: -30vh; left: -10vw; right: -10vw; height: 60vh; border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(124,58,237,.35), transparent 65%); }
+      background: radial-gradient(ellipse, rgba(212,168,75,.22), transparent 65%); }
     #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 
     /* ───── الهيكل ───── */
@@ -66,7 +66,7 @@
     .layout { display: grid; grid-template-columns: 1fr minmax(320px, 27vw); gap: 18px; min-height: 0; }
     .panel { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); border: 1px solid var(--glass-b);
       border-radius: 26px; backdrop-filter: blur(14px); box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); }
-    .stage { position: relative; padding: 26px 30px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .stage { position: relative; padding: 26px 30px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 2px solid rgba(212,168,75,.5); }
 
     /* ───── شاشة الانتظار ───── */
     .wait-view { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
@@ -96,7 +96,9 @@
     .s-closed { background: rgba(100,116,139,.2); color: #cbd5e1; border: 1px solid #475569; }
     .s-reveal { background: rgba(34,197,94,.22); color: #dcfce7; border: 1px solid var(--green); }
     @keyframes pulseB { 50% { transform: scale(1.04); } }
-    .target { font-weight: 800; font-size: clamp(14px, 1.3vw, 19px); color: #c4b5fd; }
+    .target { font-weight: 800; font-size: clamp(14px, 1.3vw, 19px); color: #fde68a; }
+    .level-pill { align-self: center; padding: 8px 28px; border-radius: 999px; font-weight: 900; font-size: clamp(15px, 1.5vw, 22px); color: #fff;
+      background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b); border: 2px solid var(--gold); box-shadow: 0 6px 22px rgba(185,28,28,.45); }
     .target b { color: #fff; }
 
     .q-row { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
@@ -109,28 +111,30 @@
     .timer.danger .num { color: #fca5a5; animation: beat .5s infinite; }
     .timer.grace .num { color: #fde68a; }
     @keyframes beat { 50% { transform: scale(1.12); } }
-    .question { font-size: clamp(24px, 2.7vw, 46px); font-weight: 900; line-height: 1.55; text-shadow: 0 4px 20px rgba(0,0,0,.4); }
+    .question { font-size: clamp(24px, 2.7vw, 46px); font-weight: 900; line-height: 1.6; color: #0f3d2b; text-align: center;
+      background: linear-gradient(180deg, #fdf6e3, #f1e2bb); border: 4px solid var(--gold); border-radius: 26px; padding: 22px 30px;
+      box-shadow: 0 0 0 6px rgba(212,168,75,.18), 0 18px 40px rgba(0,0,0,.4); }
     .question.enter { animation: qIn .8s cubic-bezier(.2,.9,.2,1); }
     @keyframes qIn { from { opacity: 0; transform: translateY(26px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .opt { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; min-height: 84px;
       font-size: clamp(18px, 1.8vw, 30px); font-weight: 800; transition: all .45s; overflow: hidden;
-      background: var(--c); background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      background: linear-gradient(180deg, #fdf6e3, #eedca9); color: #0f3d2b; border: 2px solid var(--gold); box-shadow: 0 10px 26px rgba(0,0,0,.35);
       animation: optIn .6s both; }
     .opt:nth-child(1) { --c: var(--o1); animation-delay: .15s; } .opt:nth-child(2) { --c: var(--o2); animation-delay: .3s; }
     .opt:nth-child(3) { --c: var(--o3); animation-delay: .45s; } .opt:nth-child(4) { --c: var(--o4); animation-delay: .6s; }
     @keyframes optIn { from { opacity: 0; transform: translateY(18px); } }
     .opt .let { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-weight: 900;
-      background: rgba(255,255,255,.2); border: 2px solid rgba(255,255,255,.35); }
+      background: #0f3d2b; color: var(--gold); border: 2px solid var(--gold); box-shadow: inset 0 0 0 3px #0f3d2b; }
     .opt::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
       transform: translateX(-120%); }
     .opt.chosen { outline: 4px solid var(--gold); box-shadow: 0 0 40px rgba(251,191,36,.6); }
     .opt.chosen::after { animation: sheen 1.4s infinite; }
     @keyframes sheen { to { transform: translateX(120%); } }
-    .opt.correct { background: linear-gradient(135deg, #16a34a, #065f46) !important; outline: 4px solid #86efac; box-shadow: 0 0 50px rgba(34,197,94,.7); transform: scale(1.03); }
+    .opt.correct { color: #fff; background: linear-gradient(135deg, #16a34a, #065f46) !important; outline: 4px solid #86efac; box-shadow: 0 0 50px rgba(34,197,94,.7); transform: scale(1.03); }
     .opt.correct .let::before { content: '✓'; } .opt.correct .let span { display: none; }
-    .opt.wrong { background: linear-gradient(135deg, #b91c1c, #450a0a) !important; outline: 4px solid #fca5a5; animation: shake .5s; }
+    .opt.wrong { color: #fff; background: linear-gradient(135deg, #b91c1c, #450a0a) !important; outline: 4px solid #fca5a5; animation: shake .5s; }
     .opt.dim { opacity: .28 !important; filter: grayscale(.6); transform: scale(.98); }
     @keyframes shake { 20%,60% { transform: translateX(-10px); } 40%,80% { transform: translateX(10px); } }
 
@@ -235,6 +239,26 @@
     .rest { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 1000px; }
     .rest span { padding: 8px 16px; border-radius: 12px; background: rgba(255,255,255,.08); font-weight: 700; }
 
+    /* ───── نموذج طلب المشاركة ───── */
+    .modal { position: fixed; inset: 0; z-index: 96; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(3,23,17,.85); }
+    .modal.show { display: flex; }
+    .mbox { width: min(480px, 100%); max-height: 94vh; overflow: auto; color: #0f3d2b; text-align: right;
+      background: linear-gradient(180deg, #fdf6e3, #f1e2bb); border: 4px solid var(--gold); border-radius: 26px; padding: 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .mbox h3 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+    .mbox .note { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #365a4b; }
+    .mbox label { display: block; margin: 10px 0 4px; font-size: 14px; font-weight: 800; }
+    .mbox input[type=text], .mbox input[type=number], .mbox input[type=tel] { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid #d4a84b;
+      font: inherit; font-size: 16px; font-weight: 700; color: #0f3d2b; background: #fff; }
+    .mbox .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 13px; font-weight: 700; line-height: 1.7; }
+    .mbox .consent input { width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #15803d; }
+    .mbox .btns { display: flex; gap: 10px; margin-top: 16px; }
+    .mbox .btns button { flex: 1; padding: 13px; border: 0; border-radius: 14px; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; }
+    .mbox .btns button:disabled { opacity: .5; cursor: default; }
+    .mbox .go { color: #fff; background: linear-gradient(90deg, #15803d, #166534); }
+    .mbox .cancel { color: #0f3d2b; background: #e7dcc0; }
+    .mbox .msg { min-height: 22px; margin-top: 10px; font-size: 14px; font-weight: 800; }
+    .mbox .msg.ok { color: #15803d; } .mbox .msg.bad { color: #b91c1c; }
+
     .conn { position: fixed; bottom: 10px; left: 10px; z-index: 95; padding: 6px 12px; border-radius: 10px; background: rgba(239,68,68,.85); font-weight: 700; font-size: 12px; display: none; }
     .conn.show { display: block; }
 
@@ -303,6 +327,7 @@
         <span class="chip pts" id="ptsChip" style="display:none"></span>
       </div>
       <div class="tools">
+        <button onclick="openApply()">🙋 اطلب المشاركة</button>
         <button id="soundBtn" onclick="toggleSound()">🔇 تفعيل الصوت</button>
         <button onclick="toggleFS()" title="ملء الشاشة">⛶</button>
       </div>
@@ -326,6 +351,7 @@
             <div class="status s-wait" id="statusPill">—</div>
             <div class="target" id="targetPill"></div>
           </div>
+          <div class="level-pill" id="levelPill"></div>
           <div class="q-row">
             <div class="timer" id="timer">
               <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"></circle><circle class="prg" id="timerArc" cx="60" cy="60" r="52"></circle></svg>
@@ -363,6 +389,28 @@
   <div class="ov" id="ovResult"><div class="icon" id="ovResIcon"></div><div class="big" id="ovResTitle"></div><div class="sub" id="ovResSub"></div></div>
   <div class="ov ov-intro" id="ovIntro"><div class="sub">السؤال</div><div class="num" id="ovIntroNum"></div><div class="tags" id="ovIntroTags"></div></div>
   <div class="ov ov-podium" id="ovPodium"><h1 class="podium-title">🏆 منصة التتويج 🏆</h1><div class="podium" id="podium"></div><div class="rest" id="podiumRest"></div></div>
+  <div class="modal" id="applyModal">
+    <div class="mbox">
+      <h3>🙋 طلب المشاركة</h3>
+      <p class="note">املأ بياناتك، وسيراجعها المقدم ويتواصل معك إن تم اختيارك.</p>
+      <label for="fName">الاسم الكامل</label>
+      <input type="text" id="fName" maxlength="60" autocomplete="name">
+      <label for="fAge">العمر</label>
+      <input type="number" id="fAge" min="14" max="90">
+      <label for="fPhone">رقم الهاتف</label>
+      <input type="tel" id="fPhone" maxlength="20" placeholder="0555123456" autocomplete="tel">
+      <label for="fCity">المدينة</label>
+      <input type="text" id="fCity" maxlength="40" autocomplete="address-level2">
+      <label class="consent"><input type="checkbox" id="fConsent">
+        <span>أوافق على جمع اسمي وعمري ورقم هاتفي ومدينتي لدراسة طلب مشاركتي والتواصل معي. أعلم أن بياناتي تُحذف بعد ثلاثة أيام إن لم أُقبل، وتُحفظ كاملة إن قُبلت للمشاركة في المسابقات القادمة، ولا يُعرض رقم هاتفي على أي شاشة عامة.</span>
+      </label>
+      <div class="msg" id="applyMsg"></div>
+      <div class="btns">
+        <button class="cancel" onclick="closeApply()">إلغاء</button>
+        <button class="go" id="applySend" onclick="sendApply()">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
   <div class="conn" id="conn">⚠️ جارٍ إعادة الاتصال…</div>
 
   <script>
@@ -616,6 +664,7 @@
     }
 
     function renderGame(st) {
+      $('levelPill').textContent = '🏅 السؤال ' + st.roundNo + (st.category ? ' — ' + st.category : '');
       if ($('questionText').textContent !== st.question) $('questionText').textContent = st.question;
 
       // الخيارات (تُبنى مرة واحدة لكل سؤال)
@@ -789,6 +838,37 @@
         if (podiumLoop) clearInterval(podiumLoop);
         podiumLoop = setInterval(() => Confetti.burst(90, true), 4500);
       }
+    }
+
+    /* ───── طلب المشاركة ───── */
+    function openApply() {
+      $('applyMsg').className = 'msg'; $('applyMsg').textContent = '';
+      $('applyModal').classList.add('show');
+    }
+    function closeApply() { $('applyModal').classList.remove('show'); }
+    function sendApply() {
+      const m = $('applyMsg');
+      const data = {
+        name: $('fName').value, age: $('fAge').value, phone: $('fPhone').value,
+        city: $('fCity').value, consent: $('fConsent').checked
+      };
+      m.className = 'msg'; m.textContent = 'جارٍ الإرسال…';
+      $('applySend').disabled = true;
+      google.script.run
+        .withSuccessHandler(r => {
+          $('applySend').disabled = false;
+          if (r && r.ok) {
+            m.className = 'msg ok'; m.textContent = r.msg;
+            ['fName', 'fAge', 'fPhone', 'fCity'].forEach(id => $(id).value = '');
+            $('fConsent').checked = false;
+            setTimeout(closeApply, 2600);
+          } else { m.className = 'msg bad'; m.textContent = (r && r.msg) || 'تعذّر إرسال الطلب.'; }
+        })
+        .withFailureHandler(err => {
+          $('applySend').disabled = false;
+          m.className = 'msg bad'; m.textContent = 'تعذّر الإرسال: ' + (err && err.message ? err.message : err);
+        })
+        .submitApplication(data);
     }
 
     poll();
