@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جاري التحويل إلى بوابة الموظفين...</title>
+  <!-- تحويل فوري عبر HTML -->
+  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec?view=employee">
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f3f6f4;
+      color: #0b4f35;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 16px;
+    }
+    a {
+      color: #157a52;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h3>جاري فتح بوابة الموظفين...</h3>
+    <p>إذا لم يتم التحويل تلقائياً، <a id="empLink" href="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec?view=employee">اضغط هنا</a>.</p>
+  </div>
+
+  <script>
+    // تحويل فوري عبر JavaScript (لا يترك صفحة التحويل في سجل الرجوع)
+    const EMPLOYEE_URL = 'https://script.google.com/macros/s/AKfycbxQFdWbyF-t1ofXLcqmqQKO3W2ej75Ml-BRWlgj1prZ7aihGSA2oi17bc1ZpYenT_et/exec?view=employee';
+    document.getElementById('empLink').href = EMPLOYEE_URL;
+    window.location.replace(EMPLOYEE_URL);
+  </script>
+</body>
+</html>
