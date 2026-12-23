@@ -586,7 +586,7 @@
         a.href = url; a.download = res.fileName || 'certificate.pdf';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
-        toast('تم تحميل شهادة العمل');
+        toast('تم تحميل الشهادة رقم: ' + (res.certNo || '—'));
       } finally {
         btn.disabled = false;
       }
