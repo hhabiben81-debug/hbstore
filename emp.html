@@ -195,6 +195,17 @@
         </div>
 
         <div class="gov-card p-3 mb-3">
+          <div class="fw-bold text-success mb-2"><i class="fas fa-key ms-1"></i> تعديل بيانات الدخول</div>
+          <form id="credForm" onsubmit="onChangeCredentials(event)" class="row g-2">
+            <div class="col-md-6"><label class="form-label small fw-bold">اسم المستخدم الجديد</label><input id="newRef" class="form-control" required autocomplete="off"></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">الكود الحالي (للتأكيد)</label><input id="curCode" type="password" inputmode="numeric" maxlength="6" class="form-control" required autocomplete="off"></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">الكود الجديد (اختياري)</label><input id="newCode" type="password" inputmode="numeric" maxlength="6" class="form-control" autocomplete="new-password" placeholder="اتركه فارغًا للإبقاء على الحالي"></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">تأكيد الكود الجديد</label><input id="newCode2" type="password" inputmode="numeric" maxlength="6" class="form-control" autocomplete="new-password"></div>
+            <div class="col-12"><button id="credBtn" class="btn btn-gov w-100">حفظ التغييرات</button></div>
+          </form>
+        </div>
+
+        <div class="gov-card p-3 mb-3">
           <div class="fw-bold text-success mb-1"><i class="fas fa-bell ms-1"></i> إشعارات الإدارة</div>
           <div id="empNotif" class="small"></div>
         </div>
@@ -351,12 +362,17 @@
     }
 
     async function apiCall(payload) {
-      const res = await fetch(WEB_APP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        console.error(payload.action, err);
+        return { success: false, message: 'تعذر الاتصال بالخادم، حاول مرة أخرى' };
+      }
     }
 
     document.querySelectorAll('#topNav .nav-link').forEach(function(btn) {
@@ -435,7 +451,7 @@
       });
 
       document.getElementById('mosquesGrid').innerHTML = list.length
-        ? list.map(function(m, idx) {
+        ? list.map(function(m) {
             return '<div class="col-md-6 col-lg-4"><div class="border rounded-3 p-3 h-100 bg-white">' +
               '<div class="d-flex justify-content-between align-items-start mb-1">' +
                 '<h6 class="fw-bold text-success mb-0">' + esc(m.name) + '</h6>' +
@@ -444,7 +460,7 @@
               '<div class="small text-muted mb-2">' + esc(m.commune || '—') + (m.district ? ' — ' + esc(m.district) : '') + '</div>' +
               '<div class="small">النوع: <strong>' + esc(m.category || '—') + '</strong></div>' +
               '<div class="small">الإمام: <strong>' + esc(m.imam_name || '—') + '</strong></div>' +
-              '<button class="btn btn-outline-success btn-sm mt-2 w-100" onclick="openMosqueModal(' + idx + ')">التفاصيل</button>' +
+              '<button class="btn btn-outline-success btn-sm mt-2 w-100" onclick="openMosqueModal(' + portalData.mosques.indexOf(m) + ')">التفاصيل</button>' +
             '</div></div>';
           }).join('')
         : '<div class="col-12 text-muted text-center py-4">لا توجد مساجد مطابقة.</div>';
@@ -520,9 +536,17 @@
           return;
         }
         empAuth = { ref: ref, code: code };
+        showEmployee(res);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function showEmployee(res) {
         document.getElementById('empLoginCard').classList.add('d-none');
         document.getElementById('empPortalCard').classList.remove('d-none');
         const p = res.profile;
+        document.getElementById('newRef').value = p.ref_number;
         document.getElementById('empName').textContent = p.full_name;
         document.getElementById('empMeta').textContent = (p.original_rank || '') + (p.admin_status ? ' — ' + p.admin_status : '');
         document.getElementById('empProfile').innerHTML = [
@@ -534,6 +558,34 @@
         }).join('');
         document.getElementById('empNotif').textContent = p.notifications || 'لا توجد إشعارات.';
         renderEmpNotes(res.notes || []);
+    }
+
+    async function onChangeCredentials(e) {
+      e.preventDefault();
+      if (!empAuth) return;
+      const newRef = document.getElementById('newRef').value.trim();
+      const curCode = document.getElementById('curCode').value.trim();
+      const newCode = document.getElementById('newCode').value.trim();
+      const newCode2 = document.getElementById('newCode2').value.trim();
+      if (curCode !== empAuth.code) return toast('الكود الحالي غير صحيح', true);
+      if (newCode !== newCode2) return toast('تأكيد الكود لا يطابق الكود الجديد', true);
+      if (newCode && !/^(\d{4}|\d{6})$/.test(newCode)) return toast('الكود يجب أن يكون 4 أو 6 أرقام', true);
+      if (newRef === empAuth.ref && !newCode) return toast('لم تغيّر شيئًا', true);
+      if (!confirm('تأكيد تغيير بيانات الدخول؟')) return;
+
+      const btn = document.getElementById('credBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiCall({
+          action: 'updateCredentials', ref_number: empAuth.ref, emp_code: curCode,
+          new_ref: newRef, new_code: newCode
+        });
+        if (!res.success) return toast(res.message || 'تعذر الحفظ', true);
+        empAuth = { ref: res.ref_number, code: newCode || curCode };
+        document.getElementById('credForm').reset();
+        toast(res.message);
+        const fresh = await apiCall({ action: 'loginEmployee', ref_number: empAuth.ref, emp_code: empAuth.code });
+        if (fresh.success) showEmployee(fresh);
       } finally {
         btn.disabled = false;
       }
@@ -594,6 +646,8 @@
 
     function empLogout() {
       empAuth = null;
+      // لا تبق بيانات الموظف في الحقول على جهاز مشترك
+      document.querySelectorAll('#secEmployee input, #secEmployee textarea').forEach(function(f) { f.value = ''; });
       document.getElementById('empPortalCard').classList.add('d-none');
       document.getElementById('empLoginCard').classList.remove('d-none');
     }
