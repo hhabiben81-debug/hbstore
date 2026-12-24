@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مديرية الشؤون الدينية والأوقاف - ولاية توقرت</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
@@ -15,41 +15,94 @@
       --gov-bg: #f3f6f4;
       --gov-border: #e2e8e4;
     }
-    body { font-family: 'Cairo', Tahoma, sans-serif; background: var(--gov-bg); color: #18241e; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { direction: rtl; text-align: right; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', Tahoma, sans-serif; background: var(--gov-bg); color: #18241e; font-size: .95rem; padding-bottom: 48px; }
+
+    /* تنسيق احتياطي في حال تعذر تحميل Bootstrap */
+    .container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 14px; }
+    .row { display: flex; flex-wrap: wrap; margin-inline: -8px; }
+    .row > [class*="col"] { padding-inline: 8px; width: 100%; }
+    @media (min-width: 576px) { .col-sm-6 { width: 50%; } }
+    @media (min-width: 768px) {
+      .col-md-2 { width: 16.666%; } .col-md-3 { width: 25%; } .col-md-4 { width: 33.333%; }
+      .col-md-5 { width: 41.666%; } .col-md-6 { width: 50%; }
+      .justify-content-md-center { justify-content: center; }
+    }
+    @media (min-width: 992px) { .col-lg-4 { width: 33.333%; } .col-lg-6 { width: 50%; } }
+    .g-2 { row-gap: 10px; } .g-3 { row-gap: 14px; }
+    .d-flex { display: flex; } .flex-wrap { flex-wrap: wrap; } .flex-column { flex-direction: column; }
+    .flex-fill { flex: 1 1 auto; } .align-items-center { align-items: center; }
+    .align-items-start { align-items: flex-start; } .justify-content-between { justify-content: space-between; }
+    .justify-content-center { justify-content: center; } .gap-1 { gap: 6px; } .gap-2 { gap: 10px; }
+    .text-center { text-align: center; } .text-muted { color: #5e6d65; } .text-success { color: var(--gov-primary) !important; }
+    .text-danger { color: #c92a2a; } .fw-bold { font-weight: 700; } .small { font-size: .84rem; }
+    .w-100 { width: 100%; } .h-100 { height: 100%; } .mt-auto { margin-top: auto; }
+    .mx-auto { margin-inline: auto; } .mb-0 { margin-bottom: 0; } .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 14px; } .mt-1 { margin-top: 4px; } .mt-3 { margin-top: 14px; }
+    .p-2 { padding: 8px; } .p-3 { padding: 14px; } .p-4 { padding: 20px; } .py-3 { padding-block: 14px; } .px-3 { padding-inline: 14px; }
+    .d-none { display: none !important; }
+    .overflow-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .flex-nowrap { flex-wrap: nowrap !important; }
+
     .gov-header {
       background: linear-gradient(135deg, var(--gov-primary), var(--gov-secondary));
-      color: #fff; border-bottom: 4px solid var(--gov-gold);
+      color: #fff; border-bottom: 4px solid var(--gov-gold); margin-bottom: 14px;
     }
     .gov-card {
       background: #fff; border: 1px solid var(--gov-border);
       border-radius: 14px; box-shadow: 0 6px 18px rgba(15,35,25,.05);
     }
+    .gov-card.pinned { border-right: 4px solid var(--gov-gold); }
+    .sticky-nav { position: sticky; top: 8px; z-index: 1020; margin-bottom: 14px; }
+    .main-nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
     .main-nav .nav-link {
-      color: #334; font-weight: 700; border-radius: 10px; padding: 8px 14px; border: 0; background: transparent;
+      color: #293830; font-weight: 700; border-radius: 10px; padding: 10px 14px;
+      min-height: 42px; border: 0; background: transparent; white-space: nowrap; cursor: pointer;
+      font-family: inherit;
     }
     .main-nav .nav-link.active { background: var(--gov-primary); color: #fff; }
+
+    .btn, .form-control, .form-select {
+      min-height: 42px; border-radius: 10px; font-family: inherit;
+    }
+    .form-control, .form-select {
+      border: 1px solid #cbd5cf; background: #fff; padding: 8px 12px; color: #18241e;
+    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: .86rem; }
     .btn-gov {
       background: linear-gradient(135deg, var(--gov-primary), var(--gov-secondary));
-      color: #fff; border: 0; font-weight: 700; border-radius: 10px;
+      color: #fff; border: 0; font-weight: 700;
     }
     .btn-gov:hover { color: #fff; opacity: .94; }
+    .btn-gold {
+      border: 1.5px solid var(--gov-gold); color: var(--gov-primary); font-weight: 700; background: #fff;
+    }
+    .btn-gold:hover { background: rgba(200, 161, 54, .14); color: var(--gov-primary); }
+    .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; }
+    .btn-outline-success { color: var(--gov-primary); border-color: var(--gov-primary); background: #fff; }
+    .btn-outline-secondary { color: #495057; border-color: #adb5bd; background: #fff; }
+
     .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--gov-border); }
     .kv:last-child { border-bottom: 0; }
     .view-section { display: none; }
     .view-section.active { display: block; }
     .kpi-box { border-top: 4px solid var(--gov-gold); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+
     .contact-item {
       display: flex; align-items: flex-start; gap: 12px;
       padding: 12px 0; border-bottom: 1px dashed var(--gov-border);
     }
     .contact-item:last-child { border-bottom: 0; }
     .contact-icon {
-      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
       display: grid; place-items: center;
       background: rgba(11, 79, 53, .1); color: var(--gov-primary);
     }
     .toast-box {
-      position: fixed; bottom: 18px; left: 18px; z-index: 1090;
+      position: fixed; bottom: 18px; left: 18px; z-index: 2000;
       display: flex; flex-direction: column; gap: 8px;
     }
     .gov-toast {
@@ -58,29 +111,43 @@
       box-shadow: 0 8px 20px rgba(0,0,0,.18);
     }
     .gov-toast.error { border-right-color: #dc3545; }
+    .fallback-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.48); z-index: 1900;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .fallback-backdrop.show { display: flex; }
+    .fallback-dialog {
+      background: #fff; border-radius: 14px; max-width: 520px; width: 100%; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
   </style>
 </head>
-<body class="pb-5">
-  <header class="gov-header py-3 mb-3">
+<body>
+  <header class="gov-header py-3">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div>
-        <div class="small opacity-75">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة الشؤون الدينية والأوقاف</div>
-        <h4 class="fw-bold mb-0 mt-1" id="headerTitle"><i class="fas fa-mosque ms-1"></i> مديرية الشؤون الدينية والأوقاف - ولاية توقرت</h4>
+        <div class="small" style="opacity:.82">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة الشؤون الدينية والأوقاف</div>
+        <h4 class="fw-bold mb-0 mt-1" id="headerTitle"><i class="fas fa-mosque"></i> مديرية الشؤون الدينية والأوقاف - ولاية توقرت</h4>
       </div>
-      <button class="btn btn-outline-light btn-sm fw-bold" onclick="loadPortal(true)">
-        <i class="fas fa-rotate ms-1"></i> تحديث البيانات
-      </button>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="Admin_2_updated_2.html" class="btn btn-outline-light btn-sm fw-bold">
+          <i class="fas fa-user-shield"></i> لوحة الإدارة
+        </a>
+        <button class="btn btn-outline-light btn-sm fw-bold" onclick="loadPortal(true)">
+          <i class="fas fa-rotate"></i> تحديث البيانات
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav class="container mb-3">
+  <nav class="container sticky-nav">
     <div class="gov-card p-2">
-      <ul class="nav main-nav flex-wrap gap-1 justify-content-center" id="topNav">
-        <li class="nav-item"><button class="nav-link active" data-target="secPortal"><i class="fas fa-house ms-1"></i> الرئيسية</button></li>
-        <li class="nav-item"><button class="nav-link" data-target="secMosques"><i class="fas fa-mosque ms-1"></i> المساجد</button></li>
-        <li class="nav-item"><button class="nav-link" data-target="secActivities"><i class="fas fa-calendar-days ms-1"></i> الأنشطة</button></li>
-        <li class="nav-item"><button class="nav-link" data-target="secEmployee"><i class="fas fa-id-badge ms-1"></i> بوابة الموظف</button></li>
-        <li class="nav-item"><button class="nav-link" data-target="secContact"><i class="fas fa-address-book ms-1"></i> اتصل بنا</button></li>
+      <ul class="nav main-nav flex-nowrap overflow-auto justify-content-md-center" id="topNav">
+        <li><button class="nav-link active" data-target="secPortal"><i class="fas fa-house"></i> الرئيسية</button></li>
+        <li><button class="nav-link" data-target="secMosques"><i class="fas fa-mosque"></i> المساجد</button></li>
+        <li><button class="nav-link" data-target="secActivities"><i class="fas fa-calendar-days"></i> الأنشطة</button></li>
+        <li><button class="nav-link" data-target="secEmployee"><i class="fas fa-id-badge"></i> بوابة الموظف</button></li>
+        <li><button class="nav-link" data-target="secContact"><i class="fas fa-address-book"></i> اتصل بنا</button></li>
       </ul>
     </div>
   </nav>
@@ -89,14 +156,14 @@
     <!-- الرئيسية -->
     <section id="secPortal" class="view-section active">
       <div class="row g-3 mb-3">
-        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">المساجد المسجلة</div><div class="fs-2 fw-bold text-success" id="kMosques">0</div></div></div>
-        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">الأنشطة والفعاليات</div><div class="fs-2 fw-bold text-success" id="kActivities">0</div></div></div>
-        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">الإعلانات والتعاميم</div><div class="fs-2 fw-bold text-success" id="kAnn">0</div></div></div>
+        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">المساجد المسجلة</div><div class="fw-bold text-success" style="font-size:2rem" id="kMosques">0</div></div></div>
+        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">الأنشطة والفعاليات</div><div class="fw-bold text-success" style="font-size:2rem" id="kActivities">0</div></div></div>
+        <div class="col-md-4"><div class="gov-card kpi-box p-3 text-center"><div class="text-muted small">الإعلانات والتعاميم</div><div class="fw-bold text-success" style="font-size:2rem" id="kAnn">0</div></div></div>
       </div>
-      <div class="gov-card p-3">
+      <div class="gov-card p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <h6 class="fw-bold text-success mb-0"><i class="fas fa-bullhorn ms-1"></i> الإعلانات والتعاميم</h6>
-          <select id="fAudience" class="form-select form-select-sm" style="max-width:180px;" onchange="renderAnn()">
+          <h6 class="fw-bold text-success mb-0"><i class="fas fa-bullhorn"></i> الإعلانات والتعاميم</h6>
+          <select id="fAudience" class="form-select form-select-sm" style="max-width:200px;" onchange="renderAnn()">
             <option value="">كل الفئات</option>
             <option value="عام">عام</option>
             <option value="موظفون">موظفون</option>
@@ -109,29 +176,12 @@
 
     <!-- المساجد -->
     <section id="secMosques" class="view-section">
-      <div class="gov-card p-3">
+      <div class="gov-card p-4">
         <div class="row g-2 mb-3">
           <div class="col-md-5"><input id="qMosque" class="form-control" placeholder="بحث بالاسم، البلدية، الحي، أو الإمام..." oninput="renderMosques()"></div>
-          <div class="col-md-3">
-            <select id="fCommune" class="form-select" onchange="renderMosques()">
-              <option value="">كل البلديات</option>
-            </select>
-          </div>
-          <div class="col-md-2">
-            <select id="fCategory" class="form-select" onchange="renderMosques()">
-              <option value="">كل الأنواع</option>
-              <option value="مسجد جامع">مسجد جامع</option>
-              <option value="مسجد">مسجد</option>
-              <option value="مصلى">مصلى</option>
-            </select>
-          </div>
-          <div class="col-md-2">
-            <select id="fMStatus" class="form-select" onchange="renderMosques()">
-              <option value="">كل الحالات</option>
-              <option value="مفتوح">مفتوح</option>
-              <option value="قيد الترميم">قيد الترميم</option>
-            </select>
-          </div>
+          <div class="col-sm-6 col-md-3"><select id="fCommune" class="form-select" onchange="renderMosques()"><option value="">كل البلديات</option></select></div>
+          <div class="col-sm-6 col-md-2"><select id="fCategory" class="form-select" onchange="renderMosques()"><option value="">كل الأنواع</option><option value="مسجد جامع">مسجد جامع</option><option value="مسجد">مسجد</option><option value="مصلى">مصلى</option></select></div>
+          <div class="col-sm-6 col-md-2"><select id="fMStatus" class="form-select" onchange="renderMosques()"><option value="">كل الحالات</option><option value="مفتوح">مفتوح</option><option value="قيد الترميم">قيد الترميم</option></select></div>
         </div>
         <div id="mosquesGrid" class="row g-3"></div>
       </div>
@@ -139,25 +189,11 @@
 
     <!-- الأنشطة -->
     <section id="secActivities" class="view-section">
-      <div class="gov-card p-3">
+      <div class="gov-card p-4">
         <div class="row g-2 mb-3">
           <div class="col-md-6"><input id="qActivity" class="form-control" placeholder="بحث في الأنشطة أو المكان..." oninput="renderActivities()"></div>
-          <div class="col-md-3">
-            <select id="fActType" class="form-select" onchange="renderActivities()">
-              <option value="">كل الأنواع</option>
-              <option value="ندوة">ندوة</option>
-              <option value="مسابقة قرآنية">مسابقة قرآنية</option>
-              <option value="تكوين">تكوين</option>
-              <option value="إرشاد">إرشاد</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select id="fActStatus" class="form-select" onchange="renderActivities()">
-              <option value="">كل الحالات</option>
-              <option value="قادم">قادم</option>
-              <option value="مكتمل">مكتمل</option>
-            </select>
-          </div>
+          <div class="col-sm-6 col-md-3"><select id="fActType" class="form-select" onchange="renderActivities()"><option value="">كل الأنواع</option><option value="ندوة">ندوة</option><option value="مسابقة قرآنية">مسابقة قرآنية</option><option value="تكوين">تكوين</option><option value="إرشاد">إرشاد</option></select></div>
+          <div class="col-sm-6 col-md-3"><select id="fActStatus" class="form-select" onchange="renderActivities()"><option value="">كل الحالات</option><option value="قادم">قادم</option><option value="مكتمل">مكتمل</option></select></div>
         </div>
         <div id="activitiesGrid" class="row g-3"></div>
       </div>
@@ -168,60 +204,42 @@
       <div id="empLoginCard" class="gov-card p-4 mx-auto" style="max-width:480px;">
         <h5 class="fw-bold text-success text-center mb-3">دخول الموظف</h5>
         <form onsubmit="onEmpLogin(event)">
-          <div class="mb-3"><label class="form-label fw-bold">اسم المستخدم (بدون رموز)</label><input id="empRef" class="form-control" required placeholder="مثال: الموظف0ْ0"></div>
-          <div class="mb-3"><label class="form-label fw-bold">كود الموظف (4 أو 6 أرقام)</label><input id="empCode" type="password" inputmode="numeric" maxlength="6" class="form-control" required placeholder="مثال: xxxx"></div>
-          <button id="empLoginBtn" class="btn btn-gov w-100 py-2">دخول</button>
+          <div class="mb-3"><label class="form-label fw-bold d-block mb-1">اسم المستخدم (بدون رموز)</label><input id="empRef" class="form-control w-100" required placeholder="مثال: الموظف01"></div>
+          <div class="mb-3"><label class="form-label fw-bold d-block mb-1">كود الموظف (4 أو 6 أرقام)</label><input id="empCode" type="password" inputmode="numeric" maxlength="6" class="form-control w-100" required placeholder="مثال: 1234"></div>
+          <button id="empLoginBtn" class="btn btn-gov w-100">دخول</button>
         </form>
         <div id="empErr" class="text-danger small mt-2 text-center"></div>
       </div>
 
       <div id="empPortalCard" class="d-none mx-auto" style="max-width:680px;">
         <div class="gov-card p-3 mb-3 d-flex justify-content-between align-items-center">
-          <div>
-            <h5 class="fw-bold text-success mb-0" id="empName"></h5>
-            <div class="small text-muted" id="empMeta"></div>
-          </div>
+          <div><h5 class="fw-bold text-success mb-0" id="empName"></h5><div class="small text-muted" id="empMeta"></div></div>
           <button class="btn btn-outline-secondary btn-sm" onclick="empLogout()">خروج</button>
         </div>
-
         <div class="gov-card p-3 mb-3" id="empProfile"></div>
-
         <div class="gov-card p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <div>
-            <div class="fw-bold text-success"><i class="fas fa-file-pdf ms-1"></i> شهادة العمل (PDF)</div>
-            <div class="small text-muted">استخراج نسخة رسمية من بياناتك الحالية</div>
-          </div>
+          <div><div class="fw-bold text-success"><i class="fas fa-file-pdf"></i> شهادة العمل (PDF)</div><div class="small text-muted">تحميل الشهادة المعتمدة من الإدارة</div></div>
           <button id="certBtn" class="btn btn-gov btn-sm px-3" onclick="downloadCert()">تحميل الشهادة</button>
         </div>
-
         <div class="gov-card p-3 mb-3">
-          <div class="fw-bold text-success mb-2"><i class="fas fa-key ms-1"></i> تعديل بيانات الدخول</div>
+          <div class="fw-bold text-success mb-2"><i class="fas fa-key"></i> تعديل بيانات الدخول</div>
           <form id="credForm" onsubmit="onChangeCredentials(event)" class="row g-2">
-            <div class="col-md-6"><label class="form-label small fw-bold">اسم المستخدم الجديد</label><input id="newRef" class="form-control" required autocomplete="off"></div>
-            <div class="col-md-6"><label class="form-label small fw-bold">الكود الحالي (للتأكيد)</label><input id="curCode" type="password" inputmode="numeric" maxlength="6" class="form-control" required autocomplete="off"></div>
-            <div class="col-md-6"><label class="form-label small fw-bold">الكود الجديد (اختياري)</label><input id="newCode" type="password" inputmode="numeric" maxlength="6" class="form-control" autocomplete="new-password" placeholder="اتركه فارغًا للإبقاء على الحالي"></div>
-            <div class="col-md-6"><label class="form-label small fw-bold">تأكيد الكود الجديد</label><input id="newCode2" type="password" inputmode="numeric" maxlength="6" class="form-control" autocomplete="new-password"></div>
+            <div class="col-md-6"><label class="small fw-bold d-block mb-1">اسم المستخدم الجديد</label><input id="newRef" class="form-control w-100" required autocomplete="off"></div>
+            <div class="col-md-6"><label class="small fw-bold d-block mb-1">الكود الحالي (للتأكيد)</label><input id="curCode" type="password" inputmode="numeric" maxlength="6" class="form-control w-100" required autocomplete="off"></div>
+            <div class="col-md-6"><label class="small fw-bold d-block mb-1">الكود الجديد (اختياري)</label><input id="newCode" type="password" inputmode="numeric" maxlength="6" class="form-control w-100" autocomplete="new-password" placeholder="اتركه فارغًا للإبقاء على الحالي"></div>
+            <div class="col-md-6"><label class="small fw-bold d-block mb-1">تأكيد الكود الجديد</label><input id="newCode2" type="password" inputmode="numeric" maxlength="6" class="form-control w-100" autocomplete="new-password"></div>
             <div class="col-12"><button id="credBtn" class="btn btn-gov w-100">حفظ التغييرات</button></div>
           </form>
         </div>
-
+        <div class="gov-card p-3 mb-3"><div class="fw-bold text-success mb-1"><i class="fas fa-bell"></i> إشعارات الإدارة</div><div id="empNotif" class="small"></div></div>
         <div class="gov-card p-3 mb-3">
-          <div class="fw-bold text-success mb-1"><i class="fas fa-bell ms-1"></i> إشعارات الإدارة</div>
-          <div id="empNotif" class="small"></div>
-        </div>
-
-        <div class="gov-card p-3 mb-3">
-          <div class="fw-bold text-success mb-2"><i class="fas fa-pen-to-square ms-1"></i> إرسال ملاحظة أو انشغال</div>
+          <div class="fw-bold text-success mb-2"><i class="fas fa-pen-to-square"></i> إرسال رسالة أو انشغال</div>
           <form onsubmit="onSendNote(event)">
-            <textarea id="empNoteText" class="form-control mb-2" rows="3" required placeholder="اكتب ملاحظتك للإدارة..."></textarea>
-            <button id="sendNoteBtn" class="btn btn-gov w-100">إرسال الملاحظة</button>
+            <textarea id="empNoteText" class="form-control w-100 mb-2" rows="3" required placeholder="اكتب رسالتك للإدارة..."></textarea>
+            <button id="sendNoteBtn" class="btn btn-gov w-100">إرسال الرسالة</button>
           </form>
         </div>
-
-        <div class="gov-card p-3">
-          <div class="fw-bold text-success mb-2"><i class="fas fa-clock-rotate-left ms-1"></i> سجل ملاحظاتي والردود</div>
-          <div id="empNotesList"></div>
-        </div>
+        <div class="gov-card p-3"><div class="fw-bold text-success mb-2"><i class="fas fa-clock-rotate-left"></i> سجل رسائلي والردود</div><div id="empNotesList"></div></div>
       </div>
     </section>
 
@@ -230,67 +248,27 @@
       <div class="row g-3">
         <div class="col-lg-6">
           <div class="gov-card p-4 h-100">
-            <h5 class="fw-bold text-success mb-3"><i class="fas fa-building-columns ms-1"></i> معلومات الاتصال بالمديرية</h5>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
-              <div>
-                <div class="fw-bold">العنوان الإداري</div>
-                <div class="text-muted small" id="cAddrVal">مقر المديرية، ولاية توقرت، الجزائر</div>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-phone"></i></div>
-              <div>
-                <div class="fw-bold">الهاتف / الأمانة</div>
-                <div class="text-muted small" id="cPhoneVal">يُحدّث من تبويب directorate_info في الجدول</div>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-              <div>
-                <div class="fw-bold">البريد الإلكتروني الرسمي</div>
-                <div class="text-muted small" id="cEmailVal">يُحدّث من تبويب directorate_info في الجدول</div>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon"><i class="fas fa-clock"></i></div>
-              <div>
-                <div class="fw-bold">أوقات الاستقبال والعمل</div>
-                <div class="text-muted small" id="cHoursVal">الأحد إلى الخميس: 08:00 — 16:30</div>
-              </div>
-            </div>
-
+            <h5 class="fw-bold text-success mb-3"><i class="fas fa-building-columns"></i> معلومات الاتصال بالمديرية</h5>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-location-dot"></i></div><div><div class="fw-bold">العنوان الإداري</div><div class="text-muted small" id="cAddrVal">مقر المديرية، ولاية توقرت، الجزائر</div></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><div class="fw-bold">الهاتف / الأمانة</div><div class="text-muted small" id="cPhoneVal">يُحدّث من تبويب directorate_info في الجدول</div></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><div class="fw-bold">البريد الإلكتروني الرسمي</div><div class="text-muted small" id="cEmailVal">يُحدّث من تبويب directorate_info في الجدول</div></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><div class="fw-bold">أوقات الاستقبال والعمل</div><div class="text-muted small" id="cHoursVal">الأحد إلى الخميس: 08:00 — 16:30</div></div></div>
             <div class="d-flex flex-wrap gap-2 mt-3">
-              <a id="mailLink" class="btn btn-gov btn-sm px-3" href="mailto:">
-                <i class="fas fa-paper-plane ms-1"></i> مراسلة عبر البريد
-              </a>
-              <button class="btn btn-outline-success btn-sm px-3" onclick="copyContactInfo()">
-                <i class="fas fa-copy ms-1"></i> نسخ بيانات الاتصال
-              </button>
+              <a id="mailLink" class="btn btn-gov btn-sm px-3" href="mailto:"><i class="fas fa-paper-plane"></i> مراسلة عبر البريد</a>
+              <button class="btn btn-gold btn-sm px-3" onclick="copyContactInfo()"><i class="fas fa-copy"></i> نسخ بيانات الاتصال</button>
             </div>
           </div>
         </div>
-
         <div class="col-lg-6">
           <div class="gov-card p-4 h-100">
-            <h5 class="fw-bold text-success mb-3"><i class="fas fa-message ms-1"></i> إرسال رسالة استفسار سريعة</h5>
+            <h5 class="fw-bold text-success mb-3"><i class="fas fa-message"></i> إرسال رسالة استفسار إلى الإدارة</h5>
             <form onsubmit="onContactSubmit(event)">
-              <div class="mb-2">
-                <label class="form-label small fw-bold">الاسم الكامل</label>
-                <input id="cName" class="form-control" required placeholder="أدخل اسمك ولقبك">
-              </div>
+              <div class="mb-2"><label class="small fw-bold d-block mb-1">الاسم الكامل</label><input id="cName" class="form-control w-100" required placeholder="أدخل اسمك ولقبك"></div>
               <div class="row g-2 mb-2">
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">رقم الهاتف أو البريد</label>
-                  <input id="cPhone" class="form-control" required placeholder="مثال: 06xxxxxxxx">
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">المصلحة المعنية</label>
-                  <select id="cDept" class="form-select">
+                <div class="col-sm-6"><label class="small fw-bold d-block mb-1">رقم الهاتف أو البريد</label><input id="cPhone" class="form-control w-100" required placeholder="مثال: 06xxxxxxxx"></div>
+                <div class="col-sm-6">
+                  <label class="small fw-bold d-block mb-1">المصلحة المعنية</label>
+                  <select id="cDept" class="form-select w-100">
                     <option>شؤون المساجد والأئمة</option>
                     <option>الموارد البشرية والموظفون</option>
                     <option>الأوقاف والشؤون القانونية</option>
@@ -298,17 +276,9 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3">
-                <label class="form-label small fw-bold">نص الاستفسار</label>
-                <textarea id="cMsg" class="form-control" rows="4" required placeholder="اكتب استفسارك أو طلب التوجيه..."></textarea>
-              </div>
-              <button class="btn btn-gov w-100 py-2">
-                <i class="fas fa-share ms-1"></i> تجهيز الرسالة للإرسال
-              </button>
+              <div class="mb-3"><label class="small fw-bold d-block mb-1">نص الاستفسار</label><textarea id="cMsg" class="form-control w-100" rows="4" required placeholder="اكتب استفسارك أو طلب التوجيه..."></textarea></div>
+              <button id="contactSendBtn" class="btn btn-gov w-100"><i class="fas fa-share"></i> إرسال الرسالة</button>
             </form>
-            <div class="text-muted small mt-3">
-              ملاحظة: لإرسال الملاحظات الإدارية المرتبطة بملفك الوظيفي مباشرة إلى قاعدة البيانات، يُرجى استخدام تبويب <strong>بوابة الموظف</strong>.
-            </div>
           </div>
         </div>
       </div>
@@ -316,14 +286,14 @@
   </main>
 
   <!-- نافذة تفاصيل المسجد -->
-  <div class="modal fade" id="mosqueModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade fallback-backdrop" id="mosqueModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered fallback-dialog">
       <div class="modal-content">
-        <div class="modal-header">
-          <h6 class="modal-title fw-bold text-success" id="mmTitle"></h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-header d-flex justify-content-between align-items-center p-3" style="border-bottom:1px solid var(--gov-border)">
+          <h6 class="modal-title fw-bold text-success mb-0" id="mmTitle"></h6>
+          <button type="button" class="btn-close btn btn-sm btn-outline-secondary" data-bs-dismiss="modal" onclick="closeMosqueModal()">✕</button>
         </div>
-        <div class="modal-body" id="mmBody"></div>
+        <div class="modal-body p-3" id="mmBody"></div>
       </div>
     </div>
   </div>
@@ -332,7 +302,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // الصق هنا رابط Web App المنشور من Google Apps Script
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxQFdWbyF-t1ofXLcqmqQKO3W2ej75Ml-BRWlgj1prZ7aihGSA2oi17bc1ZpYenT_et/exec';
 
     let portalData = { mosques: [], activities: [], announcements: [], directorateInfo: {} };
@@ -340,18 +309,13 @@
     let mosqueModal = null;
 
     function esc(v) {
-      const map = {
-        '&': '&' + 'amp;',
-        '<': '&' + 'lt;',
-        '>': '&' + 'gt;',
-        '"': '&' + 'quot;'
-      };
-      map[String.fromCharCode(39)] = '&' + '#39;';
+      const map = {'&': '&amp;','<': '&lt;','>': '&gt;','"': '&quot;'};
+      map[String.fromCharCode(39)] = '&#39;';
       return String(v == null ? '' : v).replace(/[&<>"']/g, function(m) {
         return map[m] || m;
       });
     }
-
+    function isValidHttpUrl(u) { return /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()); }
     function toast(msg, isError) {
       const box = document.getElementById('toastBox');
       const el = document.createElement('div');
@@ -360,19 +324,23 @@
       box.appendChild(el);
       setTimeout(function() { el.remove(); }, 3400);
     }
-
     async function apiCall(payload) {
       try {
-        const res = await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         return await res.json();
-      } catch (err) {
-        console.error(payload.action, err);
-        return { success: false, message: 'تعذر الاتصال بالخادم، حاول مرة أخرى' };
-      }
+      } catch (err) { return { success: false, message: 'تعذر الاتصال بالخادم، حاول مرة أخرى' }; }
+    }
+    function showMosqueModal() {
+      const el = document.getElementById('mosqueModal');
+      if (window.bootstrap && bootstrap.Modal) {
+        if (!mosqueModal) mosqueModal = new bootstrap.Modal(el);
+        mosqueModal.show();
+      } else { el.classList.add('show'); }
+    }
+    function closeMosqueModal() {
+      const el = document.getElementById('mosqueModal');
+      if (mosqueModal) mosqueModal.hide();
+      el.classList.remove('show');
     }
 
     document.querySelectorAll('#topNav .nav-link').forEach(function(btn) {
@@ -385,41 +353,27 @@
     });
 
     async function loadPortal(showMsg) {
-      try {
-        const res = await apiCall({ action: 'getPortal' });
-        if (!res || !res.success) {
-          toast((res && res.message) || 'تعذر جلب البيانات', true);
-          return;
-        }
-        portalData = res;
-        document.getElementById('kMosques').textContent = (res.stats && res.stats.mosquesCount) || 0;
-        document.getElementById('kActivities').textContent = (res.stats && res.stats.activitiesCount) || 0;
-        document.getElementById('kAnn').textContent = (res.stats && res.stats.announcementsCount) || 0;
-        renderContactInfo(res.directorateInfo || {});
-        fillCommunesFilter();
-        renderMosques();
-        renderActivities();
-        renderAnn();
-        if (showMsg) toast('تم تحديث البيانات');
-      } catch (err) {
-        toast('تعذر الاتصال بـ Web App — تأكد من الرابط والنشر', true);
-      }
+      const res = await apiCall({ action: 'getPortal' });
+      if (!res || !res.success) return toast((res && res.message) || 'تعذر جلب البيانات', true);
+      portalData = res;
+      document.getElementById('kMosques').textContent = (res.stats && res.stats.mosquesCount) || 0;
+      document.getElementById('kActivities').textContent = (res.stats && res.stats.activitiesCount) || 0;
+      document.getElementById('kAnn').textContent = (res.stats && res.stats.announcementsCount) || 0;
+      renderContactInfo(res.directorateInfo || {});
+      fillCommunesFilter();
+      renderMosques();
+      renderActivities();
+      renderAnn();
+      if (showMsg) toast('تم تحديث البيانات');
     }
 
     function renderContactInfo(info) {
-      if (info.name && info.name.value) {
-        document.getElementById('headerTitle').innerHTML = '<i class="fas fa-mosque ms-1"></i> ' + esc(info.name.value);
-      }
-      const setVal = function(id, key, fallback) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = (info[key] && info[key].value) ? info[key].value : fallback;
-      };
+      if (info.name && info.name.value) document.getElementById('headerTitle').innerHTML = '<i class="fas fa-mosque"></i> ' + esc(info.name.value);
+      const setVal = function(id, key, fallback) { const el = document.getElementById(id); if (el) el.textContent = (info[key] && info[key].value) ? info[key].value : fallback; };
       setVal('cAddrVal', 'address', 'مقر المديرية، ولاية توقرت، الجزائر');
       setVal('cPhoneVal', 'phone', 'يُحدّث من تبويب directorate_info في الجدول');
       setVal('cEmailVal', 'email', 'يُحدّث من تبويب directorate_info في الجدول');
       setVal('cHoursVal', 'hours', 'الأحد إلى الخميس: 08:00 — 16:30');
-
       const email = (info.email && info.email.value) ? info.email.value.trim() : '';
       document.getElementById('mailLink').href = email ? ('mailto:' + encodeURIComponent(email)) : 'mailto:';
     }
@@ -427,12 +381,8 @@
     function fillCommunesFilter() {
       const sel = document.getElementById('fCommune');
       const cur = sel.value;
-      const communes = Array.from(new Set((portalData.mosques || []).map(function(m) {
-        return (m.commune || '').trim();
-      }).filter(Boolean))).sort();
-      sel.innerHTML = '<option value="">كل البلديات</option>' + communes.map(function(c) {
-        return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
-      }).join('');
+      const communes = Array.from(new Set((portalData.mosques || []).map(function(m) { return (m.commune || '').trim(); }).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="">كل البلديات</option>' + communes.map(function(c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
       sel.value = cur;
     }
 
@@ -441,43 +391,40 @@
       const com = document.getElementById('fCommune').value;
       const cat = document.getElementById('fCategory').value;
       const st = document.getElementById('fMStatus').value;
-
       const list = (portalData.mosques || []).filter(function(m) {
         const hay = (m.name + ' ' + m.commune + ' ' + m.district + ' ' + m.imam_name).toLowerCase();
-        return (!q || hay.includes(q)) &&
-               (!com || m.commune === com) &&
-               (!cat || m.category === cat) &&
-               (!st || m.status === st);
+        return (!q || hay.includes(q)) && (!com || m.commune === com) && (!cat || m.category === cat) && (!st || m.status === st);
       });
-
       document.getElementById('mosquesGrid').innerHTML = list.length
         ? list.map(function(m) {
-            return '<div class="col-md-6 col-lg-4"><div class="border rounded-3 p-3 h-100 bg-white">' +
-              '<div class="d-flex justify-content-between align-items-start mb-1">' +
-                '<h6 class="fw-bold text-success mb-0">' + esc(m.name) + '</h6>' +
-                '<span class="badge bg-success bg-opacity-10 text-success">' + esc(m.status || 'مفتوح') + '</span>' +
-              '</div>' +
+            const idx = portalData.mosques.indexOf(m);
+            const locBtn = isValidHttpUrl(m.location_url)
+              ? '<a class="btn btn-gold btn-sm flex-fill" target="_blank" rel="noopener noreferrer" href="' + esc(m.location_url) + '"><i class="fas fa-location-dot"></i> عرض الموقع</a>'
+              : '';
+            return '<div class="col-md-6 col-lg-4"><div class="gov-card p-3 h-100 d-flex flex-column">' +
+              '<div class="d-flex justify-content-between align-items-start mb-1"><h6 class="fw-bold text-success mb-0">' + esc(m.name) + '</h6><span class="badge" style="background:rgba(11,79,53,.1);color:var(--gov-primary)">' + esc(m.status || 'مفتوح') + '</span></div>' +
               '<div class="small text-muted mb-2">' + esc(m.commune || '—') + (m.district ? ' — ' + esc(m.district) : '') + '</div>' +
               '<div class="small">النوع: <strong>' + esc(m.category || '—') + '</strong></div>' +
-              '<div class="small">الإمام: <strong>' + esc(m.imam_name || '—') + '</strong></div>' +
-              '<button class="btn btn-outline-success btn-sm mt-2 w-100" onclick="openMosqueModal(' + portalData.mosques.indexOf(m) + ')">التفاصيل</button>' +
+              '<div class="small mb-3">الإمام: <strong>' + esc(m.imam_name || '—') + '</strong></div>' +
+              '<div class="d-flex gap-2 mt-auto"><button class="btn btn-outline-success btn-sm flex-fill" onclick="openMosqueModal(' + idx + ')">التفاصيل</button>' + locBtn + '</div>' +
             '</div></div>';
           }).join('')
-        : '<div class="col-12 text-muted text-center py-4">لا توجد مساجد مطابقة.</div>';
+        : '<div class="col-12 text-muted text-center p-4">لا توجد مساجد مطابقة.</div>';
     }
 
     function openMosqueModal(idx) {
       const m = (portalData.mosques || [])[idx];
       if (!m) return;
       document.getElementById('mmTitle').textContent = m.name || 'تفاصيل المسجد';
-      document.getElementById('mmBody').innerHTML = [
+      const rows = [
         ['البلدية', m.commune], ['الحي', m.district], ['النوع', m.category],
         ['الإمام', m.imam_name], ['السعة', m.capacity], ['الحالة', m.status], ['ملاحظات', m.notes]
-      ].map(function(kv) {
-        return '<div class="kv"><span class="text-muted">' + esc(kv[0]) + '</span><strong>' + esc(kv[1] || '—') + '</strong></div>';
-      }).join('');
-      if (!mosqueModal) mosqueModal = new bootstrap.Modal(document.getElementById('mosqueModal'));
-      mosqueModal.show();
+      ].map(function(kv) { return '<div class="kv"><span class="text-muted">' + esc(kv[0]) + '</span><strong>' + esc(kv[1] || '—') + '</strong></div>'; }).join('');
+      const locBtn = isValidHttpUrl(m.location_url)
+        ? '<a class="btn btn-gov w-100 mt-3" target="_blank" rel="noopener noreferrer" href="' + esc(m.location_url) + '"><i class="fas fa-location-dot"></i> عرض الموقع</a>'
+        : '';
+      document.getElementById('mmBody').innerHTML = rows + locBtn;
+      showMosqueModal();
     }
 
     function renderActivities() {
@@ -488,35 +435,41 @@
         const hay = (a.title + ' ' + a.location + ' ' + a.organizer + ' ' + a.summary).toLowerCase();
         return (!q || hay.includes(q)) && (!tp || a.type === tp) && (!st || a.status === st);
       });
-
       document.getElementById('activitiesGrid').innerHTML = list.length
         ? list.map(function(a) {
-            return '<div class="col-md-6"><div class="border rounded-3 p-3 h-100 bg-white">' +
-              '<div class="d-flex justify-content-between mb-1">' +
-                '<span class="badge bg-secondary">' + esc(a.type || 'نشاط') + '</span>' +
-                '<span class="small text-muted">' + esc(a.date || '') + ' — ' + esc(a.status || '') + '</span>' +
-              '</div>' +
+            return '<div class="col-md-6"><div class="gov-card p-3 h-100">' +
+              '<div class="d-flex justify-content-between mb-1"><span class="badge" style="background:rgba(200,161,54,.18);color:var(--gov-primary)">' + esc(a.type || 'نشاط') + '</span><span class="small text-muted">' + esc(a.date || '') + ' — ' + esc(a.status || '') + '</span></div>' +
               '<h6 class="fw-bold mb-1">' + esc(a.title) + '</h6>' +
               '<div class="small text-success mb-2">' + esc(a.location || '') + (a.organizer ? ' (' + esc(a.organizer) + ')' : '') + '</div>' +
               '<div class="small">' + esc(a.summary || '') + '</div>' +
             '</div></div>';
           }).join('')
-        : '<div class="col-12 text-muted text-center py-4">لا توجد أنشطة مطابقة.</div>';
+        : '<div class="col-12 text-muted text-center p-4">لا توجد أنشطة مطابقة.</div>';
     }
 
     function renderAnn() {
       const aud = document.getElementById('fAudience').value;
-      const list = (portalData.announcements || []).filter(function(n) {
-        return !aud || n.audience === aud;
-      });
+      const list = (portalData.announcements || [])
+        .filter(function(n) { return !aud || n.audience === aud; })
+        .slice()
+        .sort(function(a, b) {
+          const ap = String(a.is_pinned || '').trim() === 'نعم' ? 1 : 0;
+          const bp = String(b.is_pinned || '').trim() === 'نعم' ? 1 : 0;
+          return bp - ap;
+        });
+
       document.getElementById('annList').innerHTML = list.length
         ? list.map(function(n) {
-            return '<div class="col-12"><div class="border rounded-3 p-3 bg-white">' +
-              '<div class="d-flex justify-content-between align-items-center mb-1">' +
-                '<strong class="text-success">' + esc(n.title) + '</strong>' +
-                '<span class="badge bg-light text-dark border">' + esc(n.audience || 'عام') + ' • ' + esc(n.published_at || '') + '</span>' +
+            const isPinned = String(n.is_pinned || '').trim() === 'نعم';
+            const pinBadge = isPinned
+              ? '<span class="badge" style="background:rgba(200,161,54,.2);color:var(--gov-primary)"><i class="fas fa-thumbtack"></i> مثبت</span> '
+              : '';
+            return '<div class="col-12"><div class="gov-card p-3' + (isPinned ? ' pinned' : '') + '">' +
+              '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">' +
+                '<strong class="text-success">' + pinBadge + esc(n.title) + '</strong>' +
+                '<span class="badge" style="background:#f3f6f4;color:#18241e;border:1px solid var(--gov-border)">' + esc(n.audience || 'عام') + ' • ' + esc(n.published_at || '') + '</span>' +
               '</div>' +
-              '<div class="small lh-lg">' + esc(n.body) + '</div>' +
+              '<div class="small" style="white-space:pre-wrap;">' + esc(n.body) + '</div>' +
             '</div></div>';
           }).join('')
         : '<div class="col-12 text-muted small">لا توجد إعلانات حالياً.</div>';
@@ -531,33 +484,31 @@
       btn.disabled = true;
       try {
         const res = await apiCall({ action: 'loginEmployee', ref_number: ref, emp_code: code });
-        if (!res.success) {
-          document.getElementById('empErr').textContent = res.message || 'تعذر الدخول';
-          return;
-        }
+        if (!res.success) { document.getElementById('empErr').textContent = res.message || 'تعذر الدخول'; return; }
         empAuth = { ref: ref, code: code };
         showEmployee(res);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     }
 
     function showEmployee(res) {
-        document.getElementById('empLoginCard').classList.add('d-none');
-        document.getElementById('empPortalCard').classList.remove('d-none');
-        const p = res.profile;
-        document.getElementById('newRef').value = p.ref_number;
-        document.getElementById('empName').textContent = p.full_name;
-        document.getElementById('empMeta').textContent = (p.original_rank || '') + (p.admin_status ? ' — ' + p.admin_status : '');
-        document.getElementById('empProfile').innerHTML = [
-          ['اسم المستخدم', p.ref_number], ['رقم التأشيرة', p.visa_num], ['تاريخ التأشيرة', p.visa_date],
-          ['آخر رقم استدلالي', p.last_index], ['الدرجة', p.grade], ['الحالة الإدارية', p.admin_status],
-          ['الرتبة الأصلية', p.original_rank], ['تاريخ الميلاد', p.birth_date]
-        ].map(function(kv) {
-          return '<div class="kv"><span class="text-muted">' + esc(kv[0]) + '</span><strong>' + esc(kv[1] || '—') + '</strong></div>';
-        }).join('');
-        document.getElementById('empNotif').textContent = p.notifications || 'لا توجد إشعارات.';
-        renderEmpNotes(res.notes || []);
+      document.getElementById('empLoginCard').classList.add('d-none');
+      document.getElementById('empPortalCard').classList.remove('d-none');
+      const p = res.profile;
+      document.getElementById('newRef').value = p.ref_number;
+      document.getElementById('empName').textContent = p.full_name;
+      document.getElementById('empMeta').textContent = (p.original_rank || '') + (p.admin_status ? ' — ' + p.admin_status : '');
+      const phoneVal = p.phone ? '<a href="tel:' + esc(p.phone) + '" dir="ltr" class="fw-bold text-success">' + esc(p.phone) + '</a>' : '<strong>—</strong>';
+      const rows = [
+        ['اسم المستخدم', esc(p.ref_number)], ['الهاتف', phoneVal], ['رقم التأشيرة', esc(p.visa_num || '—')],
+        ['تاريخ التأشيرة', esc(p.visa_date || '—')], ['آخر رقم استدلالي', esc(p.last_index || '—')],
+        ['الدرجة', esc(p.grade || '—')], ['الحالة الإدارية', esc(p.admin_status || '—')],
+        ['الرتبة الأصلية', esc(p.original_rank || '—')], ['تاريخ الميلاد', esc(p.birth_date || '—')]
+      ];
+      document.getElementById('empProfile').innerHTML = rows.map(function(kv) {
+        return '<div class="kv"><span class="text-muted">' + kv[0] + '</span>' + (kv[0] === 'الهاتف' ? kv[1] : '<strong>' + kv[1] + '</strong>') + '</div>';
+      }).join('');
+      document.getElementById('empNotif').textContent = p.notifications || 'لا توجد إشعارات.';
+      renderEmpNotes(res.notes || []);
     }
 
     async function onChangeCredentials(e) {
@@ -572,35 +523,29 @@
       if (newCode && !/^(\d{4}|\d{6})$/.test(newCode)) return toast('الكود يجب أن يكون 4 أو 6 أرقام', true);
       if (newRef === empAuth.ref && !newCode) return toast('لم تغيّر شيئًا', true);
       if (!confirm('تأكيد تغيير بيانات الدخول؟')) return;
-
       const btn = document.getElementById('credBtn');
       btn.disabled = true;
       try {
-        const res = await apiCall({
-          action: 'updateCredentials', ref_number: empAuth.ref, emp_code: curCode,
-          new_ref: newRef, new_code: newCode
-        });
+        const res = await apiCall({ action: 'updateCredentials', ref_number: empAuth.ref, emp_code: curCode, new_ref: newRef, new_code: newCode });
         if (!res.success) return toast(res.message || 'تعذر الحفظ', true);
         empAuth = { ref: res.ref_number, code: newCode || curCode };
         document.getElementById('credForm').reset();
         toast(res.message);
         const fresh = await apiCall({ action: 'loginEmployee', ref_number: empAuth.ref, emp_code: empAuth.code });
         if (fresh.success) showEmployee(fresh);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     }
 
     function renderEmpNotes(notes) {
       document.getElementById('empNotesList').innerHTML = notes.length
         ? notes.map(function(n) {
-            return '<div class="border rounded p-2 mb-2 small bg-light">' +
+            return '<div class="p-2 mb-2 small" style="background:#f7faf8;border:1px solid var(--gov-border);border-radius:10px">' +
               '<div class="text-muted">' + esc(n.created_at) + ' — <strong>' + esc(n.status) + '</strong></div>' +
-              '<div>' + esc(n.note_text) + '</div>' +
+              '<div style="white-space:pre-wrap;">' + esc(n.note_text) + '</div>' +
               (n.admin_reply ? '<div class="text-success fw-bold mt-1">الرد: ' + esc(n.admin_reply) + '</div>' : '') +
             '</div>';
           }).join('')
-        : '<div class="text-muted small">لا توجد ملاحظات سابقة.</div>';
+        : '<div class="text-muted small">لا توجد رسائل سابقة.</div>';
     }
 
     async function onSendNote(e) {
@@ -609,18 +554,10 @@
       const btn = document.getElementById('sendNoteBtn');
       btn.disabled = true;
       try {
-        const res = await apiCall({
-          action: 'submitNote', ref_number: empAuth.ref, emp_code: empAuth.code,
-          note_text: document.getElementById('empNoteText').value
-        });
+        const res = await apiCall({ action: 'submitNote', ref_number: empAuth.ref, emp_code: empAuth.code, note_text: document.getElementById('empNoteText').value });
         toast(res.message || 'تم', !res.success);
-        if (res.success) {
-          document.getElementById('empNoteText').value = '';
-          renderEmpNotes(res.notes || []);
-        }
-      } finally {
-        btn.disabled = false;
-      }
+        if (res.success) { document.getElementById('empNoteText').value = ''; renderEmpNotes(res.notes || []); }
+      } finally { btn.disabled = false; }
     }
 
     async function downloadCert() {
@@ -629,24 +566,20 @@
       btn.disabled = true;
       try {
         const res = await apiCall({ action: 'getCertPdf', ref_number: empAuth.ref, emp_code: empAuth.code });
-        if (!res.success || !res.base64) return toast(res.message || 'تعذر إصدار الشهادة', true);
+        if (!res.success || !res.base64) return toast(res.message || 'لا توجد شهادة معتمدة متاحة حالياً', true);
         const bin = atob(res.base64);
         const arr = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
         const url = URL.createObjectURL(new Blob([arr], { type: 'application/pdf' }));
-        const a = document.createElement('a');
-        a.href = url; a.download = res.fileName || 'certificate.pdf';
+        const a = document.createElement('a'); a.href = url; a.download = res.fileName || 'certificate.pdf';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
-        toast('تم تحميل الشهادة رقم: ' + (res.certNo || '—'));
-      } finally {
-        btn.disabled = false;
-      }
+        toast('تم تحميل الشهادة رقم: ' + (res.certNo || '—') + (res.issuedAt ? ' (' + res.issuedAt + ')' : ''));
+      } finally { btn.disabled = false; }
     }
 
     function empLogout() {
       empAuth = null;
-      // لا تبق بيانات الموظف في الحقول على جهاز مشترك
       document.querySelectorAll('#secEmployee input, #secEmployee textarea').forEach(function(f) { f.value = ''; });
       document.getElementById('empPortalCard').classList.add('d-none');
       document.getElementById('empLoginCard').classList.remove('d-none');
@@ -660,32 +593,27 @@
         'البريد: ' + document.getElementById('cEmailVal').textContent.trim(),
         'أوقات الاستقبال: ' + document.getElementById('cHoursVal').textContent.trim()
       ].join('\n');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(info).then(function() {
-          toast('تم نسخ بيانات الاتصال');
-        });
-      } else {
-        toast('انسخ البيانات يدوياً من البطاقة');
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(info).then(function() { toast('تم نسخ بيانات الاتصال'); });
+      else toast('انسخ البيانات يدوياً من البطاقة');
     }
 
-    function onContactSubmit(e) {
+    async function onContactSubmit(e) {
       e.preventDefault();
-      const info = portalData.directorateInfo || {};
-      const email = (info.email && info.email.value) ? info.email.value.trim() : '';
-      if (!email) {
-        toast('يرجى إدخال البريد الإلكتروني المعتمد في ورقة directorate_info أولاً', true);
-        return;
-      }
-      const name = document.getElementById('cName').value.trim();
-      const phone = document.getElementById('cPhone').value.trim();
-      const dept = document.getElementById('cDept').value;
-      const msg = document.getElementById('cMsg').value.trim();
-      const subject = encodeURIComponent('استفسار - ' + dept + ' - ' + name);
-      const body = encodeURIComponent('الاسم: ' + name + '\nالهاتف/البريد: ' + phone + '\nالمصلحة: ' + dept + '\n\n' + msg);
-      window.location.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + subject + '&body=' + body;
-      toast('تم تجهيز الرسالة في تطبيق البريد');
+      const btn = document.getElementById('contactSendBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiCall({
+          action: 'submitContactMessage',
+          data: {
+            sender_name: document.getElementById('cName').value.trim(),
+            contact_info: document.getElementById('cPhone').value.trim(),
+            department: document.getElementById('cDept').value,
+            message_text: document.getElementById('cMsg').value.trim()
+          }
+        });
+        toast((res && res.message) || 'تعذر الإرسال', !(res && res.success));
+        if (res && res.success) e.target.reset();
+      } finally { btn.disabled = false; }
     }
 
     loadPortal();
