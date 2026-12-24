@@ -860,9 +860,6 @@
       const list = employeesList.filter(function(e) {
         return !q || (e.ref_number + ' ' + e.full_name + ' ' + e.phone + ' ' + e.original_rank).toLowerCase().includes(q);
       });
-	  const certBtn = hasPerm('certs')
-  ? '<button class="btn btn-sm btn-outline-success" data-ref="' + esc(e.ref_number) + '" onclick="issueCert(this.dataset.ref, this)">إصدار</button>'
-  : '<span class="text-muted small">—</span>';
       document.getElementById('empRows').innerHTML = list.map(function(e) {
         const idx = employeesList.indexOf(e);
         const phoneHtml = e.phone ? '<a href="tel:' + esc(e.phone) + '" dir="ltr">' + esc(e.phone) + '</a>' : '—';
